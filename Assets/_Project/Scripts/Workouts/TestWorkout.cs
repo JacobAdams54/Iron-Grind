@@ -50,7 +50,6 @@ namespace IronGrind.Workouts
         return;
       }
 
-      // Mark finished before delivering the result.
       hasFinished = true;
 
       lastResult = new WorkoutResult(
@@ -72,7 +71,6 @@ namespace IronGrind.Workouts
         return;
       }
 
-      // Deliberately resend it to test the receiving guard.
       gameFlow.ReceiveWorkoutResult(lastResult);
     }
   }
