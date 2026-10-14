@@ -73,5 +73,108 @@ namespace IronGrind.Workouts
 
       gameFlow.ReceiveWorkoutResult(lastResult);
     }
+
+    [ContextMenu("4. Test Mismatched Results")]
+    private void TestMismatchedResults()
+    {
+      if (!CanTestActiveWorkout())
+      {
+        return;
+      }
+
+      var wrongExercise = new WorkoutRequest(
+          request.AttemptId,
+          ExerciseType.Treadmill,
+          request.Mode);
+
+      if (!CheckRejected(
+          "Wrong exercise",
+          new WorkoutResult(wrongExercise, 0.85f, 12, 1f, 120f)))
+      {
+        return;
+      }
+
+      var wrongMode = new WorkoutRequest(
+          request.AttemptId,
+          request.Exercise,
+          WorkoutMode.Competition);
+
+      CheckRejected(
+          "Wrong mode",
+          new WorkoutResult(wrongMode, 0.85f, 12, 1f, 120f));
+    }
+
+    [ContextMenu("5. Test Invalid Performance")]
+    private void TestInvalidPerformance()
+    {
+      if (!CanTestActiveWorkout())
+      {
+        return;
+      }
+
+      WorkoutResult[] invalidResults =
+      {
+        new WorkoutResult(request, -0.1f, 12, 1f, 120f),
+
+        new WorkoutResult(request, 1.1f, 12, 1f, 120f),
+
+        new WorkoutResult(request, float.NaN, 12, 1f, 120f),
+
+        new WorkoutResult(request, 0.85f, -1, 1f, 120f),
+
+        new WorkoutResult(request, 0.85f, 12, -1f, 120f),
+
+        new WorkoutResult(
+            request, 0.85f, 12, float.PositiveInfinity, 120f),
+
+        new WorkoutResult(request, 0.85f, 12, 1f, float.NaN),
+
+        new WorkoutResult(
+            request, 0.85f, 12, 1f, float.PositiveInfinity)
+    };
+
+      for (int i = 0; i < invalidResults.Length; i++)
+      {
+        if (!CheckRejected(
+            $"Invalid performance test {i + 1}",
+            invalidResults[i]))
+        {
+          return;
+        }
+      }
+    }
+
+    private bool CanTestActiveWorkout()
+    {
+      if (!Application.isPlaying ||
+          gameFlow == null ||
+          request == null ||
+          hasFinished ||
+          !gameFlow.HasActiveWorkout)
+      {
+        Debug.LogWarning(
+            "Enter Play Mode and start an unfinished test workout first.");
+
+        return false;
+      }
+
+      return true;
+    }
+
+    private bool CheckRejected(string testName, WorkoutResult result)
+    {
+      bool accepted = gameFlow.ReceiveWorkoutResult(result);
+
+      if (accepted || !gameFlow.HasActiveWorkout)
+      {
+        Debug.LogError(
+            $"FAIL: {testName}. Expected rejection with the workout still active.");
+
+        return false;
+      }
+
+      Debug.Log($"PASS: {testName}.");
+      return true;
+    }
   }
 }
