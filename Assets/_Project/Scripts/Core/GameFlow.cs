@@ -5,43 +5,38 @@ namespace IronGrind.Workouts
 {
   public class GameFlow : MonoBehaviour
   {
-    private readonly WorkoutResultHandler resultHandler =
-        new WorkoutResultHandler();
 
-    public bool HasActiveWorkout => resultHandler.HasActiveWorkout;
-
-    public WorkoutRequest StartWorkout(
-        ExerciseType exercise,
-        WorkoutMode mode = WorkoutMode.Training)
+    private Guid activeAttemptId = Guid.Empty;
+    public bool HasActiveWorkout => activeAttemptId != Guid.Empty;
+    private ExerciseType activeExercise;
+    public Guid StartWorkout(ExerciseType exercise)
     {
-      var request = new WorkoutRequest(
-          Guid.NewGuid(),
-          exercise,
-          mode);
-
-      if (!resultHandler.TryBeginWorkout(request))
+      if (HasActiveWorkout)
       {
         Debug.LogWarning("Cannot start another workout right now.");
-        return null;
+        return Guid.Empty;
       }
 
-      Debug.Log($"Started {exercise}. Attempt: {request.AttemptId}");
-      return request;
+      activeAttemptId = Guid.NewGuid();
+
+      activeExercise = exercise;
+
+      Debug.Log($"Started {exercise}. Attempt: {activeAttemptId}");
+      return activeAttemptId;
     }
 
-    public bool ReceiveWorkoutResult(WorkoutResult result)
+    public bool FinishWorkout(Guid attemptId)
     {
-      if (!resultHandler.TryConsumeResult(result))
+      if (!HasActiveWorkout || attemptId != activeAttemptId)
       {
         Debug.LogWarning("Workout result rejected.");
         return false;
       }
 
-      Debug.Log(
-          $"Accepted {result.Exercise} result: " +
-          $"{result.Reps} reps, " +
-          $"{result.Accuracy * 100f:0}% accuracy, " +
-          $"{result.DurationSeconds:0.0} seconds.");
+      activeAttemptId = Guid.Empty;
+      Debug.Log($"{activeExercise} workout finished.");
+
+      // Stat gains will be added here.
 
       return true;
     }

@@ -6,15 +6,4 @@ namespace IronGrind.Workouts
     Treadmill,
     JumpRope
   }
-
-  public enum WorkoutMode
-  {
-    Training,
-    Competition
-  }
-
-  public enum WorkoutCompletionState
-  {
-    Completed
-  }
 }
