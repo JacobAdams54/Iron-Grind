@@ -57,7 +57,6 @@ namespace IronGrind.Workouts
         return false;
       }
 
-      // Prevent another reward from this attempt.
       activeAttemptId = Guid.Empty;
 
       LastStrengthGain = 0;
@@ -87,7 +86,6 @@ namespace IronGrind.Workouts
           break;
 
         case ExerciseType.JumpRope:
-          // Connect issue #29's weekly bonus here.
           LastRewardMessage =
             "Jump Rope workout completed.";
           break;
