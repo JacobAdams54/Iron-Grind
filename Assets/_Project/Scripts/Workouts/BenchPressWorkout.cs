@@ -250,7 +250,10 @@ namespace IronGrind.Workouts
             float accuracy = CalculateAccuracy();
             string grade = CalculateGrade(accuracy);
 
-            bool accepted = gameFlow.FinishWorkout(attemptId);
+            bool accepted = gameFlow.FinishWorkout(
+              attemptId,
+              succeeded,
+              selectedDifficulty);
 
             if (accepted)
             {
@@ -259,11 +262,14 @@ namespace IronGrind.Workouts
                   : "Goal missed.";
 
                 instructionsText.text =
-                  $"{result}\nGrade: {grade}\nAccuracy: {accuracy:P0}";
+                  $"{result}\n" +
+                  $"{gameFlow.LastRewardMessage}\n" +
+                  $"Grade: {grade} | Accuracy: {accuracy:P0}";
             }
             else
             {
-                instructionsText.text = "Workout result rejected.";
+                instructionsText.text =
+                  "Workout result rejected.";
             }
 
             aKeyImage.color = disabledKeyColor;
