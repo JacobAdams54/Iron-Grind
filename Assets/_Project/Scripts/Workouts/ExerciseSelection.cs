@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace IronGrind.Workouts
@@ -8,7 +9,32 @@ namespace IronGrind.Workouts
 
     public void SelectBenchPress()
     {
-      gameFlow.StartWorkout(ExerciseType.BenchPress);
+      Guid attemptId = gameFlow.StartWorkout(ExerciseType.BenchPress);
+
+      if (attemptId == Guid.Empty)
+      {
+        return;
+      }
+
+      GameObject prefab =
+        Resources.Load<GameObject>("Workouts/BenchPressWorkout");
+
+      if (prefab == null)
+      {
+        Debug.LogError("Bench Press workout prefab could not be loaded.");
+        gameFlow.FinishWorkout(attemptId);
+        return;
+      }
+
+      GameObject workoutObject =
+        Instantiate(prefab, transform, false);
+
+      workoutObject.transform.SetAsLastSibling();
+
+      BenchPressWorkout workout =
+        workoutObject.GetComponent<BenchPressWorkout>();
+
+      workout.Begin(gameFlow, attemptId);
     }
 
     public void SelectTreadmill()
