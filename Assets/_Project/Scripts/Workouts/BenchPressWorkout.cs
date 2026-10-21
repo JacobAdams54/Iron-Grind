@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace IronGrind.Workouts
 {
@@ -9,8 +10,16 @@ namespace IronGrind.Workouts
         [SerializeField] private TMP_Text instructionsText;
         [SerializeField] private TMP_Text timeText;
         [SerializeField] private TMP_Text repsText;
-        [SerializeField] private GameObject returnButton;
+        [SerializeField] private GameObject returnButton; [SerializeField] private Image aKeyImage;
+        [SerializeField] private Image dKeyImage;
         [SerializeField] private float workoutDuration = 20f;
+        [SerializeField] private Color normalKeyColor = Color.white;
+        [SerializeField] private Color pressedKeyColor = Color.green;
+        [SerializeField] private Color expectedKeyColor = Color.yellow;
+        [SerializeField] private Color disabledKeyColor = Color.gray;
+        [SerializeField] private Image repProgressFill;
+        [SerializeField] private int correctPressesPerRep = 10;
+
 
         private IronGrindInput input;
         private GameFlow gameFlow;
@@ -18,7 +27,8 @@ namespace IronGrind.Workouts
 
         private float timeRemaining;
         private int reps;
-        private int firstKey;
+        private int progressSteps;
+        private int expectedKey;
         private bool workoutActive;
 
         private void Awake()
@@ -33,13 +43,16 @@ namespace IronGrind.Workouts
 
             timeRemaining = workoutDuration;
             reps = 0;
-            firstKey = 0;
+            progressSteps = 0;
+            expectedKey = -1;
             workoutActive = true;
 
-            instructionsText.text = "Alternate A and D";
             returnButton.SetActive(false);
 
             input.Workout.Enable();
+
+            UpdateProgressBar();
+            UpdateKeyVisuals();
             UpdateDisplay();
         }
 
@@ -73,16 +86,47 @@ namespace IronGrind.Workouts
 
         private void HandlePress(int pressedKey)
         {
-            if (firstKey == 0)
+            if (pressedKey == expectedKey)
             {
-                firstKey = pressedKey;
-                return;
+                progressSteps++;
+
+                expectedKey = expectedKey == -1 ? 1 : -1;
+
+                if (progressSteps >= correctPressesPerRep)
+                {
+                    reps++;
+                    progressSteps = 0;
+                    expectedKey = -1;
+                }
+            }
+            else
+            {
+                progressSteps = Mathf.Max(0, progressSteps - 1);
             }
 
-            if (pressedKey != firstKey)
+            UpdateProgressBar();
+            UpdateKeyVisuals();
+        }
+
+        private void UpdateProgressBar()
+        {
+            repProgressFill.fillAmount =
+              (float)progressSteps / correctPressesPerRep;
+        }
+
+        private void UpdateKeyVisuals()
+        {
+            if (expectedKey == -1)
             {
-                reps++;
-                firstKey = 0;
+                aKeyImage.color = expectedKeyColor;
+                dKeyImage.color = normalKeyColor;
+                instructionsText.text = "Press A";
+            }
+            else
+            {
+                aKeyImage.color = normalKeyColor;
+                dKeyImage.color = expectedKeyColor;
+                instructionsText.text = "Press D";
             }
         }
 
@@ -92,6 +136,10 @@ namespace IronGrind.Workouts
             timeRemaining = 0f;
 
             input.Workout.Disable();
+
+            aKeyImage.color = disabledKeyColor;
+            dKeyImage.color = disabledKeyColor;
+
             gameFlow.FinishWorkout(attemptId);
 
             instructionsText.text = "Workout complete!";
