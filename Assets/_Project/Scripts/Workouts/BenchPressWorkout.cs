@@ -106,7 +106,6 @@ namespace IronGrind.Workouts
             selectedDifficulty = difficulty;
             pairsPerRep = selectedPairsPerRep;
 
-            // Each pair contains two inputs: A and D.
             requiredPressesPerRep = pairsPerRep * 2;
 
             timeRemaining = workoutDuration;
@@ -115,7 +114,6 @@ namespace IronGrind.Workouts
             correctInputs = 0;
             incorrectInputs = 0;
 
-            // Every rep must begin with A.
             expectedKey = -1;
 
             difficultyPanel.SetActive(false);
@@ -153,7 +151,6 @@ namespace IronGrind.Workouts
             bool dPressed =
               input.Workout.RightPress.WasPressedThisFrame();
 
-            // Pressing both simultaneously counts as incorrect.
             if (aPressed && dPressed)
             {
                 HandlePress(0);
@@ -172,12 +169,12 @@ namespace IronGrind.Workouts
 
         private void HandlePress(int pressedKey)
         {
+            // A = -1, D = 1
             if (pressedKey == expectedKey)
             {
                 correctInputs++;
                 progressSteps++;
 
-                // Alternate between A and D.
                 expectedKey = expectedKey == -1 ? 1 : -1;
 
                 if (progressSteps >= requiredPressesPerRep)
@@ -185,7 +182,6 @@ namespace IronGrind.Workouts
                     reps++;
                     progressSteps = 0;
 
-                    // Every new rep begins with A.
                     expectedKey = -1;
                 }
             }
@@ -193,8 +189,6 @@ namespace IronGrind.Workouts
             {
                 incorrectInputs++;
 
-                // A wrong input reduces progress but does not
-                // change which key is expected.
                 progressSteps = Mathf.Max(0, progressSteps - 1);
             }
 
@@ -256,7 +250,6 @@ namespace IronGrind.Workouts
             float accuracy = CalculateAccuracy();
             string grade = CalculateGrade(accuracy);
 
-            // This ends the attempt but does not award stats yet.
             bool accepted = gameFlow.FinishWorkout(attemptId);
 
             if (accepted)
@@ -328,7 +321,6 @@ namespace IronGrind.Workouts
 
         public void ReturnToGym()
         {
-            // Do not call FinishWorkout here.
             Destroy(gameObject);
         }
 
