@@ -207,7 +207,6 @@ namespace IronGrind.Workouts
 
         public void ReturnToGym()
         {
-            // Returning must not award another reward.
             Destroy(gameObject);
         }
 
