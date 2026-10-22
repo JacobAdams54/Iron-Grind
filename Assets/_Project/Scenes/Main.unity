@@ -458,6 +458,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7893026556765296022, guid: 6cc1fad54e3fb0a4995d9f1d3b08c09d, type: 3}
   m_PrefabInstance: {fileID: 1509226090068992857}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1219540375 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5195465261448363372, guid: 1f16064a50659024c929efe951a0c8d0, type: 3}
+  m_PrefabInstance: {fileID: 1536191401}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1450233722 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5645396698126848762, guid: 1f16064a50659024c929efe951a0c8d0, type: 3}
+  m_PrefabInstance: {fileID: 1536191401}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &1536191401
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -471,9 +493,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1992403385}
     - target: {fileID: 860210189319948055, guid: 1f16064a50659024c929efe951a0c8d0, type: 3}
+      propertyPath: dayText
+      value: 
+      objectReference: {fileID: 1219540375}
+    - target: {fileID: 860210189319948055, guid: 1f16064a50659024c929efe951a0c8d0, type: 3}
       propertyPath: gameFlow
       value: 
       objectReference: {fileID: 1992403385}
+    - target: {fileID: 860210189319948055, guid: 1f16064a50659024c929efe951a0c8d0, type: 3}
+      propertyPath: energyText
+      value: 
+      objectReference: {fileID: 1450233722}
+    - target: {fileID: 860210189319948055, guid: 1f16064a50659024c929efe951a0c8d0, type: 3}
+      propertyPath: endDayButton
+      value: 
+      objectReference: {fileID: 1586370863}
     - target: {fileID: 2318059074818846980, guid: 1f16064a50659024c929efe951a0c8d0, type: 3}
       propertyPath: m_SizeDelta.x
       value: -4
@@ -707,6 +741,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1f16064a50659024c929efe951a0c8d0, type: 3}
+--- !u!114 &1586370863 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5427220981620966011, guid: 1f16064a50659024c929efe951a0c8d0, type: 3}
+  m_PrefabInstance: {fileID: 1536191401}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!4 &1595411563 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1301863593989536761, guid: 97ea5cdbc3bf5ea4a9fc7b93aec0869f, type: 3}
