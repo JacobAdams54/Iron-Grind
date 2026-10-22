@@ -37,7 +37,6 @@ namespace IronGrind.Workouts
         private Guid attemptId;
 
         private WorkoutDifficulty selectedDifficulty;
-        private int pairsPerRep;
         private int requiredPressesPerRep;
 
         private float timeRemaining;
@@ -78,22 +77,22 @@ namespace IronGrind.Workouts
 
         public void SelectLight()
         {
-            StartSelectedWorkout(WorkoutDifficulty.Light, 5);
+            StartSelectedWorkout(WorkoutDifficulty.Light, 10);
         }
 
         public void SelectNormal()
         {
-            StartSelectedWorkout(WorkoutDifficulty.Normal, 10);
+            StartSelectedWorkout(WorkoutDifficulty.Normal, 20);
         }
 
         public void SelectHeavy()
         {
-            StartSelectedWorkout(WorkoutDifficulty.Heavy, 20);
+            StartSelectedWorkout(WorkoutDifficulty.Heavy, 40);
         }
 
         private void StartSelectedWorkout(
           WorkoutDifficulty difficulty,
-          int selectedPairsPerRep)
+          int requiredPresses)
         {
             if (workoutStarted)
             {
@@ -104,9 +103,7 @@ namespace IronGrind.Workouts
             workoutActive = true;
 
             selectedDifficulty = difficulty;
-            pairsPerRep = selectedPairsPerRep;
-
-            requiredPressesPerRep = pairsPerRep * 2;
+            requiredPressesPerRep = requiredPresses;
 
             timeRemaining = workoutDuration;
             reps = 0;
@@ -121,7 +118,7 @@ namespace IronGrind.Workouts
             returnButton.SetActive(false);
 
             difficultyText.text =
-              $"{selectedDifficulty} Bench Press - {pairsPerRep} pairs per rep";
+              $"{selectedDifficulty} Bench Press";
 
             input.Workout.Enable();
 
