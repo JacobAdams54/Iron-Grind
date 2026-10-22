@@ -113,7 +113,7 @@ public partial class @IronGrindInput: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""JumpRopePress"",
+                    ""name"": ""Jump"",
                     ""type"": ""Button"",
                     ""id"": ""e0402a22-31d5-4e4f-b47e-deca837ccb19"",
                     ""expectedControlType"": """",
@@ -153,7 +153,7 @@ public partial class @IronGrindInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""JumpRopePress"",
+                    ""action"": ""Jump"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -344,7 +344,7 @@ public partial class @IronGrindInput: IInputActionCollection2, IDisposable
         m_Workout = asset.FindActionMap("Workout", throwIfNotFound: true);
         m_Workout_LeftPress = m_Workout.FindAction("LeftPress", throwIfNotFound: true);
         m_Workout_RightPress = m_Workout.FindAction("RightPress", throwIfNotFound: true);
-        m_Workout_JumpRopePress = m_Workout.FindAction("JumpRopePress", throwIfNotFound: true);
+        m_Workout_Jump = m_Workout.FindAction("Jump", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Point = m_UI.FindAction("Point", throwIfNotFound: true);
@@ -436,7 +436,7 @@ public partial class @IronGrindInput: IInputActionCollection2, IDisposable
     private List<IWorkoutActions> m_WorkoutActionsCallbackInterfaces = new List<IWorkoutActions>();
     private readonly InputAction m_Workout_LeftPress;
     private readonly InputAction m_Workout_RightPress;
-    private readonly InputAction m_Workout_JumpRopePress;
+    private readonly InputAction m_Workout_Jump;
     /// <summary>
     /// Provides access to input actions defined in input action map "Workout".
     /// </summary>
@@ -457,9 +457,9 @@ public partial class @IronGrindInput: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @RightPress => m_Wrapper.m_Workout_RightPress;
         /// <summary>
-        /// Provides access to the underlying input action "Workout/JumpRopePress".
+        /// Provides access to the underlying input action "Workout/Jump".
         /// </summary>
-        public InputAction @JumpRopePress => m_Wrapper.m_Workout_JumpRopePress;
+        public InputAction @Jump => m_Wrapper.m_Workout_Jump;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -492,9 +492,9 @@ public partial class @IronGrindInput: IInputActionCollection2, IDisposable
             @RightPress.started += instance.OnRightPress;
             @RightPress.performed += instance.OnRightPress;
             @RightPress.canceled += instance.OnRightPress;
-            @JumpRopePress.started += instance.OnJumpRopePress;
-            @JumpRopePress.performed += instance.OnJumpRopePress;
-            @JumpRopePress.canceled += instance.OnJumpRopePress;
+            @Jump.started += instance.OnJump;
+            @Jump.performed += instance.OnJump;
+            @Jump.canceled += instance.OnJump;
         }
 
         /// <summary>
@@ -512,9 +512,9 @@ public partial class @IronGrindInput: IInputActionCollection2, IDisposable
             @RightPress.started -= instance.OnRightPress;
             @RightPress.performed -= instance.OnRightPress;
             @RightPress.canceled -= instance.OnRightPress;
-            @JumpRopePress.started -= instance.OnJumpRopePress;
-            @JumpRopePress.performed -= instance.OnJumpRopePress;
-            @JumpRopePress.canceled -= instance.OnJumpRopePress;
+            @Jump.started -= instance.OnJump;
+            @Jump.performed -= instance.OnJump;
+            @Jump.canceled -= instance.OnJump;
         }
 
         /// <summary>
@@ -721,12 +721,12 @@ public partial class @IronGrindInput: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnRightPress(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "JumpRopePress" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Jump" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnJumpRopePress(InputAction.CallbackContext context);
+        void OnJump(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

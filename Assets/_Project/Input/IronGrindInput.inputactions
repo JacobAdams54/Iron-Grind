@@ -27,7 +27,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "JumpRopePress",
+                    "name": "Jump",
                     "type": "Button",
                     "id": "e0402a22-31d5-4e4f-b47e-deca837ccb19",
                     "expectedControlType": "",
@@ -67,7 +67,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "JumpRopePress",
+                    "action": "Jump",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
