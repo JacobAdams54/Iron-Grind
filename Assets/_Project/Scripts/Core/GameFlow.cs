@@ -8,6 +8,16 @@ namespace IronGrind.Workouts
     [SerializeField] private int strength = 1;
     [SerializeField] private int speed = 1;
 
+    [SerializeField] private int currentDay = 1;
+
+    [SerializeField] private int currentEnergy = 3;
+    [SerializeField] private int maximumEnergy = 3;
+    [SerializeField] private int workoutEnergyCost = 1;
+
+    public int CurrentDay => currentDay;
+    public int CurrentEnergy => currentEnergy;
+    public int MaximumEnergy => maximumEnergy;
+
     public int Strength => strength;
     public int Speed => speed;
 
@@ -31,6 +41,16 @@ namespace IronGrind.Workouts
         return Guid.Empty;
       }
 
+      if (currentEnergy < workoutEnergyCost)
+      {
+        Debug.LogWarning(
+          "Not enough Energy to start a workout.");
+
+        return Guid.Empty;
+      }
+
+      currentEnergy -= workoutEnergyCost;
+
       activeAttemptId = Guid.NewGuid();
       activeExercise = exercise;
 
@@ -39,7 +59,9 @@ namespace IronGrind.Workouts
       LastRewardMessage = "";
 
       Debug.Log(
-        $"Started {exercise}. Attempt: {activeAttemptId}");
+        $"Started {exercise}. " +
+        $"Energy: {currentEnergy}/{maximumEnergy}. " +
+        $"Attempt: {activeAttemptId}");
 
       return activeAttemptId;
     }
@@ -116,6 +138,25 @@ namespace IronGrind.Workouts
         default:
           return 0;
       }
+    }
+
+    public void EndDay()
+    {
+      if (HasActiveWorkout)
+      {
+        Debug.LogWarning(
+          "Cannot end the day during a workout.");
+
+        return;
+      }
+
+      currentDay++;
+      currentEnergy = maximumEnergy;
+
+      Debug.Log(
+        $"Day {currentDay} started. " +
+        $"Energy restored to " +
+        $"{currentEnergy}/{maximumEnergy}.");
     }
   }
 }
