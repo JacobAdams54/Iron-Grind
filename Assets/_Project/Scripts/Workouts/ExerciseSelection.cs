@@ -39,7 +39,28 @@ namespace IronGrind.Workouts
 
     public void SelectTreadmill()
     {
-      gameFlow.StartWorkout(ExerciseType.Treadmill);
+      GameObject prefab = Resources.Load<GameObject>("Workouts/TreadmillWorkout");
+
+      if (prefab == null || prefab.GetComponent<TreadmillWorkout>() == null)
+      {
+        Debug.LogError("Treadmill workout prefab could not be loaded.");
+        return;
+      }
+
+      Guid attemptId = gameFlow.StartWorkout(ExerciseType.Treadmill);
+
+      if (attemptId == Guid.Empty)
+      {
+        return;
+      }
+
+      GameObject workoutObject = Instantiate(prefab, transform, false);
+
+      workoutObject.transform.SetAsLastSibling();
+
+      TreadmillWorkout workout = workoutObject.GetComponent<TreadmillWorkout>();
+
+      workout.Begin(gameFlow, attemptId);
     }
 
     public void SelectJumpRope()
