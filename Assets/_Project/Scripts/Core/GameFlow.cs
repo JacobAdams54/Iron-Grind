@@ -88,10 +88,7 @@ namespace IronGrind.Workouts
       switch (activeExercise)
       {
         case ExerciseType.BenchPress:
-          LastStrengthGain =
-            GetBenchPressReward(
-              difficulty,
-              succeeded);
+          LastStrengthGain = GetBenchPressReward(difficulty, succeeded);
 
           strength += LastStrengthGain;
 
@@ -100,7 +97,7 @@ namespace IronGrind.Workouts
           break;
 
         case ExerciseType.Treadmill:
-          LastSpeedGain = 1;
+          LastSpeedGain = GetTreadmillReward(difficulty, succeeded);
           speed += LastSpeedGain;
 
           LastRewardMessage =
@@ -123,6 +120,24 @@ namespace IronGrind.Workouts
     private int GetBenchPressReward(
       WorkoutDifficulty difficulty,
       bool succeeded)
+    {
+      switch (difficulty)
+      {
+        case WorkoutDifficulty.Light:
+          return succeeded ? 3 : 2;
+
+        case WorkoutDifficulty.Normal:
+          return succeeded ? 4 : 1;
+
+        case WorkoutDifficulty.Heavy:
+          return succeeded ? 8 : 0;
+
+        default:
+          return 0;
+      }
+    }
+
+   private int GetTreadmillReward(WorkoutDifficulty difficulty, bool succeeded)
     {
       switch (difficulty)
       {

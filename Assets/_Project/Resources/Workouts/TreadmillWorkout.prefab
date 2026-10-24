@@ -313,15 +313,19 @@ MonoBehaviour:
   difficultyText: {fileID: 6410586436238192305}
   instructionsText: {fileID: 4589286305757486131}
   timeText: {fileID: 8470859312514312620}
+  repsText: {fileID: 4613545464743725597}
   pointer: {fileID: 9026857575711228547}
   pointA: {fileID: 6309096792066482648}
   pointB: {fileID: 2669060612091985511}
   safeZone: {fileID: 2801885749444802469}
+  safeZoneSizeShrink: 10
+  safeZoneMinimumSize: 20
   safeZoneRange: 145
   lightSpeed: 500
   normalSpeed: 750
   heavySpeed: 1000
   workoutDuration: 20
+  targetReps: 15
 --- !u!1 &1677932239061780002
 GameObject:
   m_ObjectHideFlags: 0
@@ -2172,7 +2176,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 26, y: 37}
+  m_AnchoredPosition: {x: 26.5, y: 31.8}
   m_SizeDelta: {x: 150, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3907558771947126777

@@ -14,12 +14,14 @@ namespace IronGrind.Workouts
         [SerializeField] private TMP_Text difficultyText;
         [SerializeField] private TMP_Text instructionsText;
         [SerializeField] private TMP_Text timeText;
+        [SerializeField] private TMP_Text repsText;
 
         [SerializeField] private RectTransform pointer;
         [SerializeField] private Transform pointA;
         [SerializeField] private Transform pointB;
         [SerializeField] private RectTransform safeZone;
-        [SerializeField] private float safeZoneSize = 70f;
+        [SerializeField] private float safeZoneSizeShrink = 10f;
+        [SerializeField] private float safeZoneMinimumSize = 20f;
         [SerializeField] private float safeZoneRange = 145f;
 
         [SerializeField] private float lightSpeed = 500f;
@@ -27,7 +29,9 @@ namespace IronGrind.Workouts
         [SerializeField] private float heavySpeed = 1000f;
 
         [SerializeField] private float workoutDuration = 20f;
-
+        [SerializeField] private float targetReps = 15f;
+        private float shrinkPerHit;
+        private float startingSafeZoneSize;
         private GameFlow gameFlow;
         private Guid attemptId;
 
@@ -36,7 +40,7 @@ namespace IronGrind.Workouts
         private Vector3 targetPosition;
 
         private float timeLeft;
-        private int hits;
+        private int reps;
         private int misses;
 
         private bool workoutStarted;
@@ -47,7 +51,7 @@ namespace IronGrind.Workouts
             gameFlow = flow;
             attemptId = id;
 
-            hits = 0;
+            reps = 0;
             misses = 0;
 
             workoutStarted = false;
@@ -60,22 +64,23 @@ namespace IronGrind.Workouts
 
         public void SelectLight()
         {
-            StartSelectedWorkout(WorkoutDifficulty.Light, lightSpeed);
+            StartSelectedWorkout(WorkoutDifficulty.Light, lightSpeed, 0f);
         }
 
         public void SelectNormal()
         {
-            StartSelectedWorkout(WorkoutDifficulty.Normal, normalSpeed);
+            StartSelectedWorkout(WorkoutDifficulty.Normal, normalSpeed, safeZoneSizeShrink);
         }
 
         public void SelectHeavy()
         {
-            StartSelectedWorkout(WorkoutDifficulty.Heavy, heavySpeed);
+            StartSelectedWorkout(WorkoutDifficulty.Heavy, heavySpeed, safeZoneSizeShrink);
         }
 
         private void StartSelectedWorkout(
             WorkoutDifficulty difficulty,
-            float speed)
+            float speed,
+            float shrink)
         {
             if (workoutStarted)
             {
@@ -84,12 +89,15 @@ namespace IronGrind.Workouts
 
             workoutStarted = true;
 
+            shrinkPerHit = shrink;
+            safeZone.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, startingSafeZoneSize);
             selectedDifficulty = difficulty;
             moveSpeed = speed;
 
             timeLeft = workoutDuration;
-            hits = 0;
+            reps = 0;
             misses = 0;
+            UpdateRepsText();
 
             difficultyPanel.SetActive(false);
             workoutPanel.SetActive(true);
@@ -147,17 +155,31 @@ namespace IronGrind.Workouts
             }
         }
 
+        private void Awake()
+        {
+            startingSafeZoneSize = safeZone.rect.width;
+        }
+        private void UpdateRepsText()
+        {
+            repsText.text = $"Reps: {reps} / {targetReps}";
+        }
         private void CheckHit()
         {
             if (RectTransformUtility.RectangleContainsScreenPoint(
                     safeZone, pointer.position, null))
             {
-                hits++;
+                reps++;
+                UpdateRepsText();
 
                 Vector2 newPosition = safeZone.anchoredPosition;
-                newPosition.x = UnityEngine.Random.Range(
-                    -safeZoneRange, safeZoneRange);
+                newPosition.x = UnityEngine.Random.Range(-safeZoneRange, safeZoneRange);
                 safeZone.anchoredPosition = newPosition;
+                if (shrinkPerHit > 0f)
+                {
+                    float newWidth = Mathf.Max(safeZoneMinimumSize, safeZone.rect.width - shrinkPerHit);
+                    safeZone.SetSizeWithCurrentAnchors(
+                        RectTransform.Axis.Horizontal, newWidth);
+                }
             }
             else
             {
@@ -171,14 +193,19 @@ namespace IronGrind.Workouts
             timeLeft = 0f;
             UpdateTimeText();
 
-            bool accepted = gameFlow.FinishWorkout(attemptId);
+            bool succeeded = reps >= targetReps;
+            float accuracy = CalculateAccuracy();
+            string grade = CalculateGrade(accuracy);
+
+            bool accepted = gameFlow.FinishWorkout(attemptId, succeeded, selectedDifficulty);
 
             if (accepted)
             {
+                string result = succeeded ? "succeeded" : "failed";
                 instructionsText.text =
                     $"Workout complete!\n" +
-                    $"Hits: {hits}  Misses: {misses}\n" +
-                    $"{gameFlow.LastRewardMessage}";
+                    $"{gameFlow.LastRewardMessage}\n" +
+                    $"Grade: {grade} | Accuracy: {accuracy:P0}";
             }
             else
             {
@@ -186,6 +213,43 @@ namespace IronGrind.Workouts
             }
 
             returnButton.SetActive(true);
+        }
+
+        private float CalculateAccuracy()
+        {
+            int totalAttempts = reps + misses;
+            if (totalAttempts == 0)
+            {
+                return 0f;
+            }
+            return (float)reps / totalAttempts;
+        }
+
+        private string CalculateGrade(float accuracy)
+        {
+            int sRankReps = Mathf.CeilToInt(targetReps * 1.5f);
+
+            if (reps >= sRankReps && accuracy >= 0.95f)
+            {
+                return "S";
+            }
+
+            if (reps >= targetReps && accuracy >= 0.90f)
+            {
+                return "A";
+            }
+
+            if (reps >= targetReps)
+            {
+                return "B";
+            }
+
+            if (reps >= 1)
+            {
+                return "C";
+            }
+
+            return "F";
         }
 
         private void UpdateTimeText()
