@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f3ade064b96822741bf4a9d2cdf1f675
+guid: 5a65a4a89409c4d4cb8ca649eb99e887
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -9058455164722054863
-    second: semi-buff_0
+      213: 4770119100186595453
+    second: treadmill_2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -46,9 +46,9 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -77,7 +77,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: semi-buff_0
+      name: treadmill_2_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1984
-        height: 3968
+        x: 319
+        y: 59
+        width: 1202
+        height: 1802
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 13970fc7507e94280800000000000000
-      internalID: -9058455164722054863
+      spriteID: d709de66c0ed23240800000000000000
+      internalID: 4770119100186595453
       vertices: []
       indices: 
       edges: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      semi-buff_0: -9058455164722054863
+      treadmill_2_0: 4770119100186595453
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
