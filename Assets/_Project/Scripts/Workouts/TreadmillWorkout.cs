@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace IronGrind.Workouts
 {
@@ -30,6 +31,14 @@ namespace IronGrind.Workouts
 
         [SerializeField] private float workoutDuration = 20f;
         [SerializeField] private float targetReps = 15f;
+
+        [Header("Workout Animation")]
+        [SerializeField] private Image workoutAnimationImage;
+        [SerializeField] private Sprite treadmillFrame1;
+        [SerializeField] private Sprite treadmillFrame2;
+        [SerializeField] private float animationFrameDuration = 0.25f;
+
+
         private float shrinkPerHit;
         private float startingSafeZoneSize;
         private GameFlow gameFlow;
@@ -46,6 +55,9 @@ namespace IronGrind.Workouts
         private bool workoutStarted;
         private bool workoutActive;
 
+        private float animationTimer;
+        private bool showingSecondAnimationFrame;
+
         public void Begin(GameFlow flow, Guid id)
         {
             gameFlow = flow;
@@ -53,6 +65,8 @@ namespace IronGrind.Workouts
 
             reps = 0;
             misses = 0;
+
+            ResetWorkoutAnimation();
 
             workoutStarted = false;
             workoutActive = false;
@@ -97,6 +111,8 @@ namespace IronGrind.Workouts
             timeLeft = workoutDuration;
             reps = 0;
             misses = 0;
+
+            ResetWorkoutAnimation();
             UpdateRepsText();
 
             difficultyPanel.SetActive(false);
@@ -129,6 +145,7 @@ namespace IronGrind.Workouts
                 return;
             }
 
+            UpdateWorkoutAnimation();
             UpdateTimeText();
             MovePointer();
 
@@ -136,6 +153,46 @@ namespace IronGrind.Workouts
             {
                 CheckHit();
             }
+        }
+
+        private void ResetWorkoutAnimation()
+        {
+            animationTimer = 0f;
+            showingSecondAnimationFrame = false;
+            RefreshWorkoutAnimation();
+        }
+
+        private void UpdateWorkoutAnimation()
+        {
+            if (animationFrameDuration <= 0f)
+            {
+                return;
+            }
+
+            animationTimer += Time.deltaTime;
+
+            if (animationTimer >= animationFrameDuration)
+            {
+                animationTimer -= animationFrameDuration;
+
+                showingSecondAnimationFrame =
+                  !showingSecondAnimationFrame;
+
+                RefreshWorkoutAnimation();
+            }
+        }
+
+        private void RefreshWorkoutAnimation()
+        {
+            if (workoutAnimationImage == null)
+            {
+                return;
+            }
+
+            workoutAnimationImage.sprite =
+              showingSecondAnimationFrame
+                ? treadmillFrame2
+                : treadmillFrame1;
         }
 
         private void MovePointer()
@@ -190,6 +247,7 @@ namespace IronGrind.Workouts
         private void EndWorkout()
         {
             workoutActive = false;
+            ResetWorkoutAnimation();
             timeLeft = 0f;
             UpdateTimeText();
 
