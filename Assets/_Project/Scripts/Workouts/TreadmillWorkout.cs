@@ -201,7 +201,6 @@ namespace IronGrind.Workouts
 
             if (accepted)
             {
-                string result = succeeded ? "succeeded" : "failed";
                 instructionsText.text =
                     $"Workout complete!\n" +
                     $"{gameFlow.LastRewardMessage}\n" +
