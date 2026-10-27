@@ -32,6 +32,11 @@ namespace IronGrind.Workouts
         [SerializeField] private float workoutDuration = 20f;
         [SerializeField] private int targetReps = 2;
 
+        [Header("Workout Animation")]
+        [SerializeField] private Image workoutAnimationImage;
+        [SerializeField] private Sprite loweredFrame;
+        [SerializeField] private Sprite raisedFrame;
+
         private IronGrindInput input;
         private GameFlow gameFlow;
         private Guid attemptId;
@@ -49,6 +54,7 @@ namespace IronGrind.Workouts
 
         private bool workoutStarted;
         private bool workoutActive;
+        private bool showingSecondFrame;
 
         private void Awake()
         {
@@ -64,6 +70,9 @@ namespace IronGrind.Workouts
             progressSteps = 0;
             correctInputs = 0;
             incorrectInputs = 0;
+
+            showingSecondFrame = false;
+            UpdateWorkoutAnimation();
 
             workoutStarted = false;
             workoutActive = false;
@@ -110,6 +119,9 @@ namespace IronGrind.Workouts
             progressSteps = 0;
             correctInputs = 0;
             incorrectInputs = 0;
+
+            showingSecondFrame = false;
+            UpdateWorkoutAnimation();
 
             expectedKey = -1;
 
@@ -166,7 +178,11 @@ namespace IronGrind.Workouts
 
         private void HandlePress(int pressedKey)
         {
-            // A = -1, D = 1
+            if (showingSecondFrame)
+            {
+                showingSecondFrame = false;
+            }
+
             if (pressedKey == expectedKey)
             {
                 correctInputs++;
@@ -178,17 +194,18 @@ namespace IronGrind.Workouts
                 {
                     reps++;
                     progressSteps = 0;
-
                     expectedKey = -1;
+
+                    showingSecondFrame = true;
                 }
             }
             else
             {
                 incorrectInputs++;
-
                 progressSteps = Mathf.Max(0, progressSteps - 1);
             }
 
+            UpdateWorkoutAnimation();
             UpdateProgressBar();
             UpdateKeyVisuals();
             UpdateDisplay();
@@ -231,6 +248,19 @@ namespace IronGrind.Workouts
               $"Reps: {reps} / {targetReps}";
         }
 
+        private void UpdateWorkoutAnimation()
+        {
+            if (workoutAnimationImage == null)
+            {
+                return;
+            }
+
+            workoutAnimationImage.sprite =
+              showingSecondFrame
+                ? raisedFrame
+                : loweredFrame;
+        }
+
         private void EndWorkout()
         {
             if (!workoutActive)
@@ -240,6 +270,9 @@ namespace IronGrind.Workouts
 
             workoutActive = false;
             timeRemaining = 0f;
+
+            showingSecondFrame = false;
+            UpdateWorkoutAnimation();
 
             input.Workout.Disable();
 
