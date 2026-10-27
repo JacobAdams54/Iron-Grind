@@ -1,0 +1,264 @@
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace IronGrind.Workouts
+{
+    public class TreadmillWorkout : MonoBehaviour
+    {
+        [SerializeField] private GameObject difficultyPanel;
+        [SerializeField] private GameObject workoutPanel;
+        [SerializeField] private GameObject returnButton;
+
+        [SerializeField] private TMP_Text difficultyText;
+        [SerializeField] private TMP_Text instructionsText;
+        [SerializeField] private TMP_Text timeText;
+        [SerializeField] private TMP_Text repsText;
+
+        [SerializeField] private RectTransform pointer;
+        [SerializeField] private Transform pointA;
+        [SerializeField] private Transform pointB;
+        [SerializeField] private RectTransform safeZone;
+        [SerializeField] private float safeZoneSizeShrink = 10f;
+        [SerializeField] private float safeZoneMinimumSize = 20f;
+        [SerializeField] private float safeZoneRange = 145f;
+
+        [SerializeField] private float lightSpeed = 500f;
+        [SerializeField] private float normalSpeed = 750f;
+        [SerializeField] private float heavySpeed = 1000f;
+
+        [SerializeField] private float workoutDuration = 20f;
+        [SerializeField] private float targetReps = 15f;
+        private float shrinkPerHit;
+        private float startingSafeZoneSize;
+        private GameFlow gameFlow;
+        private Guid attemptId;
+
+        private WorkoutDifficulty selectedDifficulty;
+        private float moveSpeed;
+        private Vector3 targetPosition;
+
+        private float timeLeft;
+        private int reps;
+        private int misses;
+
+        private bool workoutStarted;
+        private bool workoutActive;
+
+        public void Begin(GameFlow flow, Guid id)
+        {
+            gameFlow = flow;
+            attemptId = id;
+
+            reps = 0;
+            misses = 0;
+
+            workoutStarted = false;
+            workoutActive = false;
+
+            difficultyPanel.SetActive(true);
+            workoutPanel.SetActive(false);
+            returnButton.SetActive(false);
+        }
+
+        public void SelectLight()
+        {
+            StartSelectedWorkout(WorkoutDifficulty.Light, lightSpeed, 0f);
+        }
+
+        public void SelectNormal()
+        {
+            StartSelectedWorkout(WorkoutDifficulty.Normal, normalSpeed, safeZoneSizeShrink);
+        }
+
+        public void SelectHeavy()
+        {
+            StartSelectedWorkout(WorkoutDifficulty.Heavy, heavySpeed, safeZoneSizeShrink);
+        }
+
+        private void StartSelectedWorkout(
+            WorkoutDifficulty difficulty,
+            float speed,
+            float shrink)
+        {
+            if (workoutStarted)
+            {
+                return;
+            }
+
+            workoutStarted = true;
+
+            shrinkPerHit = shrink;
+            safeZone.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, startingSafeZoneSize);
+            selectedDifficulty = difficulty;
+            moveSpeed = speed;
+
+            timeLeft = workoutDuration;
+            reps = 0;
+            misses = 0;
+            UpdateRepsText();
+
+            difficultyPanel.SetActive(false);
+            workoutPanel.SetActive(true);
+            returnButton.SetActive(false);
+
+            pointer.position = pointA.position;
+            targetPosition = pointB.position;
+
+            difficultyText.text = $"{selectedDifficulty} Treadmill";
+            instructionsText.text =
+                "Press SPACE when the pointer is in the green zone";
+            UpdateTimeText();
+
+            workoutActive = true;
+        }
+
+        private void Update()
+        {
+            if (!workoutActive)
+            {
+                return;
+            }
+
+            timeLeft -= Time.deltaTime;
+
+            if (timeLeft <= 0f)
+            {
+                EndWorkout();
+                return;
+            }
+
+            UpdateTimeText();
+            MovePointer();
+
+            if (Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+                CheckHit();
+            }
+        }
+
+        private void MovePointer()
+        {
+            pointer.position = Vector3.MoveTowards(
+                pointer.position,
+                targetPosition,
+                moveSpeed * Time.deltaTime);
+
+            if (Vector3.Distance(pointer.position, pointA.position) < 0.1f)
+            {
+                targetPosition = pointB.position;
+            }
+            else if (Vector3.Distance(pointer.position, pointB.position) < 0.1f)
+            {
+                targetPosition = pointA.position;
+            }
+        }
+
+        private void Awake()
+        {
+            startingSafeZoneSize = safeZone.rect.width;
+        }
+        private void UpdateRepsText()
+        {
+            repsText.text = $"Reps: {reps} / {targetReps}";
+        }
+        private void CheckHit()
+        {
+            if (RectTransformUtility.RectangleContainsScreenPoint(
+                    safeZone, pointer.position, null))
+            {
+                reps++;
+                UpdateRepsText();
+
+                Vector2 newPosition = safeZone.anchoredPosition;
+                newPosition.x = UnityEngine.Random.Range(-safeZoneRange, safeZoneRange);
+                safeZone.anchoredPosition = newPosition;
+                if (shrinkPerHit > 0f)
+                {
+                    float newWidth = Mathf.Max(safeZoneMinimumSize, safeZone.rect.width - shrinkPerHit);
+                    safeZone.SetSizeWithCurrentAnchors(
+                        RectTransform.Axis.Horizontal, newWidth);
+                }
+            }
+            else
+            {
+                misses++;
+            }
+        }
+
+        private void EndWorkout()
+        {
+            workoutActive = false;
+            timeLeft = 0f;
+            UpdateTimeText();
+
+            bool succeeded = reps >= targetReps;
+            float accuracy = CalculateAccuracy();
+            string grade = CalculateGrade(accuracy);
+
+            bool accepted = gameFlow.FinishWorkout(attemptId, succeeded, selectedDifficulty);
+
+            if (accepted)
+            {
+                instructionsText.text =
+                    $"Workout complete!\n" +
+                    $"{gameFlow.LastRewardMessage}\n" +
+                    $"Grade: {grade} | Accuracy: {accuracy:P0}";
+            }
+            else
+            {
+                instructionsText.text = "Workout result rejected.";
+            }
+
+            returnButton.SetActive(true);
+        }
+
+        private float CalculateAccuracy()
+        {
+            int totalAttempts = reps + misses;
+            if (totalAttempts == 0)
+            {
+                return 0f;
+            }
+            return (float)reps / totalAttempts;
+        }
+
+        private string CalculateGrade(float accuracy)
+        {
+            int sRankReps = Mathf.CeilToInt(targetReps * 1.5f);
+
+            if (reps >= sRankReps && accuracy >= 0.95f)
+            {
+                return "S";
+            }
+
+            if (reps >= targetReps && accuracy >= 0.90f)
+            {
+                return "A";
+            }
+
+            if (reps >= targetReps)
+            {
+                return "B";
+            }
+
+            if (reps >= 1)
+            {
+                return "C";
+            }
+
+            return "F";
+        }
+
+        private void UpdateTimeText()
+        {
+            timeText.text = $"Time: {Mathf.CeilToInt(timeLeft)}";
+        }
+
+        public void ReturnToGym()
+        {
+            Destroy(gameObject);
+        }
+    }
+}
