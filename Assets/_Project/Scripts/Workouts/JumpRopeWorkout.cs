@@ -29,6 +29,12 @@ namespace IronGrind.Workouts
         [SerializeField] private Color missedWindowColor = Color.red;
         [SerializeField] private Color disabledWindowColor = Color.gray;
 
+        [Header("Workout Animation")]
+        [SerializeField] private Image workoutAnimationImage;
+        [SerializeField] private Sprite jumpRopeFrame1;
+        [SerializeField] private Sprite jumpRopeFrame2;
+
+
         private IronGrindInput input;
         private GameFlow gameFlow;
         private Guid attemptId;
@@ -54,6 +60,8 @@ namespace IronGrind.Workouts
 
             timeRemaining = workoutDuration;
             cycleTimer = 0f;
+
+            RefreshWorkoutAnimation(0f);
 
             successfulJumps = 0;
             misses = 0;
@@ -113,6 +121,8 @@ namespace IronGrind.Workouts
             float cycleProgress =
               cycleTimer / cycleDuration;
 
+            RefreshWorkoutAnimation(cycleProgress);
+
             ropePivot.localEulerAngles =
               new Vector3(
                 0f,
@@ -168,6 +178,7 @@ namespace IronGrind.Workouts
             }
 
             workoutActive = false;
+            RefreshWorkoutAnimation(0f);
             timeRemaining = 0f;
 
             input.Workout.Disable();
@@ -203,6 +214,19 @@ namespace IronGrind.Workouts
 
             missesText.text =
               $"Misses: {misses}";
+        }
+
+        private void RefreshWorkoutAnimation(float cycleProgress)
+        {
+            if (workoutAnimationImage == null)
+            {
+                return;
+            }
+
+            workoutAnimationImage.sprite =
+              cycleProgress < 0.5f
+                ? jumpRopeFrame1
+                : jumpRopeFrame2;
         }
 
         public void ReturnToGym()
