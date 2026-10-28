@@ -29,6 +29,13 @@ namespace IronGrind.Workouts
         [SerializeField] private RectTransform startZone;
         [SerializeField] private Image startFill;
 
+        [Header("Custom Cursor")]
+        [SerializeField] private RectTransform customCursor;
+        [SerializeField] private Image customCursorImage;
+        [SerializeField] private Color waitingCursorColor = Color.yellow;
+        [SerializeField] private Color onTrackCursorColor = Color.cyan;
+        [SerializeField] private Color offTrackCursorColor = Color.red;
+
         [Header("Workout Settings")]
         [SerializeField] private float workoutDuration = 20f;
         [SerializeField] private float startHoldDuration = 3f;
@@ -64,7 +71,6 @@ namespace IronGrind.Workouts
 
         private GameFlow gameFlow;
         private Guid attemptId;
-
         private WorkoutState state = WorkoutState.Finished;
 
         private float timeRemaining;
@@ -78,7 +84,6 @@ namespace IronGrind.Workouts
 
         private int successfulJumps;
         private int misses;
-
         private bool hasPreviousAngle;
         private bool waitingForOrbitStart;
 
@@ -86,27 +91,24 @@ namespace IronGrind.Workouts
         {
             gameFlow = flow;
             attemptId = id;
-
             timeRemaining = workoutDuration;
             successfulJumps = 0;
             misses = 0;
-
             startHoldTimer = 0f;
             feedbackTimer = 0f;
-
-            ResetOrbitValues();
             waitingForOrbitStart = false;
             state = WorkoutState.WaitingForStart;
 
+            ResetOrbitValues();
             startFill.fillAmount = 0f;
             orbitTrackImage.color = normalTrackColor;
-
             feedbackText.color = normalTextColor;
             feedbackText.text = "PLACE CURSOR";
-            instructionsText.text =
-                "Keep the cursor inside START for 3 seconds";
-
+            instructionsText.text = "Keep the cursor inside START for 3 seconds";
             returnButton.SetActive(false);
+
+            Cursor.visible = false;
+            customCursor.gameObject.SetActive(true);
 
             RefreshWorkoutAnimation(0f);
             UpdateDisplay();
@@ -114,6 +116,8 @@ namespace IronGrind.Workouts
 
         private void Update()
         {
+            UpdateCustomCursor();
+
             switch (state)
             {
                 case WorkoutState.WaitingForStart:
@@ -137,12 +141,9 @@ namespace IronGrind.Workouts
             }
 
             startHoldTimer += Time.deltaTime;
-            startFill.fillAmount =
-                Mathf.Clamp01(startHoldTimer / startHoldDuration);
+            startFill.fillAmount = Mathf.Clamp01(startHoldTimer / startHoldDuration);
 
-            int secondsRemaining = Mathf.CeilToInt(
-                startHoldDuration - startHoldTimer);
-
+            int secondsRemaining = Mathf.CeilToInt(startHoldDuration - startHoldTimer);
             feedbackText.text = Mathf.Max(1, secondsRemaining).ToString();
 
             if (startHoldTimer >= startHoldDuration)
@@ -155,14 +156,10 @@ namespace IronGrind.Workouts
         {
             state = WorkoutState.Active;
             timeRemaining = workoutDuration;
-
-            instructionsText.text =
-                "Trace clockwise circles and stay on the track";
-
+            instructionsText.text = "Trace clockwise circles and stay on the track";
             ShowFeedback("GO!", successTextColor, successTrackColor);
 
-            if (TryGetPointerOrbitData(out float angle, out bool onTrack) &&
-                onTrack)
+            if (TryGetPointerOrbitData(out float angle, out bool onTrack) && onTrack)
             {
                 BeginOrbit(angle);
             }
@@ -236,9 +233,7 @@ namespace IronGrind.Workouts
                 return;
             }
 
-            float angleDelta =
-                Mathf.DeltaAngle(previousAngle, angle);
-
+            float angleDelta = Mathf.DeltaAngle(previousAngle, angle);
             previousAngle = angle;
 
             if (Mathf.Abs(angleDelta) > maximumAngleStep)
@@ -260,12 +255,9 @@ namespace IronGrind.Workouts
             }
 
             orbitProgressDegrees += angleDelta;
+            RefreshWorkoutAnimation(Mathf.Clamp01(orbitProgressDegrees / 360f));
 
-            RefreshWorkoutAnimation(
-                Mathf.Clamp01(orbitProgressDegrees / 360f));
-
-            if (orbitProgressDegrees >= completionDegrees &&
-                IsNearStartAngle(angle))
+            if (orbitProgressDegrees >= completionDegrees && IsNearStartAngle(angle))
             {
                 CompleteOrbit(angle);
             }
@@ -280,28 +272,14 @@ namespace IronGrind.Workouts
             }
 
             successfulJumps++;
+            bool perfect = Mathf.Abs(orbitElapsed - idealOrbitDuration) <= perfectTimeTolerance;
 
-            bool perfect = Mathf.Abs(
-                orbitElapsed - idealOrbitDuration) <=
-                perfectTimeTolerance;
-
-            if (perfect)
-            {
-                ShowFeedback(
-                    "PERFECT!",
-                    perfectTextColor,
-                    successTrackColor);
-            }
-            else
-            {
-                ShowFeedback(
-                    "GOOD!",
-                    successTextColor,
-                    successTrackColor);
-            }
+            ShowFeedback(
+                perfect ? "PERFECT!" : "GOOD!",
+                perfect ? perfectTextColor : successTextColor,
+                successTrackColor);
 
             BeginOrbit(currentAngle);
-            UpdateDisplay();
         }
 
         private void RegisterMiss()
@@ -314,16 +292,13 @@ namespace IronGrind.Workouts
             misses++;
             waitingForOrbitStart = true;
             ResetOrbitValues();
-
             RefreshWorkoutAnimation(0f);
             ShowFeedback("MISS!", missedTextColor, missedTrackColor);
-            UpdateDisplay();
         }
 
         private void BeginOrbit(float startingAngle)
         {
             ResetOrbitValues();
-
             previousAngle = startingAngle;
             hasPreviousAngle = true;
             waitingForOrbitStart = false;
@@ -346,9 +321,7 @@ namespace IronGrind.Workouts
             hasPreviousAngle = false;
         }
 
-        private bool TryGetPointerOrbitData(
-            out float clockwiseAngle,
-            out bool onTrack)
+        private bool TryGetPointerOrbitData(out float clockwiseAngle, out bool onTrack)
         {
             clockwiseAngle = 0f;
             onTrack = false;
@@ -358,34 +331,20 @@ namespace IronGrind.Workouts
                 return false;
             }
 
-            Vector2 mousePosition =
-                Mouse.current.position.ReadValue();
+            Vector2 mousePosition = Mouse.current.position.ReadValue();
 
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                    orbitArea,
-                    mousePosition,
-                    null,
-                    out Vector2 localPoint))
+                    orbitArea, mousePosition, null, out Vector2 localPoint))
             {
                 return false;
             }
 
-            Vector2 fromCenter =
-                localPoint - orbitArea.rect.center;
+            Vector2 fromCenter = localPoint - orbitArea.rect.center;
+            float counterClockwiseAngle = Mathf.Atan2(fromCenter.y, fromCenter.x) * Mathf.Rad2Deg;
 
-            float radius = fromCenter.magnitude;
-
-            float counterClockwiseAngle =
-                Mathf.Atan2(fromCenter.y, fromCenter.x) *
-                Mathf.Rad2Deg;
-
-            clockwiseAngle = Mathf.Repeat(
-                270f - counterClockwiseAngle,
-                360f);
-
-            onTrack =
-                Mathf.Abs(radius - orbitRadius) <= trackTolerance;
-
+            // Bottom is 0 degrees. Increasing values move clockwise.
+            clockwiseAngle = Mathf.Repeat(270f - counterClockwiseAngle, 360f);
+            onTrack = Mathf.Abs(fromCenter.magnitude - orbitRadius) <= trackTolerance;
             return true;
         }
 
@@ -396,39 +355,47 @@ namespace IronGrind.Workouts
                 return false;
             }
 
-            Vector2 mousePosition =
-                Mouse.current.position.ReadValue();
+            Vector2 mousePosition = Mouse.current.position.ReadValue();
 
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                    circle,
-                    mousePosition,
-                    null,
-                    out Vector2 localPoint))
+                    circle, mousePosition, null, out Vector2 localPoint))
             {
                 return false;
             }
 
-            Vector2 fromCenter =
-                localPoint - circle.rect.center;
-
-            float circleRadius = Mathf.Min(
-                circle.rect.width,
-                circle.rect.height) * 0.5f;
-
-            return fromCenter.sqrMagnitude <=
-                   circleRadius * circleRadius;
+            Vector2 fromCenter = localPoint - circle.rect.center;
+            float radius = Mathf.Min(circle.rect.width, circle.rect.height) * 0.5f;
+            return fromCenter.sqrMagnitude <= radius * radius;
         }
 
         private bool IsNearStartAngle(float angle)
         {
-            return angle <= startAngleTolerance ||
-                   angle >= 360f - startAngleTolerance;
+            return angle <= startAngleTolerance || angle >= 360f - startAngleTolerance;
         }
 
-        private void ShowFeedback(
-            string message,
-            Color textColor,
-            Color trackColor)
+        private void UpdateCustomCursor()
+        {
+            if (customCursor == null || customCursorImage == null || Mouse.current == null)
+            {
+                return;
+            }
+
+            Vector2 mousePosition = Mouse.current.position.ReadValue();
+            customCursor.position = new Vector3(mousePosition.x, mousePosition.y, 0f);
+
+            Color cursorColor = waitingCursorColor;
+
+            if (state == WorkoutState.Active &&
+                TryGetPointerOrbitData(out _, out bool onTrack))
+            {
+                cursorColor = onTrack ? onTrackCursorColor : offTrackCursorColor;
+            }
+
+            customCursorImage.color = cursorColor;
+            customCursor.SetAsLastSibling();
+        }
+
+        private void ShowFeedback(string message, Color textColor, Color trackColor)
         {
             feedbackText.text = message;
             feedbackText.color = textColor;
@@ -452,9 +419,7 @@ namespace IronGrind.Workouts
 
             orbitTrackImage.color = normalTrackColor;
             feedbackText.color = normalTextColor;
-            feedbackText.text = waitingForOrbitStart
-                ? "RETURN TO START"
-                : string.Empty;
+            feedbackText.text = waitingForOrbitStart ? "RETURN TO START" : string.Empty;
         }
 
         private void EndWorkout()
@@ -466,25 +431,19 @@ namespace IronGrind.Workouts
 
             state = WorkoutState.Finished;
             timeRemaining = 0f;
-
             RefreshWorkoutAnimation(0f);
 
             bool accepted = gameFlow.FinishWorkout(attemptId);
 
             if (accepted)
             {
-                instructionsText.text =
-                    $"Workout complete! Successful jumps: " +
-                    $"{successfulJumps}";
-
+                instructionsText.text = $"Workout complete! Successful jumps: {successfulJumps}";
                 feedbackText.text = "COMPLETE!";
                 feedbackText.color = successTextColor;
             }
             else
             {
-                instructionsText.text =
-                    "Workout result rejected.";
-
+                instructionsText.text = "Workout result rejected.";
                 feedbackText.text = "ERROR";
                 feedbackText.color = missedTextColor;
             }
@@ -492,38 +451,45 @@ namespace IronGrind.Workouts
             startFill.fillAmount = 0f;
             orbitTrackImage.color = disabledTrackColor;
             returnButton.SetActive(true);
-
+            RestoreSystemCursor();
             UpdateDisplay();
         }
 
         private void UpdateDisplay()
         {
-            timeText.text =
-                $"Time: {Mathf.CeilToInt(timeRemaining)}";
-
-            jumpsText.text =
-                $"Jumps: {successfulJumps}";
-
-            missesText.text =
-                $"Misses: {misses}";
+            timeText.text = $"Time: {Mathf.CeilToInt(timeRemaining)}";
+            jumpsText.text = $"Jumps: {successfulJumps}";
+            missesText.text = $"Misses: {misses}";
         }
 
         private void RefreshWorkoutAnimation(float orbitProgress)
         {
-            if (workoutAnimationImage == null)
+            if (workoutAnimationImage != null)
             {
-                return;
-            }
-
-            workoutAnimationImage.sprite =
-                orbitProgress < 0.5f
+                workoutAnimationImage.sprite = orbitProgress < 0.5f
                     ? jumpRopeFrame1
                     : jumpRopeFrame2;
+            }
+        }
+
+        private void RestoreSystemCursor()
+        {
+            Cursor.visible = true;
+
+            if (customCursor != null)
+            {
+                customCursor.gameObject.SetActive(false);
+            }
         }
 
         public void ReturnToGym()
         {
             Destroy(gameObject);
+        }
+
+        private void OnDestroy()
+        {
+            RestoreSystemCursor();
         }
     }
 }
