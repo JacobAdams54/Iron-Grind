@@ -21,10 +21,10 @@ namespace IronGrind.Workouts
         [SerializeField] private Transform pointA;
         [SerializeField] private Transform pointB;
         [SerializeField] private RectTransform safeZone;
-        [SerializeField] private float safeZoneSizeShrink = 10f;
-        [SerializeField] private float safeZoneMinimumSize = 20f;
         [SerializeField] private float safeZoneRange = 145f;
-
+        [SerializeField] private float normalSafeZoneShrink = 2f;
+        [SerializeField] private float heavySafeZoneShrink = 4f;
+        [SerializeField] private float safeZoneMinimumSize = 12f;
         [SerializeField] private float lightSpeed = 500f;
         [SerializeField] private float normalSpeed = 750f;
         [SerializeField] private float heavySpeed = 1000f;
@@ -78,17 +78,26 @@ namespace IronGrind.Workouts
 
         public void SelectLight()
         {
-            StartSelectedWorkout(WorkoutDifficulty.Light, lightSpeed, 0f);
+            StartSelectedWorkout(
+                WorkoutDifficulty.Light,
+                lightSpeed,
+                0f);
         }
 
         public void SelectNormal()
         {
-            StartSelectedWorkout(WorkoutDifficulty.Normal, normalSpeed, safeZoneSizeShrink);
+            StartSelectedWorkout(
+                WorkoutDifficulty.Normal,
+                normalSpeed,
+                normalSafeZoneShrink);
         }
 
         public void SelectHeavy()
         {
-            StartSelectedWorkout(WorkoutDifficulty.Heavy, heavySpeed, safeZoneSizeShrink);
+            StartSelectedWorkout(
+                WorkoutDifficulty.Heavy,
+                heavySpeed,
+                heavySafeZoneShrink);
         }
 
         private void StartSelectedWorkout(
