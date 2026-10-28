@@ -380,7 +380,7 @@ namespace IronGrind.Workouts
                 Mathf.Rad2Deg;
 
             clockwiseAngle = Mathf.Repeat(
-                90f - counterClockwiseAngle,
+                270f - counterClockwiseAngle,
                 360f);
 
             onTrack =
