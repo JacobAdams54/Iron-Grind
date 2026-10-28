@@ -56,7 +56,8 @@ namespace IronGrind.Workouts
         [Header("Feedback")]
         [SerializeField] private float feedbackDuration = 0.45f;
         [SerializeField] private Color normalTrackColor = Color.gray;
-        [SerializeField] private Color successTrackColor = Color.cyan;
+        [SerializeField] private Color successTrackColor = Color.green;
+        [SerializeField] private Color perfectTrackColor = Color.cyan;
         [SerializeField] private Color missedTrackColor = Color.red;
         [SerializeField] private Color disabledTrackColor = Color.gray;
         [SerializeField] private Color normalTextColor = Color.black;
@@ -277,7 +278,7 @@ namespace IronGrind.Workouts
             ShowFeedback(
                 perfect ? "PERFECT!" : "GOOD!",
                 perfect ? perfectTextColor : successTextColor,
-                successTrackColor);
+                perfect ? perfectTrackColor : successTrackColor);
 
             BeginOrbit(currentAngle);
         }
