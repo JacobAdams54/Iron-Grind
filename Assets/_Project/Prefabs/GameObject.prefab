@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7329810792653540254}
   - component: {fileID: 8358717844853407503}
   m_Layer: 0
-  m_Name: GameFlow
+  m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -46,3 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.GameFlow
   strength: 1
   speed: 1
+  currentDay: 1
+  currentEnergy: 3
+  maximumEnergy: 3
+  workoutEnergyCost: 1
