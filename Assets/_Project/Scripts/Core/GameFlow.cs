@@ -39,6 +39,9 @@ namespace IronGrind.Workouts
       }
     }
 
+    public bool JumpRopeAvailable =>
+      !jumpRopeBonusEarnedThisWeek;
+
     public int Strength => strength;
     public int Speed => speed;
 
@@ -69,12 +72,37 @@ namespace IronGrind.Workouts
       }
     }
 
+    public bool CanStartWorkout(ExerciseType exercise)
+    {
+      if (HasActiveWorkout)
+      {
+        return false;
+      }
+
+      if (exercise == ExerciseType.JumpRope &&
+          !JumpRopeAvailable)
+      {
+        return false;
+      }
+
+      return currentEnergy >= GetWorkoutEnergyCost(exercise);
+    }
+
     public Guid StartWorkout(ExerciseType exercise)
     {
       if (HasActiveWorkout)
       {
         Debug.LogWarning(
           "Cannot start another workout right now.");
+
+        return Guid.Empty;
+      }
+
+      if (exercise == ExerciseType.JumpRope &&
+          !JumpRopeAvailable)
+      {
+        Debug.LogWarning(
+          "Jump Rope has already been completed this week.");
 
         return Guid.Empty;
       }

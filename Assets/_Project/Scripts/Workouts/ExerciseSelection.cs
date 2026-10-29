@@ -1,11 +1,22 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace IronGrind.Workouts
 {
   public class ExerciseSelection : MonoBehaviour
   {
     [SerializeField] private GameFlow gameFlow;
+    [SerializeField] private Button jumpRopeButton;
+
+    private void Update()
+    {
+      if (jumpRopeButton != null)
+      {
+        jumpRopeButton.interactable =
+          gameFlow.CanStartWorkout(ExerciseType.JumpRope);
+      }
+    }
 
     public void SelectBenchPress()
     {
