@@ -23,7 +23,8 @@ namespace IronGrind.Workouts
       speedText.text = $"Speed: {gameFlow.Speed}";
       dayText.text = $"Day {gameFlow.CurrentDay}";
       energyText.text =
-        $"Energy: {gameFlow.CurrentEnergy}/{gameFlow.MaximumEnergy}";
+        $"Energy: {gameFlow.CurrentEnergy}/{gameFlow.MaximumEnergy}\n" +
+        $"Jump Rope Bonus: {gameFlow.JumpRopeBonusStatus}";
 
       endDayButton.interactable = !gameFlow.HasActiveWorkout;
     }

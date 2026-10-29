@@ -39,6 +39,7 @@ namespace IronGrind.Workouts
         [Header("Workout Settings")]
         [SerializeField] private float workoutDuration = 20f;
         [SerializeField] private float startHoldDuration = 3f;
+        [SerializeField, Min(1)] private int requiredSuccessfulJumps = 1;
 
         [Header("Orbit Settings")]
         [SerializeField] private float orbitRadius = 32f;
@@ -105,7 +106,8 @@ namespace IronGrind.Workouts
             orbitTrackImage.color = normalTrackColor;
             feedbackText.color = normalTextColor;
             feedbackText.text = "PLACE CURSOR";
-            instructionsText.text = "Keep the cursor inside START for 3 seconds";
+            instructionsText.text =
+                $"Hold inside START. Goal: {requiredSuccessfulJumps} successful jump(s).";
             returnButton.SetActive(false);
 
             Cursor.visible = false;
@@ -157,7 +159,8 @@ namespace IronGrind.Workouts
         {
             state = WorkoutState.Active;
             timeRemaining = workoutDuration;
-            instructionsText.text = "Trace clockwise circles and stay on the track";
+            instructionsText.text =
+                $"Trace clockwise circles. Goal: {requiredSuccessfulJumps} successful jump(s).";
             ShowFeedback("GO!", successTextColor, successTrackColor);
 
             if (TryGetPointerOrbitData(out float angle, out bool onTrack) && onTrack)
@@ -434,13 +437,30 @@ namespace IronGrind.Workouts
             timeRemaining = 0f;
             RefreshWorkoutAnimation(0f);
 
-            bool accepted = gameFlow.FinishWorkout(attemptId);
+            bool succeeded =
+                successfulJumps >= requiredSuccessfulJumps;
+
+            bool accepted =
+                gameFlow.FinishWorkout(attemptId, succeeded);
 
             if (accepted)
             {
-                instructionsText.text = $"Workout complete! Successful jumps: {successfulJumps}";
-                feedbackText.text = "COMPLETE!";
-                feedbackText.color = successTextColor;
+                if (succeeded)
+                {
+                    instructionsText.text =
+                        $"Workout complete! Successful jumps: {successfulJumps}\n" +
+                        gameFlow.LastRewardMessage;
+                    feedbackText.text = "SUCCESS!";
+                    feedbackText.color = successTextColor;
+                }
+                else
+                {
+                    instructionsText.text =
+                        $"Workout failed. You needed {requiredSuccessfulJumps} " +
+                        $"successful jump(s).\n{gameFlow.LastRewardMessage}";
+                    feedbackText.text = "FAILED";
+                    feedbackText.color = missedTextColor;
+                }
             }
             else
             {
