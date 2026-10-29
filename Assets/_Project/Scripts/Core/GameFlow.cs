@@ -12,7 +12,6 @@ namespace IronGrind.Workouts
 
     [SerializeField] private int currentEnergy = 3;
     [SerializeField] private int maximumEnergy = 3;
-    [SerializeField] private int workoutEnergyCost = 1;
 
     public int CurrentDay => currentDay;
     public int CurrentEnergy => currentEnergy;
@@ -31,6 +30,23 @@ namespace IronGrind.Workouts
     public bool HasActiveWorkout =>
       activeAttemptId != Guid.Empty;
 
+    public int GetWorkoutEnergyCost(ExerciseType exercise)
+    {
+      switch (exercise)
+      {
+        case ExerciseType.BenchPress:
+        case ExerciseType.Treadmill:
+          return 1;
+
+        case ExerciseType.JumpRope:
+          return 2;
+
+        default:
+          throw new ArgumentOutOfRangeException(
+            nameof(exercise), exercise, "Unknown exercise type.");
+      }
+    }
+
     public Guid StartWorkout(ExerciseType exercise)
     {
       if (HasActiveWorkout)
@@ -41,15 +57,18 @@ namespace IronGrind.Workouts
         return Guid.Empty;
       }
 
-      if (currentEnergy < workoutEnergyCost)
+      int energyCost = GetWorkoutEnergyCost(exercise);
+
+      if (currentEnergy < energyCost)
       {
         Debug.LogWarning(
-          "Not enough Energy to start a workout.");
+          $"Not enough Energy. {exercise} costs " +
+          $"{energyCost} Energy.");
 
         return Guid.Empty;
       }
 
-      currentEnergy -= workoutEnergyCost;
+      currentEnergy -= energyCost;
 
       activeAttemptId = Guid.NewGuid();
       activeExercise = exercise;
@@ -60,6 +79,7 @@ namespace IronGrind.Workouts
 
       Debug.Log(
         $"Started {exercise}. " +
+        $"Cost: {energyCost} Energy. " +
         $"Energy: {currentEnergy}/{maximumEnergy}. " +
         $"Attempt: {activeAttemptId}");
 
@@ -137,7 +157,9 @@ namespace IronGrind.Workouts
       }
     }
 
-   private int GetTreadmillReward(WorkoutDifficulty difficulty, bool succeeded)
+    private int GetTreadmillReward(
+      WorkoutDifficulty difficulty,
+      bool succeeded)
     {
       switch (difficulty)
       {
