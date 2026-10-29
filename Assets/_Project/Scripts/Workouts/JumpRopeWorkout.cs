@@ -16,6 +16,7 @@ namespace IronGrind.Workouts
         }
 
         [Header("UI")]
+        [SerializeField] private TMP_Text difficultyText;
         [SerializeField] private TMP_Text timeText;
         [SerializeField] private TMP_Text jumpsText;
         [SerializeField] private TMP_Text missesText;
@@ -73,6 +74,7 @@ namespace IronGrind.Workouts
 
         private GameFlow gameFlow;
         private Guid attemptId;
+        private WorkoutDifficulty selectedDifficulty;
         private WorkoutState state = WorkoutState.Finished;
 
         private float timeRemaining;
@@ -93,6 +95,8 @@ namespace IronGrind.Workouts
         {
             gameFlow = flow;
             attemptId = id;
+            selectedDifficulty =
+                (WorkoutDifficulty)UnityEngine.Random.Range(0, 3);
             timeRemaining = workoutDuration;
             successfulJumps = 0;
             misses = 0;
@@ -106,6 +110,8 @@ namespace IronGrind.Workouts
             orbitTrackImage.color = normalTrackColor;
             feedbackText.color = normalTextColor;
             feedbackText.text = "PLACE CURSOR";
+            difficultyText.text =
+                $"Difficulty: {selectedDifficulty}";
             instructionsText.text =
                 $"Hold inside START. Goal: {requiredSuccessfulJumps} successful jump(s).";
             returnButton.SetActive(false);
@@ -441,7 +447,10 @@ namespace IronGrind.Workouts
                 successfulJumps >= requiredSuccessfulJumps;
 
             bool accepted =
-                gameFlow.FinishWorkout(attemptId, succeeded);
+                gameFlow.FinishWorkout(
+                    attemptId,
+                    succeeded,
+                    selectedDifficulty);
 
             if (accepted)
             {
