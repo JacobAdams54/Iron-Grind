@@ -13,9 +13,34 @@ namespace IronGrind.Workouts
     [SerializeField] private int currentEnergy = 3;
     [SerializeField] private int maximumEnergy = 3;
 
+    private bool jumpRopeBonusEarnedThisWeek;
+    private bool jumpRopeBonusActive;
+
     public int CurrentDay => currentDay;
     public int CurrentEnergy => currentEnergy;
-    public int MaximumEnergy => maximumEnergy;
+    public int MaximumEnergy =>
+      maximumEnergy + (jumpRopeBonusActive ? 1 : 0);
+
+    public string JumpRopeBonusStatus
+    {
+      get
+      {
+        if (jumpRopeBonusActive)
+        {
+          return "Active";
+        }
+
+        if (jumpRopeBonusEarnedThisWeek)
+        {
+          return "Pending";
+        }
+
+        return "Not Earned";
+      }
+    }
+
+    public bool JumpRopeAvailable =>
+      !jumpRopeBonusEarnedThisWeek;
 
     public int Strength => strength;
     public int Speed => speed;
@@ -47,12 +72,37 @@ namespace IronGrind.Workouts
       }
     }
 
+    public bool CanStartWorkout(ExerciseType exercise)
+    {
+      if (HasActiveWorkout)
+      {
+        return false;
+      }
+
+      if (exercise == ExerciseType.JumpRope &&
+          !JumpRopeAvailable)
+      {
+        return false;
+      }
+
+      return currentEnergy >= GetWorkoutEnergyCost(exercise);
+    }
+
     public Guid StartWorkout(ExerciseType exercise)
     {
       if (HasActiveWorkout)
       {
         Debug.LogWarning(
           "Cannot start another workout right now.");
+
+        return Guid.Empty;
+      }
+
+      if (exercise == ExerciseType.JumpRope &&
+          !JumpRopeAvailable)
+      {
+        Debug.LogWarning(
+          "Jump Rope has already been completed this week.");
 
         return Guid.Empty;
       }
@@ -80,7 +130,7 @@ namespace IronGrind.Workouts
       Debug.Log(
         $"Started {exercise}. " +
         $"Cost: {energyCost} Energy. " +
-        $"Energy: {currentEnergy}/{maximumEnergy}. " +
+        $"Energy: {currentEnergy}/{MaximumEnergy}. " +
         $"Attempt: {activeAttemptId}");
 
       return activeAttemptId;
@@ -125,8 +175,7 @@ namespace IronGrind.Workouts
           break;
 
         case ExerciseType.JumpRope:
-          LastRewardMessage =
-            "Jump Rope workout completed.";
+          HandleJumpRopeResult(succeeded);
           break;
       }
 
@@ -135,6 +184,28 @@ namespace IronGrind.Workouts
         LastRewardMessage);
 
       return true;
+    }
+
+    private void HandleJumpRopeResult(bool succeeded)
+    {
+      if (!succeeded)
+      {
+        LastRewardMessage =
+          "Jump Rope failed. No Energy bonus earned.";
+        return;
+      }
+
+      if (jumpRopeBonusEarnedThisWeek)
+      {
+        LastRewardMessage = jumpRopeBonusActive
+          ? "Jump Rope Energy bonus is already active."
+          : "Jump Rope Energy bonus is already pending.";
+        return;
+      }
+
+      jumpRopeBonusEarnedThisWeek = true;
+      LastRewardMessage =
+        "+1 maximum Energy starting tomorrow.";
     }
 
     private int GetBenchPressReward(
@@ -188,12 +259,24 @@ namespace IronGrind.Workouts
       }
 
       currentDay++;
-      currentEnergy = maximumEnergy;
+
+      if (currentDay == 6 || currentDay == 11)
+      {
+        jumpRopeBonusEarnedThisWeek = false;
+        jumpRopeBonusActive = false;
+      }
+      else if (jumpRopeBonusEarnedThisWeek)
+      {
+        jumpRopeBonusActive = true;
+      }
+
+      currentEnergy = MaximumEnergy;
 
       Debug.Log(
         $"Day {currentDay} started. " +
         $"Energy restored to " +
-        $"{currentEnergy}/{maximumEnergy}.");
+        $"{currentEnergy}/{MaximumEnergy}. " +
+        $"Jump Rope bonus: {JumpRopeBonusStatus}.");
     }
   }
 }

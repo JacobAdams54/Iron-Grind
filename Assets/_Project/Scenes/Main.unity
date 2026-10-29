@@ -630,6 +630,36 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 499150003867937102, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_text
+      value: 'BENCH PRESS
+
+        Increase Strength Stat based on performance
+
+        Cost: 1 Energy'
+      objectReference: {fileID: 0}
+    - target: {fileID: 499150003867937102, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSize
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 499150003867937102, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2241643597177410697, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_text
+      value: 'Energy = 3 / 3
+
+        Jump Rope Bonus: not earned'
+      objectReference: {fileID: 0}
+    - target: {fileID: 2241643597177410697, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSize
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2241643597177410697, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: dayText
       value: 
@@ -734,15 +764,63 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 4190106518360915164, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 95
+      objectReference: {fileID: 0}
+    - target: {fileID: 4190106518360915164, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 4275303207169588728, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_Name
       value: EnergyText
+      objectReference: {fileID: 0}
+    - target: {fileID: 4391660659985672965, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_text
+      value: 'JUMP ROPE
+
+        Increase Total Energy by 1 for the Rest of the Week if you succeed
+
+        Cost: 2 Energy'
+      objectReference: {fileID: 0}
+    - target: {fileID: 4391660659985672965, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSize
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4391660659985672965, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4962386058286423009, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1992403385}
     - target: {fileID: 5034295341230638217, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: gameFlow
+      value: 
+      objectReference: {fileID: 1992403385}
+    - target: {fileID: 8513200409537065649, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_text
+      value: 'TREADMILL
+
+        Increase Speed Stat based on performance
+
+        Cost: 1 Energy'
+      objectReference: {fileID: 0}
+    - target: {fileID: 8513200409537065649, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSize
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8513200409537065649, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8667910887541361092, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: costText
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8667910887541361092, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: gameFlow
       value: 
       objectReference: {fileID: 1992403385}

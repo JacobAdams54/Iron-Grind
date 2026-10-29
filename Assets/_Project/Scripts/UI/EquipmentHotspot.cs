@@ -11,9 +11,20 @@ namespace IronGrind.Workouts
     {
         [SerializeField] private GameObject hoverVisual;
 
+        [Header("Jump Rope Only")]
+        [SerializeField] private GameFlow jumpRopeGameFlow;
+
         private void Awake()
         {
             Hide();
+        }
+
+        private void Update()
+        {
+            if (!CanShowHover())
+            {
+                Hide();
+            }
         }
 
         public void OnPointerEnter(PointerEventData eventData)
@@ -43,6 +54,12 @@ namespace IronGrind.Workouts
 
         private void Show()
         {
+            if (!CanShowHover())
+            {
+                Hide();
+                return;
+            }
+
             if (hoverVisual != null)
             {
                 hoverVisual.SetActive(true);
@@ -55,6 +72,12 @@ namespace IronGrind.Workouts
             {
                 hoverVisual.SetActive(false);
             }
+        }
+
+        private bool CanShowHover()
+        {
+            return jumpRopeGameFlow == null ||
+              jumpRopeGameFlow.JumpRopeAvailable;
         }
     }
 }

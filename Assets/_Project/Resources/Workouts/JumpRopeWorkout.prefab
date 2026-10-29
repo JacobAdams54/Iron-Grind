@@ -1575,6 +1575,7 @@ MonoBehaviour:
   offTrackCursorColor: {r: 0.9372549, g: 0.33333334, b: 0.33333334, a: 1}
   workoutDuration: 20
   startHoldDuration: 3
+  requiredSuccessfulJumps: 1
   orbitRadius: 32
   trackTolerance: 7
   minimumOrbitDuration: 0.55
@@ -1597,8 +1598,8 @@ MonoBehaviour:
   perfectTextColor: {r: 0.25882354, g: 0.9098039, b: 0.8784314, a: 1}
   missedTextColor: {r: 0.9372549, g: 0.33333334, b: 0.33333334, a: 1}
   workoutAnimationImage: {fileID: 3090766461059645765}
-  jumpRopeFrame1: {fileID: 21300000, guid: ba07f570f1f0f664e9c2ab964d4a79dc, type: 3}
-  jumpRopeFrame2: {fileID: 21300000, guid: 8a8b395cbf61154458979bb95bbe9cd9, type: 3}
+  jumpRopeFrame1: {fileID: 21300000, guid: 8a8b395cbf61154458979bb95bbe9cd9, type: 3}
+  jumpRopeFrame2: {fileID: 21300000, guid: ba07f570f1f0f664e9c2ab964d4a79dc, type: 3}
 --- !u!1 &8446590746913182919
 GameObject:
   m_ObjectHideFlags: 0
