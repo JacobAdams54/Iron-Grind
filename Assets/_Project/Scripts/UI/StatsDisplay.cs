@@ -26,8 +26,7 @@ namespace IronGrind.Workouts
       speedText.text = $"Speed: {gameFlow.Speed}";
       dayText.text = $"Day {gameFlow.CurrentDay}";
       energyText.text =
-        $"Energy: {gameFlow.CurrentEnergy}/{gameFlow.MaximumEnergy}\n" +
-        $"Jump Rope Bonus: {gameFlow.JumpRopeBonusStatus}";
+        $"Energy: {gameFlow.CurrentEnergy}/{gameFlow.MaximumEnergy}";
 
       endDayButton.interactable = !gameFlow.HasActiveWorkout;
       UpdateActiveConsumables();
@@ -65,10 +64,13 @@ namespace IronGrind.Workouts
           $"({gameFlow.SteroidDaysRemaining} days)";
       }
 
-      if (bonuses == "")
+      if (bonuses != "")
       {
-        bonuses = "None";
+        bonuses += "\n";
       }
+
+      bonuses +=
+        $"Jump Rope Bonus: {gameFlow.JumpRopeBonusStatus}";
 
       activeConsumablesText.text =
         $"Active Bonuses\n{bonuses}";
