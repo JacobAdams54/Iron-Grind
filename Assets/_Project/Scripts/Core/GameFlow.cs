@@ -528,6 +528,8 @@ namespace IronGrind.Workouts
       currentDay++;
 
       LastDayMessage = "";
+
+      proteinBonus = 0;
       preWorkoutBoughtToday = false;
 
       if (injuryDaysRemaining > 0)
