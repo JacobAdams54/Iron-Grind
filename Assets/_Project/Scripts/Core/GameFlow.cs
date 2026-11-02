@@ -1,35 +1,63 @@
 using System;
 using UnityEngine;
-
+ 
 namespace IronGrind.Workouts
 {
   public class GameFlow : MonoBehaviour
   {
     [SerializeField] private int strength = 1;
     [SerializeField] private int speed = 1;
-
+ 
     [SerializeField] private int currentDay = 1;
-
+ 
     [SerializeField] private int currentEnergy = 3;
     [SerializeField] private int maximumEnergy = 3;
-
+ 
     [SerializeField] private int coins = 0;
-    public int Coins => coins;
-
+ 
+    // Chance (0 to 1) of getting injured each day steroids are active.
+    [SerializeField] private float steroidInjuryChance = 0.15f;
+ 
+    // Chance (0 to 1) that a Mystery Supplement makes you sick.
+    [SerializeField] private float supplementSickChance = 0.25f;
+ 
+    // Jump Rope weekly bonus
+    private bool jumpRopeBonusEarnedThisWeek;
+    private bool jumpRopeBonusActive;
+ 
+    // Shop item state
     private int proteinBonus;
-    private bool steroidsActive;
     private bool hasWristWraps;
     private bool hasRunningShoes;
     private bool caffeineUsed;
-
-    private bool jumpRopeBonusEarnedThisWeek;
-    private bool jumpRopeBonusActive;
-
+    private bool preWorkoutBoughtToday;
+    private int spotterCharges;
+ 
+    // Steroids and injury state
+    private int steroidDaysRemaining;
+    private int injuryDaysRemaining;
+ 
+    // Sickness from the Mystery Supplement
+    private bool sickTomorrow;
+    private int sickDaysRemaining;
+ 
     public int CurrentDay => currentDay;
     public int CurrentEnergy => currentEnergy;
     public int MaximumEnergy =>
       maximumEnergy + (jumpRopeBonusActive ? 1 : 0);
-
+ 
+    public int Coins => coins;
+ 
+    public bool SteroidsActive => steroidDaysRemaining > 0;
+    public bool IsInjured => injuryDaysRemaining > 0;
+    public bool IsSick => sickDaysRemaining > 0;
+    public bool WillBeSickTomorrow => sickTomorrow;
+    public int InjuryDaysRemaining => injuryDaysRemaining;
+    public string LastDayMessage { get; private set; } = "";
+    public string LastShopMessage { get; private set; } = "";
+ 
+    public bool HasSpotterPass => spotterCharges > 0;
+ 
     public string JumpRopeBonusStatus
     {
       get
@@ -38,32 +66,32 @@ namespace IronGrind.Workouts
         {
           return "Active";
         }
-
+ 
         if (jumpRopeBonusEarnedThisWeek)
         {
           return "Pending";
         }
-
+ 
         return "Not Earned";
       }
     }
-
+ 
     public bool JumpRopeAvailable =>
       !jumpRopeBonusEarnedThisWeek;
-
+ 
     public int Strength => strength;
     public int Speed => speed;
-
+ 
     public int LastStrengthGain { get; private set; }
     public int LastSpeedGain { get; private set; }
     public string LastRewardMessage { get; private set; } = "";
-
+ 
     private Guid activeAttemptId = Guid.Empty;
     private ExerciseType activeExercise;
-
+ 
     public bool HasActiveWorkout =>
       activeAttemptId != Guid.Empty;
-
+ 
     public int GetWorkoutEnergyCost(ExerciseType exercise)
     {
       switch (exercise)
@@ -71,80 +99,102 @@ namespace IronGrind.Workouts
         case ExerciseType.BenchPress:
         case ExerciseType.Treadmill:
           return 1;
-
+ 
         case ExerciseType.JumpRope:
           return 2;
-
+ 
         default:
           throw new ArgumentOutOfRangeException(
             nameof(exercise), exercise, "Unknown exercise type.");
       }
     }
-
+ 
     public bool CanStartWorkout(ExerciseType exercise)
     {
       if (HasActiveWorkout)
       {
         return false;
       }
-
+ 
+      if (IsInjured || IsSick)
+      {
+        return false;
+      }
+ 
       if (exercise == ExerciseType.JumpRope &&
           !JumpRopeAvailable)
       {
         return false;
       }
-
+ 
       return currentEnergy >= GetWorkoutEnergyCost(exercise);
     }
-
+ 
     public Guid StartWorkout(ExerciseType exercise)
     {
       if (HasActiveWorkout)
       {
         Debug.LogWarning(
           "Cannot start another workout right now.");
-
+ 
         return Guid.Empty;
       }
-
+ 
+      if (IsInjured)
+      {
+        Debug.LogWarning(
+          $"You're injured. Rest for {injuryDaysRemaining} " +
+          "more day(s).");
+ 
+        return Guid.Empty;
+      }
+ 
+      if (IsSick)
+      {
+        Debug.LogWarning(
+          "You're sick today. Rest until tomorrow.");
+ 
+        return Guid.Empty;
+      }
+ 
       if (exercise == ExerciseType.JumpRope &&
           !JumpRopeAvailable)
       {
         Debug.LogWarning(
           "Jump Rope has already been completed this week.");
-
+ 
         return Guid.Empty;
       }
-
+ 
       int energyCost = GetWorkoutEnergyCost(exercise);
-
+ 
       if (currentEnergy < energyCost)
       {
         Debug.LogWarning(
           $"Not enough Energy. {exercise} costs " +
           $"{energyCost} Energy.");
-
+ 
         return Guid.Empty;
       }
-
+ 
       currentEnergy -= energyCost;
-
+ 
       activeAttemptId = Guid.NewGuid();
       activeExercise = exercise;
-
+ 
       LastStrengthGain = 0;
       LastSpeedGain = 0;
       LastRewardMessage = "";
-
+ 
       Debug.Log(
         $"Started {exercise}. " +
         $"Cost: {energyCost} Energy. " +
         $"Energy: {currentEnergy}/{MaximumEnergy}. " +
         $"Attempt: {activeAttemptId}");
-
+ 
       return activeAttemptId;
     }
-
+ 
     public bool FinishWorkout(
       Guid attemptId,
       bool succeeded = true,
@@ -157,44 +207,67 @@ namespace IronGrind.Workouts
         Debug.LogWarning("Workout result rejected.");
         return false;
       }
-
+ 
       activeAttemptId = Guid.Empty;
-
+ 
       LastStrengthGain = 0;
       LastSpeedGain = 0;
       LastRewardMessage = "";
-
+ 
       switch (activeExercise)
       {
         case ExerciseType.BenchPress:
-          LastStrengthGain = ApplyBonuses(GetBenchPressReward(difficulty, succeeded), true);
-
+        {
+          int baseGain = GetRewardWithSpotter(
+            ExerciseType.BenchPress, difficulty, succeeded,
+            out bool spotterUsed);
+ 
+          LastStrengthGain = ApplyBonuses(baseGain, true);
           strength += LastStrengthGain;
-
-          LastRewardMessage =
-            $"+{LastStrengthGain} Strength";
+ 
+          LastRewardMessage = $"+{LastStrengthGain} Strength";
+ 
+          if (spotterUsed)
+          {
+            LastRewardMessage += " (Your spotter saved the lift!)";
+          }
+ 
           break;
-
+        }
+ 
         case ExerciseType.Treadmill:
-          LastSpeedGain = ApplyBonuses(GetTreadmillReward(difficulty, succeeded), false);
+        {
+          int baseGain = GetRewardWithSpotter(
+            ExerciseType.Treadmill, difficulty, succeeded,
+            out bool spotterUsed);
+ 
+          LastSpeedGain = ApplyBonuses(baseGain, false);
           speed += LastSpeedGain;
-
-          LastRewardMessage =
-            $"+{LastSpeedGain} Speed";
+ 
+          LastRewardMessage = $"+{LastSpeedGain} Speed";
+ 
+          if (spotterUsed)
+          {
+            LastRewardMessage += " (Your spotter saved the run!)";
+          }
+ 
           break;
-
+        }
+ 
         case ExerciseType.JumpRope:
           HandleJumpRopeResult(succeeded);
           break;
       }
-
+ 
+      coins += succeeded ? 5 : 2;
+ 
       Debug.Log(
         $"{activeExercise} finished. " +
         LastRewardMessage);
-
+ 
       return true;
     }
-
+ 
     private void HandleJumpRopeResult(bool succeeded)
     {
       if (!succeeded)
@@ -203,20 +276,46 @@ namespace IronGrind.Workouts
           "Jump Rope failed. No Energy bonus earned.";
         return;
       }
-
-      if (jumpRopeBonusEarnedThisWeek)
+ 
+      // First success this week: normal bonus.
+      if (!jumpRopeBonusEarnedThisWeek)
       {
-        LastRewardMessage = jumpRopeBonusActive
-          ? "Jump Rope Energy bonus is already active."
-          : "Jump Rope Energy bonus is already pending.";
+        jumpRopeBonusEarnedThisWeek = true;
+        LastRewardMessage =
+          "+1 maximum Energy starting tomorrow.";
         return;
       }
-
-      jumpRopeBonusEarnedThisWeek = true;
-      LastRewardMessage =
-        "+1 maximum Energy starting tomorrow.";
+ 
+      LastRewardMessage = jumpRopeBonusActive
+        ? "Jump Rope Energy bonus is already active."
+        : "Jump Rope Energy bonus is already pending.";
     }
-
+ 
+    // Spotter Pass: a failed Heavy bench press or treadmill run
+    // pays the Light success reward instead, and uses up the pass.
+    private int GetRewardWithSpotter(
+      ExerciseType exercise,
+      WorkoutDifficulty difficulty,
+      bool succeeded,
+      out bool spotterUsed)
+    {
+      spotterUsed = false;
+ 
+      if (!succeeded &&
+          difficulty == WorkoutDifficulty.Heavy &&
+          spotterCharges > 0)
+      {
+        spotterCharges--;
+        spotterUsed = true;
+        difficulty = WorkoutDifficulty.Light;
+        succeeded = true;
+      }
+ 
+      return exercise == ExerciseType.BenchPress
+        ? GetBenchPressReward(difficulty, succeeded)
+        : GetTreadmillReward(difficulty, succeeded);
+    }
+ 
     private int GetBenchPressReward(
       WorkoutDifficulty difficulty,
       bool succeeded)
@@ -225,18 +324,18 @@ namespace IronGrind.Workouts
       {
         case WorkoutDifficulty.Light:
           return succeeded ? 3 : 2;
-
+ 
         case WorkoutDifficulty.Normal:
           return succeeded ? 4 : 1;
-
+ 
         case WorkoutDifficulty.Heavy:
           return succeeded ? 8 : 0;
-
+ 
         default:
           return 0;
       }
     }
-
+ 
     private int GetTreadmillReward(
       WorkoutDifficulty difficulty,
       bool succeeded)
@@ -245,87 +344,236 @@ namespace IronGrind.Workouts
       {
         case WorkoutDifficulty.Light:
           return succeeded ? 3 : 2;
-
+ 
         case WorkoutDifficulty.Normal:
           return succeeded ? 4 : 1;
-
+ 
         case WorkoutDifficulty.Heavy:
           return succeeded ? 8 : 0;
-
+ 
         default:
           return 0;
       }
     }
-
+ 
+    // Applies shop item bonuses to a base workout reward.
+    private int ApplyBonuses(int baseGain, bool isStrength)
+    {
+      // A failed Heavy lift stays at 0, no bonuses.
+      if (baseGain <= 0)
+      {
+        return 0;
+      }
+ 
+      float gain = baseGain;
+ 
+      if (isStrength && hasWristWraps)
+      {
+        gain += 1;
+      }
+ 
+      if (!isStrength && hasRunningShoes)
+      {
+        gain += 1;
+      }
+ 
+      if (isStrength && SteroidsActive)
+      {
+        gain *= 1.5f;
+      }
+ 
+      // Protein shake: +1 to the next workout only.
+      gain += proteinBonus;
+      proteinBonus = 0;
+ 
+      return Mathf.CeilToInt(gain);
+    }
+ 
+    // Mystery Supplement: may make you sick, otherwise one of three
+    // equally likely outcomes.
+    private void RollMysterySupplement()
+    {
+      if (UnityEngine.Random.value < supplementSickChance)
+      {
+        sickTomorrow = true;
+        LastShopMessage =
+          "Mystery Supplement: you feel sick. " +
+          "You'll have to rest tomorrow.";
+        return;
+      }
+ 
+      switch (UnityEngine.Random.Range(0, 3))
+      {
+        case 0:
+          strength += 2;
+          LastShopMessage = "Mystery Supplement: +2 Strength!";
+          break;
+ 
+        case 1:
+          speed += 2;
+          LastShopMessage = "Mystery Supplement: +2 Speed!";
+          break;
+ 
+        default:
+          LastShopMessage = "Mystery Supplement: it did nothing...";
+          break;
+      }
+    }
+ 
     public bool CanBuy(ShopItemType item)
     {
       switch (item)
       {
-        case ShopItemType.Steroids:     return !steroidsActive;
-        case ShopItemType.WristWraps:   return !hasWristWraps;
-        case ShopItemType.RunningShoes: return !hasRunningShoes;
-        case ShopItemType.CaffeinePill: return !caffeineUsed;
-        default:                        return true;
+        case ShopItemType.Steroids:
+          return !SteroidsActive && !IsInjured;
+ 
+        case ShopItemType.WristWraps:
+          return !hasWristWraps;
+ 
+        case ShopItemType.RunningShoes:
+          return !hasRunningShoes;
+ 
+        case ShopItemType.PreWorkout:
+          return !preWorkoutBoughtToday;
+ 
+        case ShopItemType.CaffeinePill:
+          return !caffeineUsed;
+ 
+        case ShopItemType.SpotterPass:
+          return spotterCharges == 0;
+ 
+        case ShopItemType.MysterySupplement:
+          return !IsSick && !sickTomorrow;
+ 
+        default:
+          return true;
       }
     }
-
+ 
     public bool TryBuyItem(ShopItemType item, int cost)
     {
-      if (HasActiveWorkout || !CanBuy(item)) return false;
-
+      if (HasActiveWorkout || !CanBuy(item))
+      {
+        return false;
+      }
+ 
       if (coins < cost)
       {
         Debug.LogWarning("Not enough coins.");
         return false;
       }
-
+ 
       coins -= cost;
-
+      LastShopMessage = "";
+ 
       switch (item)
       {
-        case ShopItemType.ProteinShake: proteinBonus += 1; break;
-        case ShopItemType.Steroids:     steroidsActive = true; break;
-        case ShopItemType.PreWorkout:   currentEnergy += 1; break;
-        case ShopItemType.WristWraps:   hasWristWraps = true; break;
-        case ShopItemType.RunningShoes: hasRunningShoes = true; break;
+        case ShopItemType.ProteinShake:
+          proteinBonus += 1;
+          break;
+ 
+        case ShopItemType.Steroids:
+          steroidDaysRemaining = 3;
+          break;
+ 
+        case ShopItemType.PreWorkout:
+          currentEnergy += 1;
+          preWorkoutBoughtToday = true;
+          break;
+ 
+        case ShopItemType.WristWraps:
+          hasWristWraps = true;
+          break;
+ 
+        case ShopItemType.RunningShoes:
+          hasRunningShoes = true;
+          break;
+ 
         case ShopItemType.CaffeinePill:
           maximumEnergy += 1;
           currentEnergy += 1;
           caffeineUsed = true;
           break;
+ 
+        case ShopItemType.SpotterPass:
+          spotterCharges = 1;
+          break;
+ 
+        case ShopItemType.MysterySupplement:
+          RollMysterySupplement();
+          break;
       }
-
-      Debug.Log($"Bought {item}. Coins left: {coins}");
+ 
+      Debug.Log(
+        $"Bought {item}. Coins left: {coins}");
+ 
       return true;
     }
-
-    private int ApplyBonuses(int baseGain, bool isStrength)
-    {
-      if (baseGain <= 0) return 0;   // a failed Heavy lift stays at 0
-
-      float gain = baseGain;
-      if (isStrength && hasWristWraps)  gain += 1;
-      if (!isStrength && hasRunningShoes) gain += 1;
-      if (isStrength && steroidsActive) gain *= 1.5f;
-
-      gain += proteinBonus;
-      proteinBonus = 0;              // shake is used up
-
-      return Mathf.RoundToInt(gain);
-    }
-
+ 
     public void EndDay()
     {
       if (HasActiveWorkout)
       {
         Debug.LogWarning(
           "Cannot end the day during a workout.");
-
+ 
         return;
       }
-
+ 
       currentDay++;
-
+ 
+      LastDayMessage = "";
+      preWorkoutBoughtToday = false;
+ 
+      if (injuryDaysRemaining > 0)
+      {
+        injuryDaysRemaining--;
+ 
+        LastDayMessage = injuryDaysRemaining > 0
+          ? $"Still injured. {injuryDaysRemaining} day(s) of rest left."
+          : "You've recovered.";
+      }
+      else if (steroidDaysRemaining > 0)
+      {
+        steroidDaysRemaining--;
+ 
+        if (UnityEngine.Random.value < steroidInjuryChance)
+        {
+          injuryDaysRemaining = 2;
+          steroidDaysRemaining = 0;
+          LastDayMessage =
+            "Steroids injured you! Rest for 2 days.";
+        }
+        else if (steroidDaysRemaining == 0)
+        {
+          LastDayMessage = "Steroids wore off.";
+        }
+      }
+ 
+      // Sickness: the day after a bad supplement is a rest day.
+      string sickMessage = "";
+ 
+      if (sickDaysRemaining > 0)
+      {
+        sickDaysRemaining--;
+        sickMessage = "You're feeling better.";
+      }
+ 
+      if (sickTomorrow)
+      {
+        sickTomorrow = false;
+        sickDaysRemaining = 1;
+        sickMessage = "You're sick from the supplement. " +
+                      "Rest today.";
+      }
+ 
+      if (sickMessage != "")
+      {
+        LastDayMessage = LastDayMessage == ""
+          ? sickMessage
+          : LastDayMessage + " " + sickMessage;
+      }
+ 
       if (currentDay == 6 || currentDay == 11)
       {
         jumpRopeBonusEarnedThisWeek = false;
@@ -335,14 +583,16 @@ namespace IronGrind.Workouts
       {
         jumpRopeBonusActive = true;
       }
-
+ 
       currentEnergy = MaximumEnergy;
-
+ 
       Debug.Log(
         $"Day {currentDay} started. " +
         $"Energy restored to " +
         $"{currentEnergy}/{MaximumEnergy}. " +
-        $"Jump Rope bonus: {JumpRopeBonusStatus}.");
+        $"Jump Rope bonus: {JumpRopeBonusStatus}. " +
+        LastDayMessage);
     }
   }
 }
+ 
