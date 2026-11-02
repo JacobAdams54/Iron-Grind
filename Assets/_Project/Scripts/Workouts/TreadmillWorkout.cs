@@ -268,16 +268,28 @@ namespace IronGrind.Workouts
 
             if (accepted)
             {
+                int energySpent =
+                    gameFlow.GetWorkoutEnergyCost(
+                        ExerciseType.Treadmill);
+
+                string result = succeeded
+                    ? "Goal reached!"
+                    : "Goal missed.";
+
                 instructionsText.text =
-                    $"Workout complete!\n" +
-                    $"{gameFlow.LastRewardMessage}\n" +
-                    $"Grade: {grade} | Accuracy: {accuracy:P0}";
+                    $"{result}\n" +
+                    $"Performance: {reps} reps | " +
+                    $"Grade {grade} | Accuracy {accuracy:P0}\n" +
+                    $"Stat Gain: {gameFlow.LastRewardMessage}\n" +
+                    $"Energy Spent: {energySpent}\n" +
+                    $"Energy Remaining: " +
+                    $"{gameFlow.CurrentEnergy}/{gameFlow.MaximumEnergy}";
             }
             else
             {
-                instructionsText.text = "Workout result rejected.";
+                instructionsText.text =
+                    "Workout result rejected.";
             }
-
             returnButton.SetActive(true);
         }
 

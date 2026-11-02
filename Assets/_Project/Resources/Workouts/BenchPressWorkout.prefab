@@ -458,6 +458,8 @@ MonoBehaviour:
   normalKeyColor: {r: 1, g: 1, b: 1, a: 1}
   expectedKeyColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   disabledKeyColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  inputPrompts: {fileID: 8748388996922007086}
+  repProgressBar: {fileID: 4442292287767315179}
   workoutDuration: 20
   targetReps: 2
   workoutAnimationImage: {fileID: 1181146594486022357}
@@ -2630,8 +2632,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -72, y: 30}
-  m_SizeDelta: {x: 135, y: 42}
+  m_AnchoredPosition: {x: -72, y: 0}
+  m_SizeDelta: {x: 135, y: 84}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3907558771947126777
 CanvasRenderer:
@@ -2696,7 +2698,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
