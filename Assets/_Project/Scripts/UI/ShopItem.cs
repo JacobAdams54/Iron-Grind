@@ -14,7 +14,7 @@ namespace IronGrind.Workouts
 
     private void Awake()
     {
-      gameFlow = FindFirstObjectByType<GameFlow>();
+      gameFlow = FindAnyObjectByType<GameFlow>();
       button = GetComponent<Button>();
       button.onClick.AddListener(OnClicked);
     }
