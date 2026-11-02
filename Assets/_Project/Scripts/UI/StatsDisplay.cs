@@ -17,6 +17,9 @@ namespace IronGrind.Workouts
     [SerializeField] private TMP_Text energyText;
     [SerializeField] private Button endDayButton;
 
+    [Header("Active Consumables")]
+    [SerializeField] private TMP_Text activeConsumablesText;
+
     private void Update()
     {
       strengthText.text = $"Strength: {gameFlow.Strength}";
@@ -27,6 +30,48 @@ namespace IronGrind.Workouts
         $"Jump Rope Bonus: {gameFlow.JumpRopeBonusStatus}";
 
       endDayButton.interactable = !gameFlow.HasActiveWorkout;
+      UpdateActiveConsumables();
+    }
+
+    private void UpdateActiveConsumables()
+    {
+      string bonuses = "";
+
+      if (gameFlow.ProteinBonus > 0)
+      {
+        bonuses =
+          $"Protein Shake: +{gameFlow.ProteinBonus} next workout";
+      }
+
+      if (gameFlow.PreWorkoutActive)
+      {
+        if (bonuses != "")
+        {
+          bonuses += "\n";
+        }
+
+        bonuses += "Pre-Workout: +1 Energy today";
+      }
+
+      if (gameFlow.SteroidsActive)
+      {
+        if (bonuses != "")
+        {
+          bonuses += "\n";
+        }
+
+        bonuses +=
+          $"Steroids: +50% Strength " +
+          $"({gameFlow.SteroidDaysRemaining} days)";
+      }
+
+      if (bonuses == "")
+      {
+        bonuses = "None";
+      }
+
+      activeConsumablesText.text =
+        $"Active Bonuses\n{bonuses}";
     }
   }
 }
