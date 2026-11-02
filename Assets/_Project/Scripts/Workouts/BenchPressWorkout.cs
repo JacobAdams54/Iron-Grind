@@ -27,6 +27,8 @@ namespace IronGrind.Workouts
         [SerializeField] private Color normalKeyColor = Color.white;
         [SerializeField] private Color expectedKeyColor = Color.yellow;
         [SerializeField] private Color disabledKeyColor = Color.gray;
+        [SerializeField] private GameObject inputPrompts;
+        [SerializeField] private GameObject repProgressBar;
 
         [Header("Workout Settings")]
         [SerializeField] private float workoutDuration = 20f;
@@ -128,6 +130,9 @@ namespace IronGrind.Workouts
             difficultyPanel.SetActive(false);
             workoutPanel.SetActive(true);
             returnButton.SetActive(false);
+
+            inputPrompts.SetActive(true);
+            repProgressBar.SetActive(true);
 
             difficultyText.text =
               $"{selectedDifficulty} Bench Press";
@@ -287,23 +292,34 @@ namespace IronGrind.Workouts
 
             if (accepted)
             {
+                int energySpent =
+                    gameFlow.GetWorkoutEnergyCost(
+                        ExerciseType.BenchPress);
+
                 string result = succeeded
-                  ? "Goal reached!"
-                  : "Goal missed.";
+                    ? "Goal reached!"
+                    : "Goal missed.";
 
                 instructionsText.text =
-                  $"{result}\n" +
-                  $"{gameFlow.LastRewardMessage}\n" +
-                  $"Grade: {grade} | Accuracy: {accuracy:P0}";
+                    $"{result}\n" +
+                    $"Performance: {reps} reps | " +
+                    $"Grade {grade} | Accuracy {accuracy:P0}\n" +
+                    $"Stat Gain: {gameFlow.LastRewardMessage}\n" +
+                    $"Energy Spent: {energySpent}\n" +
+                    $"Energy Remaining: " +
+                    $"{gameFlow.CurrentEnergy}/{gameFlow.MaximumEnergy}";
             }
             else
             {
                 instructionsText.text =
-                  "Workout result rejected.";
+                    "Workout result rejected.";
             }
 
             aKeyImage.color = disabledKeyColor;
             dKeyImage.color = disabledKeyColor;
+
+            inputPrompts.SetActive(false);
+            repProgressBar.SetActive(false);
 
             returnButton.SetActive(true);
             UpdateProgressBar();

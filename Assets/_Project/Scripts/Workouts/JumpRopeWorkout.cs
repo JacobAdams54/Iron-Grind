@@ -454,30 +454,38 @@ namespace IronGrind.Workouts
 
             if (accepted)
             {
-                if (succeeded)
-                {
-                    instructionsText.text =
-                        $"Workout complete! Successful jumps: {successfulJumps}\n" +
-                        gameFlow.LastRewardMessage;
-                    feedbackText.text = "SUCCESS!";
-                    feedbackText.color = successTextColor;
-                }
-                else
-                {
-                    instructionsText.text =
-                        $"Workout failed. You needed {requiredSuccessfulJumps} " +
-                        $"successful jump(s).\n{gameFlow.LastRewardMessage}";
-                    feedbackText.text = "FAILED";
-                    feedbackText.color = missedTextColor;
-                }
+                int energySpent =
+                    gameFlow.GetWorkoutEnergyCost(
+                        ExerciseType.JumpRope);
+
+                string result = succeeded
+                    ? "Workout complete!"
+                    : "Workout failed.";
+
+                instructionsText.text =
+                    $"{result}\n" +
+                    $"Performance: {successfulJumps} jumps | " +
+                    $"{misses} misses\n" +
+                    $"Energy Bonus: {gameFlow.LastRewardMessage}\n" +
+                    $"Energy Spent: {energySpent}\n" +
+                    $"Energy Remaining: " +
+                    $"{gameFlow.CurrentEnergy}/{gameFlow.MaximumEnergy}";
+
+                feedbackText.text = succeeded
+                    ? "SUCCESS!"
+                    : "FAILED";
+
+                feedbackText.color = succeeded
+                    ? successTextColor
+                    : missedTextColor;
             }
             else
             {
-                instructionsText.text = "Workout result rejected.";
+                instructionsText.text =
+                    "Workout result rejected.";
                 feedbackText.text = "ERROR";
                 feedbackText.color = missedTextColor;
             }
-
             startFill.fillAmount = 0f;
             orbitTrackImage.color = disabledTrackColor;
             returnButton.SetActive(true);
