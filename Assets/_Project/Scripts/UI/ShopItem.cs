@@ -1,0 +1,37 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace IronGrind.Workouts
+{
+  [RequireComponent(typeof(Button))]
+  public class ShopItem : MonoBehaviour
+  {
+    [SerializeField] private ShopItemType itemType;
+    [SerializeField] private int cost = 10;
+
+    private GameFlow gameFlow;
+    private Button button;
+
+    private void Awake()
+    {
+      gameFlow = FindFirstObjectByType<GameFlow>();
+      button = GetComponent<Button>();
+      button.onClick.AddListener(OnClicked);
+    }
+
+    private void OnEnable()
+    {
+      Refresh();
+    }
+
+    private void OnClicked()
+    {
+      if (gameFlow.TryBuyItem(itemType, cost)) Refresh();
+    }
+
+    private void Refresh()
+    {
+      button.interactable = gameFlow.CanBuy(itemType);
+    }
+  }
+}
