@@ -20,6 +20,9 @@ namespace IronGrind.Workouts
     [Header("Active Consumables")]
     [SerializeField] private TMP_Text activeConsumablesText;
 
+    [Header("Money")]
+    [SerializeField] private TMP_Text moneyText;
+
     private void Update()
     {
       strengthText.text = $"Strength: {gameFlow.Strength}";
@@ -27,6 +30,8 @@ namespace IronGrind.Workouts
       dayText.text = $"Day {gameFlow.CurrentDay}";
       energyText.text =
         $"Energy: {gameFlow.CurrentEnergy}/{gameFlow.MaximumEnergy}";
+
+      moneyText.text = $"Money: {gameFlow.Coins}";
 
       endDayButton.interactable = !gameFlow.HasActiveWorkout;
       UpdateActiveConsumables();

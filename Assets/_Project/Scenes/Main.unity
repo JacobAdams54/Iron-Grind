@@ -595,6 +595,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1772710972 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5676261221657131209, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+  m_PrefabInstance: {fileID: 6214742059518320790}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &1827555673 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7645232250857251352, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
@@ -661,6 +672,12 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: -34.999996
       objectReference: {fileID: 0}
+    - target: {fileID: 327084866166486675, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_text
+      value: 'PROTEIN SHAKE: +1 GAINS TO NEXT WORKOUT
+
+        COST: 10 MONEY '
+      objectReference: {fileID: 0}
     - target: {fileID: 499150003867937102, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_text
       value: 'BENCH PRESS
@@ -676,6 +693,12 @@ PrefabInstance:
     - target: {fileID: 499150003867937102, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_fontSizeBase
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1527405411086730120, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_text
+      value: 'WRIST WRAPS: INCREASE BENCH PRESS GAINS
+
+        COST: 10 MONEY'
       objectReference: {fileID: 0}
     - target: {fileID: 1551042165217258154, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_AnchorMax.x
@@ -705,6 +728,16 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1557372300176171392, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_text
+      value: STEROIDS
+      objectReference: {fileID: 0}
+    - target: {fileID: 1666456265992430710, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_text
+      value: 'PRE WORKOUT: +1 ENERGY, ONCE PER DAY
+
+        COST: 10 MONEY'
+      objectReference: {fileID: 0}
     - target: {fileID: 2241643597177410697, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_text
       value: 'Energy = 3 / 3
@@ -727,6 +760,10 @@ PrefabInstance:
       propertyPath: gameFlow
       value: 
       objectReference: {fileID: 1992403385}
+    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: moneyText
+      value: 
+      objectReference: {fileID: 1772710972}
     - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: speedText
       value: 
@@ -827,6 +864,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 4131948148794836253, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_text
+      value: 'STEROIDS: INCREASE STRENGTH GAIN, CHANCE OF INJURY
+
+        COST: 10 MONEY'
+      objectReference: {fileID: 0}
     - target: {fileID: 4190106518360915164, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_SizeDelta.x
       value: 95
@@ -834,6 +877,16 @@ PrefabInstance:
     - target: {fileID: 4190106518360915164, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_SizeDelta.y
       value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 4191654261584960245, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_text
+      value: 'MYSTERY SUPPLEMENT: +2 STENGTH/SPEED, NOTHING, OR GET SICK
+
+        COST: 10 MONEY'
+      objectReference: {fileID: 0}
+    - target: {fileID: 4246692388938074757, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_Name
+      value: MoneyText
       objectReference: {fileID: 0}
     - target: {fileID: 4275303207169588728, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_Name
@@ -867,6 +920,12 @@ PrefabInstance:
       propertyPath: jumpRopeButton
       value: 
       objectReference: {fileID: 1827555673}
+    - target: {fileID: 5177609015273453873, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_text
+      value: 'RUNNING SHOES: INCREASE TREADMILL GAINS
+
+        COST: 10 MONEY'
+      objectReference: {fileID: 0}
     - target: {fileID: 5880984622058436342, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_fontSize
       value: 6
@@ -886,6 +945,12 @@ PrefabInstance:
     - target: {fileID: 5880984622058436342, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_HorizontalAlignment
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6737196254506977402, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_text
+      value: 'SPOTTER: GIVES LIGHT REWARDS IF YOU FAIL A HARD EXERCISE
+
+        COST: 10 MONEY'
       objectReference: {fileID: 0}
     - target: {fileID: 7382765274600251288, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -935,6 +1000,12 @@ PrefabInstance:
       propertyPath: m_fontSizeBase
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 8563540087313370868, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_text
+      value: 'CAFFEINE PILL: PERMANENT +1 ENERGY
+
+        COST: 10 MONEY'
+      objectReference: {fileID: 0}
     - target: {fileID: 8667910887541361092, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: costText
       value: 
@@ -943,9 +1014,17 @@ PrefabInstance:
       propertyPath: gameFlow
       value: 
       objectReference: {fileID: 1992403385}
+    - target: {fileID: 8744766382365190871, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 8784558808080184140, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_SizeDelta.x
       value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 8784558808080184140, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 28
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
