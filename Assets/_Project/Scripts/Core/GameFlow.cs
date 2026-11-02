@@ -13,6 +13,15 @@ namespace IronGrind.Workouts
     [SerializeField] private int currentEnergy = 3;
     [SerializeField] private int maximumEnergy = 3;
 
+    [SerializeField] private int coins = 0;
+    public int Coins => coins;
+
+    private int proteinBonus;
+    private bool steroidsActive;
+    private bool hasWristWraps;
+    private bool hasRunningShoes;
+    private bool caffeineUsed;
+
     private bool jumpRopeBonusEarnedThisWeek;
     private bool jumpRopeBonusActive;
 
@@ -158,7 +167,7 @@ namespace IronGrind.Workouts
       switch (activeExercise)
       {
         case ExerciseType.BenchPress:
-          LastStrengthGain = GetBenchPressReward(difficulty, succeeded);
+          LastStrengthGain = ApplyBonuses(GetBenchPressReward(difficulty, succeeded), true);
 
           strength += LastStrengthGain;
 
@@ -167,7 +176,7 @@ namespace IronGrind.Workouts
           break;
 
         case ExerciseType.Treadmill:
-          LastSpeedGain = GetTreadmillReward(difficulty, succeeded);
+          LastSpeedGain = ApplyBonuses(GetTreadmillReward(difficulty, succeeded), false);
           speed += LastSpeedGain;
 
           LastRewardMessage =
@@ -246,6 +255,63 @@ namespace IronGrind.Workouts
         default:
           return 0;
       }
+    }
+
+    public bool CanBuy(ShopItemType item)
+    {
+      switch (item)
+      {
+        case ShopItemType.Steroids:     return !steroidsActive;
+        case ShopItemType.WristWraps:   return !hasWristWraps;
+        case ShopItemType.RunningShoes: return !hasRunningShoes;
+        case ShopItemType.CaffeinePill: return !caffeineUsed;
+        default:                        return true;
+      }
+    }
+
+    public bool TryBuyItem(ShopItemType item, int cost)
+    {
+      if (HasActiveWorkout || !CanBuy(item)) return false;
+
+      if (coins < cost)
+      {
+        Debug.LogWarning("Not enough coins.");
+        return false;
+      }
+
+      coins -= cost;
+
+      switch (item)
+      {
+        case ShopItemType.ProteinShake: proteinBonus += 1; break;
+        case ShopItemType.Steroids:     steroidsActive = true; break;
+        case ShopItemType.PreWorkout:   currentEnergy += 1; break;
+        case ShopItemType.WristWraps:   hasWristWraps = true; break;
+        case ShopItemType.RunningShoes: hasRunningShoes = true; break;
+        case ShopItemType.CaffeinePill:
+          maximumEnergy += 1;
+          currentEnergy += 1;
+          caffeineUsed = true;
+          break;
+      }
+
+      Debug.Log($"Bought {item}. Coins left: {coins}");
+      return true;
+    }
+
+    private int ApplyBonuses(int baseGain, bool isStrength)
+    {
+      if (baseGain <= 0) return 0;   // a failed Heavy lift stays at 0
+
+      float gain = baseGain;
+      if (isStrength && hasWristWraps)  gain += 1;
+      if (!isStrength && hasRunningShoes) gain += 1;
+      if (isStrength && steroidsActive) gain *= 1.5f;
+
+      gain += proteinBonus;
+      proteinBonus = 0;              // shake is used up
+
+      return Mathf.RoundToInt(gain);
     }
 
     public void EndDay()

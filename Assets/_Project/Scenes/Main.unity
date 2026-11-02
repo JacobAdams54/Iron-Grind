@@ -375,6 +375,7 @@ GameObject:
   - component: {fileID: 452745737}
   - component: {fileID: 452745736}
   - component: {fileID: 452745735}
+  - component: {fileID: 452745739}
   m_Layer: 5
   m_Name: PreWorkoutButton
   m_TagString: Untagged
@@ -511,6 +512,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 452745733}
   m_CullTransparentMesh: 1
+--- !u!114 &452745739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452745733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0aadc2b934e47348852b87c576129a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
+  itemType: 2
+  cost: 0
 --- !u!1 &484979582
 GameObject:
   m_ObjectHideFlags: 0
@@ -1625,7 +1640,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: STERIODS
+  m_text: STEROIDS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
   m_sharedMaterial: {fileID: -8556449559822315876, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
@@ -2039,6 +2054,7 @@ GameObject:
   - component: {fileID: 1149911462}
   - component: {fileID: 1149911461}
   - component: {fileID: 1149911460}
+  - component: {fileID: 1149911464}
   m_Layer: 5
   m_Name: WristWrapsButton
   m_TagString: Untagged
@@ -2175,6 +2191,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1149911458}
   m_CullTransparentMesh: 1
+--- !u!114 &1149911464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1149911458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0aadc2b934e47348852b87c576129a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
+  itemType: 3
+  cost: 0
 --- !u!1 &1181585726
 GameObject:
   m_ObjectHideFlags: 0
@@ -2325,6 +2355,7 @@ GameObject:
   - component: {fileID: 1183615195}
   - component: {fileID: 1183615194}
   - component: {fileID: 1183615193}
+  - component: {fileID: 1183615197}
   m_Layer: 5
   m_Name: CaffeinePillButton
   m_TagString: Untagged
@@ -2461,6 +2492,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1183615191}
   m_CullTransparentMesh: 1
+--- !u!114 &1183615197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183615191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0aadc2b934e47348852b87c576129a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
+  itemType: 5
+  cost: 0
 --- !u!1 &1268616031
 GameObject:
   m_ObjectHideFlags: 0
@@ -2550,8 +2595,9 @@ GameObject:
   - component: {fileID: 1289225752}
   - component: {fileID: 1289225751}
   - component: {fileID: 1289225750}
+  - component: {fileID: 1289225754}
   m_Layer: 5
-  m_Name: SteriodsButton
+  m_Name: SteroidsButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2686,6 +2732,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1289225748}
   m_CullTransparentMesh: 1
+--- !u!114 &1289225754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289225748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0aadc2b934e47348852b87c576129a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
+  itemType: 1
+  cost: 0
 --- !u!1 &1358038525
 GameObject:
   m_ObjectHideFlags: 0
@@ -3704,6 +3764,7 @@ GameObject:
   - component: {fileID: 1752875271}
   - component: {fileID: 1752875270}
   - component: {fileID: 1752875269}
+  - component: {fileID: 1752875273}
   m_Layer: 5
   m_Name: RunningShoes
   m_TagString: Untagged
@@ -3840,6 +3901,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1752875267}
   m_CullTransparentMesh: 1
+--- !u!114 &1752875273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752875267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0aadc2b934e47348852b87c576129a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
+  itemType: 4
+  cost: 0
 --- !u!1 &1758892848
 GameObject:
   m_ObjectHideFlags: 0
@@ -4659,6 +4734,7 @@ GameObject:
   - component: {fileID: 2136793983}
   - component: {fileID: 2136793982}
   - component: {fileID: 2136793981}
+  - component: {fileID: 2136793985}
   m_Layer: 5
   m_Name: ProteinShakeButton
   m_TagString: Untagged
@@ -4795,6 +4871,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2136793979}
   m_CullTransparentMesh: 1
+--- !u!114 &2136793985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2136793979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0aadc2b934e47348852b87c576129a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
+  itemType: 0
+  cost: 0
 --- !u!1001 &6214742059518320790
 PrefabInstance:
   m_ObjectHideFlags: 0
