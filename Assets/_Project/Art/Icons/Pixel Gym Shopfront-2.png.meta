@@ -1,0 +1,7308 @@
+fileFormatVersion: 2
+guid: 2b8b6864a7d70bf43a89ff9f007ececb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6818896414563421238
+    second: Pixel Gym Shopfront-2_0
+  - first:
+      213: 1265704700506948910
+    second: Pixel Gym Shopfront-2_1
+  - first:
+      213: 26202500837002050
+    second: Pixel Gym Shopfront-2_2
+  - first:
+      213: -1106820654946664634
+    second: Pixel Gym Shopfront-2_3
+  - first:
+      213: -8516161624882070231
+    second: Pixel Gym Shopfront-2_4
+  - first:
+      213: 3759313695752510849
+    second: Pixel Gym Shopfront-2_5
+  - first:
+      213: -7409464833726178345
+    second: Pixel Gym Shopfront-2_6
+  - first:
+      213: 771338622109662019
+    second: Pixel Gym Shopfront-2_7
+  - first:
+      213: 4626105492158474307
+    second: Pixel Gym Shopfront-2_8
+  - first:
+      213: 4338162160271652903
+    second: Pixel Gym Shopfront-2_9
+  - first:
+      213: -4065260487170859357
+    second: Pixel Gym Shopfront-2_10
+  - first:
+      213: -212853699782327979
+    second: Pixel Gym Shopfront-2_11
+  - first:
+      213: 7569088102296589402
+    second: Pixel Gym Shopfront-2_12
+  - first:
+      213: 903450167110743226
+    second: Pixel Gym Shopfront-2_13
+  - first:
+      213: -5935138572633884467
+    second: Pixel Gym Shopfront-2_14
+  - first:
+      213: -7651252422952050293
+    second: Pixel Gym Shopfront-2_15
+  - first:
+      213: 2421926281540324274
+    second: Pixel Gym Shopfront-2_16
+  - first:
+      213: -3103391706292148833
+    second: Pixel Gym Shopfront-2_17
+  - first:
+      213: 5548448530869064725
+    second: Pixel Gym Shopfront-2_18
+  - first:
+      213: 1703547045534709072
+    second: Pixel Gym Shopfront-2_19
+  - first:
+      213: 7310612874707382377
+    second: Pixel Gym Shopfront-2_20
+  - first:
+      213: 1595943745242653528
+    second: Pixel Gym Shopfront-2_21
+  - first:
+      213: 4580611480426522217
+    second: Pixel Gym Shopfront-2_22
+  - first:
+      213: 8913123345047980033
+    second: Pixel Gym Shopfront-2_23
+  - first:
+      213: 8785677213448451340
+    second: Pixel Gym Shopfront-2_24
+  - first:
+      213: 5535622058528021310
+    second: Pixel Gym Shopfront-2_25
+  - first:
+      213: -6196750353937325665
+    second: Pixel Gym Shopfront-2_26
+  - first:
+      213: -2819973037544094691
+    second: Pixel Gym Shopfront-2_27
+  - first:
+      213: 5178859307413691563
+    second: Pixel Gym Shopfront-2_28
+  - first:
+      213: 8681126298115720648
+    second: Pixel Gym Shopfront-2_29
+  - first:
+      213: -1904888853982203448
+    second: Pixel Gym Shopfront-2_30
+  - first:
+      213: 5152415315090795875
+    second: Pixel Gym Shopfront-2_31
+  - first:
+      213: -6576349935804925464
+    second: Pixel Gym Shopfront-2_32
+  - first:
+      213: -8231888379614520614
+    second: Pixel Gym Shopfront-2_33
+  - first:
+      213: -9036898632689753232
+    second: Pixel Gym Shopfront-2_34
+  - first:
+      213: -2464243824949066033
+    second: Pixel Gym Shopfront-2_35
+  - first:
+      213: -625580151480132872
+    second: Pixel Gym Shopfront-2_36
+  - first:
+      213: 766664328580772911
+    second: Pixel Gym Shopfront-2_37
+  - first:
+      213: 6899487534828482664
+    second: Pixel Gym Shopfront-2_38
+  - first:
+      213: -5472548184081074481
+    second: Pixel Gym Shopfront-2_39
+  - first:
+      213: -7451492954549980502
+    second: Pixel Gym Shopfront-2_40
+  - first:
+      213: 484861479563090008
+    second: Pixel Gym Shopfront-2_41
+  - first:
+      213: 3605928448555794122
+    second: Pixel Gym Shopfront-2_42
+  - first:
+      213: -6745010250301782201
+    second: Pixel Gym Shopfront-2_43
+  - first:
+      213: 5335270001428848590
+    second: Pixel Gym Shopfront-2_44
+  - first:
+      213: -1429834032910369417
+    second: Pixel Gym Shopfront-2_45
+  - first:
+      213: -6515969354529662859
+    second: Pixel Gym Shopfront-2_46
+  - first:
+      213: -9019169038991498978
+    second: Pixel Gym Shopfront-2_47
+  - first:
+      213: -4178615282679513330
+    second: Pixel Gym Shopfront-2_48
+  - first:
+      213: -9092451978122492970
+    second: Pixel Gym Shopfront-2_49
+  - first:
+      213: 6858126543340015068
+    second: Pixel Gym Shopfront-2_50
+  - first:
+      213: 6606688432701895565
+    second: Pixel Gym Shopfront-2_51
+  - first:
+      213: 6130620083171854938
+    second: Pixel Gym Shopfront-2_52
+  - first:
+      213: -3818673613227955515
+    second: Pixel Gym Shopfront-2_53
+  - first:
+      213: -6248226012716447050
+    second: Pixel Gym Shopfront-2_54
+  - first:
+      213: 4102009898865349734
+    second: Pixel Gym Shopfront-2_55
+  - first:
+      213: 1533139773510485500
+    second: Pixel Gym Shopfront-2_56
+  - first:
+      213: 5301844260066028316
+    second: Pixel Gym Shopfront-2_57
+  - first:
+      213: 7402864823487413460
+    second: Pixel Gym Shopfront-2_58
+  - first:
+      213: -409339800567604783
+    second: Pixel Gym Shopfront-2_59
+  - first:
+      213: 5517753784676074302
+    second: Pixel Gym Shopfront-2_60
+  - first:
+      213: -3328080395262133435
+    second: Pixel Gym Shopfront-2_61
+  - first:
+      213: 5825653886453580480
+    second: Pixel Gym Shopfront-2_62
+  - first:
+      213: -5246027251609971483
+    second: Pixel Gym Shopfront-2_63
+  - first:
+      213: -4851150685060860655
+    second: Pixel Gym Shopfront-2_64
+  - first:
+      213: 6023033953904313834
+    second: Pixel Gym Shopfront-2_65
+  - first:
+      213: -2481725996619482891
+    second: Pixel Gym Shopfront-2_66
+  - first:
+      213: 6505100671631164083
+    second: Pixel Gym Shopfront-2_67
+  - first:
+      213: -4921750615331787323
+    second: Pixel Gym Shopfront-2_68
+  - first:
+      213: -2176708820768432154
+    second: Pixel Gym Shopfront-2_69
+  - first:
+      213: 7839620859927634237
+    second: Pixel Gym Shopfront-2_70
+  - first:
+      213: 8866213609908649697
+    second: Pixel Gym Shopfront-2_71
+  - first:
+      213: -83778651585059063
+    second: Pixel Gym Shopfront-2_72
+  - first:
+      213: -6839255180278987880
+    second: Pixel Gym Shopfront-2_73
+  - first:
+      213: -5191887934310591072
+    second: Pixel Gym Shopfront-2_74
+  - first:
+      213: -5640115133641561658
+    second: Pixel Gym Shopfront-2_75
+  - first:
+      213: 5658956039925490225
+    second: Pixel Gym Shopfront-2_76
+  - first:
+      213: -6828383379415265039
+    second: Pixel Gym Shopfront-2_77
+  - first:
+      213: -95911683055581809
+    second: Pixel Gym Shopfront-2_78
+  - first:
+      213: 31658669026171188
+    second: Pixel Gym Shopfront-2_79
+  - first:
+      213: -2254473510821689245
+    second: Pixel Gym Shopfront-2_80
+  - first:
+      213: 493709017417287615
+    second: Pixel Gym Shopfront-2_81
+  - first:
+      213: -840829921822885237
+    second: Pixel Gym Shopfront-2_82
+  - first:
+      213: -7719997612675843934
+    second: Pixel Gym Shopfront-2_83
+  - first:
+      213: 3659975873950896665
+    second: Pixel Gym Shopfront-2_84
+  - first:
+      213: -2090755381339839594
+    second: Pixel Gym Shopfront-2_85
+  - first:
+      213: 7480606518239892487
+    second: Pixel Gym Shopfront-2_86
+  - first:
+      213: -636168520609365504
+    second: Pixel Gym Shopfront-2_87
+  - first:
+      213: -5838684731330916949
+    second: Pixel Gym Shopfront-2_88
+  - first:
+      213: 2806105758164279258
+    second: Pixel Gym Shopfront-2_89
+  - first:
+      213: 6773457206938665841
+    second: Pixel Gym Shopfront-2_90
+  - first:
+      213: 713411701813923580
+    second: Pixel Gym Shopfront-2_91
+  - first:
+      213: -1713198980879826705
+    second: Pixel Gym Shopfront-2_92
+  - first:
+      213: -6424884611233429271
+    second: Pixel Gym Shopfront-2_93
+  - first:
+      213: -706209698632176291
+    second: Pixel Gym Shopfront-2_94
+  - first:
+      213: 2412990685038334939
+    second: Pixel Gym Shopfront-2_95
+  - first:
+      213: -3501641635675793634
+    second: Pixel Gym Shopfront-2_96
+  - first:
+      213: -9019368936849679968
+    second: Pixel Gym Shopfront-2_97
+  - first:
+      213: -5603906685023069607
+    second: Pixel Gym Shopfront-2_98
+  - first:
+      213: -4311885181460490566
+    second: Pixel Gym Shopfront-2_99
+  - first:
+      213: 6662636361177633182
+    second: Pixel Gym Shopfront-2_100
+  - first:
+      213: -6181328155134958799
+    second: Pixel Gym Shopfront-2_101
+  - first:
+      213: -2604450486070471206
+    second: Pixel Gym Shopfront-2_102
+  - first:
+      213: -6012610315610495833
+    second: Pixel Gym Shopfront-2_103
+  - first:
+      213: -4121766496773356011
+    second: Pixel Gym Shopfront-2_104
+  - first:
+      213: -2980749822731672548
+    second: Pixel Gym Shopfront-2_105
+  - first:
+      213: -3603671435074502271
+    second: Pixel Gym Shopfront-2_106
+  - first:
+      213: 8437777957379226206
+    second: Pixel Gym Shopfront-2_107
+  - first:
+      213: 7132941123356467854
+    second: Pixel Gym Shopfront-2_108
+  - first:
+      213: -2268030362440847035
+    second: Pixel Gym Shopfront-2_109
+  - first:
+      213: -6433386459595661453
+    second: Pixel Gym Shopfront-2_110
+  - first:
+      213: 3496236155740251456
+    second: Pixel Gym Shopfront-2_111
+  - first:
+      213: -5376371294093300550
+    second: Pixel Gym Shopfront-2_112
+  - first:
+      213: -2290639238653637608
+    second: Pixel Gym Shopfront-2_113
+  - first:
+      213: 8049826525393369711
+    second: Pixel Gym Shopfront-2_114
+  - first:
+      213: 5343755311520977326
+    second: Pixel Gym Shopfront-2_115
+  - first:
+      213: 1890745038407245854
+    second: Pixel Gym Shopfront-2_116
+  - first:
+      213: -4783178950011978123
+    second: Pixel Gym Shopfront-2_117
+  - first:
+      213: -1856125903491309772
+    second: Pixel Gym Shopfront-2_118
+  - first:
+      213: 8286769398383391653
+    second: Pixel Gym Shopfront-2_119
+  - first:
+      213: -8759919442339850682
+    second: Pixel Gym Shopfront-2_120
+  - first:
+      213: 268649194916204958
+    second: Pixel Gym Shopfront-2_121
+  - first:
+      213: 885077454688435108
+    second: Pixel Gym Shopfront-2_122
+  - first:
+      213: -4019349337567280811
+    second: Pixel Gym Shopfront-2_123
+  - first:
+      213: -777840443033580052
+    second: Pixel Gym Shopfront-2_124
+  - first:
+      213: 7505156111835582566
+    second: Pixel Gym Shopfront-2_125
+  - first:
+      213: 1089699435551823148
+    second: Pixel Gym Shopfront-2_126
+  - first:
+      213: -2670900062626556305
+    second: Pixel Gym Shopfront-2_127
+  - first:
+      213: -8823486737326788677
+    second: Pixel Gym Shopfront-2_128
+  - first:
+      213: 7811917100828540311
+    second: Pixel Gym Shopfront-2_129
+  - first:
+      213: 4728016852972048360
+    second: Pixel Gym Shopfront-2_130
+  - first:
+      213: -3125082295342121168
+    second: Pixel Gym Shopfront-2_131
+  - first:
+      213: -2588762018469858608
+    second: Pixel Gym Shopfront-2_132
+  - first:
+      213: 5429170224370206920
+    second: Pixel Gym Shopfront-2_133
+  - first:
+      213: 4479519995999419805
+    second: Pixel Gym Shopfront-2_134
+  - first:
+      213: 6963599713582459159
+    second: Pixel Gym Shopfront-2_135
+  - first:
+      213: -3741050418733276063
+    second: Pixel Gym Shopfront-2_136
+  - first:
+      213: 8140172260622171669
+    second: Pixel Gym Shopfront-2_137
+  - first:
+      213: 1505639016359758939
+    second: Pixel Gym Shopfront-2_138
+  - first:
+      213: 4936148942171728843
+    second: Pixel Gym Shopfront-2_139
+  - first:
+      213: -1781058837330467711
+    second: Pixel Gym Shopfront-2_140
+  - first:
+      213: 5841653633888738152
+    second: Pixel Gym Shopfront-2_141
+  - first:
+      213: 7521083458112790072
+    second: Pixel Gym Shopfront-2_142
+  - first:
+      213: -570263376159850057
+    second: Pixel Gym Shopfront-2_143
+  - first:
+      213: 3661100264398144363
+    second: Pixel Gym Shopfront-2_144
+  - first:
+      213: 4244636932264506963
+    second: Pixel Gym Shopfront-2_145
+  - first:
+      213: 8648439113366917550
+    second: Pixel Gym Shopfront-2_146
+  - first:
+      213: -2221474418054348173
+    second: Pixel Gym Shopfront-2_147
+  - first:
+      213: -3381564406296665906
+    second: Pixel Gym Shopfront-2_148
+  - first:
+      213: 3261187080255830756
+    second: Pixel Gym Shopfront-2_149
+  - first:
+      213: -3760257596200273855
+    second: Pixel Gym Shopfront-2_150
+  - first:
+      213: -5304682328099709070
+    second: Pixel Gym Shopfront-2_151
+  - first:
+      213: -8542844317783936925
+    second: Pixel Gym Shopfront-2_152
+  - first:
+      213: 2928821504855314255
+    second: Pixel Gym Shopfront-2_153
+  - first:
+      213: -40250370089153090
+    second: Pixel Gym Shopfront-2_154
+  - first:
+      213: 6546851851009461829
+    second: Pixel Gym Shopfront-2_155
+  - first:
+      213: -348470358542040449
+    second: Pixel Gym Shopfront-2_156
+  - first:
+      213: -6173025440317316510
+    second: Pixel Gym Shopfront-2_157
+  - first:
+      213: -1419793372849442605
+    second: Pixel Gym Shopfront-2_158
+  - first:
+      213: -8437828664367640452
+    second: Pixel Gym Shopfront-2_159
+  - first:
+      213: -7406905533991248619
+    second: Pixel Gym Shopfront-2_160
+  - first:
+      213: -7118743502085357941
+    second: Pixel Gym Shopfront-2_161
+  - first:
+      213: 1134997138047296291
+    second: Pixel Gym Shopfront-2_162
+  - first:
+      213: -8138790470312845396
+    second: Pixel Gym Shopfront-2_163
+  - first:
+      213: -7839944463184174328
+    second: Pixel Gym Shopfront-2_164
+  - first:
+      213: -9127775613993936138
+    second: Pixel Gym Shopfront-2_165
+  - first:
+      213: -4675548429451099735
+    second: Pixel Gym Shopfront-2_166
+  - first:
+      213: 7664376808754724739
+    second: Pixel Gym Shopfront-2_167
+  - first:
+      213: 8923774688306934078
+    second: Pixel Gym Shopfront-2_168
+  - first:
+      213: 3482609644351516123
+    second: Pixel Gym Shopfront-2_169
+  - first:
+      213: -4340995165665462307
+    second: Pixel Gym Shopfront-2_170
+  - first:
+      213: 994718226591430299
+    second: Pixel Gym Shopfront-2_171
+  - first:
+      213: 5193001038985021311
+    second: Pixel Gym Shopfront-2_172
+  - first:
+      213: 431001098991101406
+    second: Pixel Gym Shopfront-2_173
+  - first:
+      213: 3901320402492667500
+    second: Pixel Gym Shopfront-2_174
+  - first:
+      213: -80027047722592259
+    second: Pixel Gym Shopfront-2_175
+  - first:
+      213: 5751207910123228919
+    second: Pixel Gym Shopfront-2_176
+  - first:
+      213: -2694115705182806598
+    second: Pixel Gym Shopfront-2_177
+  - first:
+      213: -393295401392292161
+    second: Pixel Gym Shopfront-2_178
+  - first:
+      213: 6905293723033841494
+    second: Pixel Gym Shopfront-2_179
+  - first:
+      213: 2084829545185311269
+    second: Pixel Gym Shopfront-2_180
+  - first:
+      213: 8095453030632601517
+    second: Pixel Gym Shopfront-2_181
+  - first:
+      213: -5827966072186570625
+    second: Pixel Gym Shopfront-2_182
+  - first:
+      213: -1464901650243684641
+    second: Pixel Gym Shopfront-2_183
+  - first:
+      213: 4361708106204600476
+    second: Pixel Gym Shopfront-2_184
+  - first:
+      213: -1015015169569429292
+    second: Pixel Gym Shopfront-2_185
+  - first:
+      213: -5695549897431938433
+    second: Pixel Gym Shopfront-2_186
+  - first:
+      213: 791601895254965239
+    second: Pixel Gym Shopfront-2_187
+  - first:
+      213: -7143197908314693046
+    second: Pixel Gym Shopfront-2_188
+  - first:
+      213: 8455778169757618907
+    second: Pixel Gym Shopfront-2_189
+  - first:
+      213: 6070054533768656966
+    second: Pixel Gym Shopfront-2_190
+  - first:
+      213: 8994985926155512735
+    second: Pixel Gym Shopfront-2_191
+  - first:
+      213: 2076772288484924210
+    second: Pixel Gym Shopfront-2_192
+  - first:
+      213: -2151663711388780813
+    second: Pixel Gym Shopfront-2_193
+  - first:
+      213: 1744936099275978427
+    second: Pixel Gym Shopfront-2_194
+  - first:
+      213: -3656678529879802853
+    second: Pixel Gym Shopfront-2_195
+  - first:
+      213: -4915709568415907886
+    second: Pixel Gym Shopfront-2_196
+  - first:
+      213: -6403115627187647262
+    second: Pixel Gym Shopfront-2_197
+  - first:
+      213: 3776071647809243066
+    second: Pixel Gym Shopfront-2_198
+  - first:
+      213: 51366877336565204
+    second: Pixel Gym Shopfront-2_199
+  - first:
+      213: 7950665448209070016
+    second: Pixel Gym Shopfront-2_200
+  - first:
+      213: -9022096034402722794
+    second: Pixel Gym Shopfront-2_201
+  - first:
+      213: 3281989616363030009
+    second: Pixel Gym Shopfront-2_202
+  - first:
+      213: -3376108999675901953
+    second: Pixel Gym Shopfront-2_203
+  - first:
+      213: 5485430450302033764
+    second: Pixel Gym Shopfront-2_204
+  - first:
+      213: -405729227145071537
+    second: Pixel Gym Shopfront-2_205
+  - first:
+      213: 4025771046925242251
+    second: Pixel Gym Shopfront-2_206
+  - first:
+      213: -1257751302717917589
+    second: Pixel Gym Shopfront-2_207
+  - first:
+      213: -652804075696995490
+    second: Pixel Gym Shopfront-2_208
+  - first:
+      213: -9200516812003459400
+    second: Pixel Gym Shopfront-2_209
+  - first:
+      213: 5403014676269239373
+    second: Pixel Gym Shopfront-2_210
+  - first:
+      213: -4493622973925411338
+    second: Pixel Gym Shopfront-2_211
+  - first:
+      213: -1458565941777494453
+    second: Pixel Gym Shopfront-2_212
+  - first:
+      213: 1490046979367753514
+    second: Pixel Gym Shopfront-2_213
+  - first:
+      213: 6076790894898355817
+    second: Pixel Gym Shopfront-2_214
+  - first:
+      213: -4628323122864477597
+    second: Pixel Gym Shopfront-2_215
+  - first:
+      213: -6967092577133021299
+    second: Pixel Gym Shopfront-2_216
+  - first:
+      213: -5971910331790667724
+    second: Pixel Gym Shopfront-2_217
+  - first:
+      213: -7951004592570926985
+    second: Pixel Gym Shopfront-2_218
+  - first:
+      213: 2196799357611715288
+    second: Pixel Gym Shopfront-2_219
+  - first:
+      213: 6350557367136194936
+    second: Pixel Gym Shopfront-2_220
+  - first:
+      213: 6723148897024895436
+    second: Pixel Gym Shopfront-2_221
+  - first:
+      213: 5436746800891673012
+    second: Pixel Gym Shopfront-2_222
+  - first:
+      213: 3881560177100245380
+    second: Pixel Gym Shopfront-2_223
+  - first:
+      213: -3972164477763250549
+    second: Pixel Gym Shopfront-2_224
+  - first:
+      213: 6445794921056764122
+    second: Pixel Gym Shopfront-2_225
+  - first:
+      213: -3697849901588435525
+    second: Pixel Gym Shopfront-2_226
+  - first:
+      213: 1527948047996186401
+    second: Pixel Gym Shopfront-2_227
+  - first:
+      213: -4263137270864234834
+    second: Pixel Gym Shopfront-2_228
+  - first:
+      213: 8447357106836941012
+    second: Pixel Gym Shopfront-2_229
+  - first:
+      213: -675933831160033644
+    second: Pixel Gym Shopfront-2_230
+  - first:
+      213: 543533666323853169
+    second: Pixel Gym Shopfront-2_231
+  - first:
+      213: 8903780884961760250
+    second: Pixel Gym Shopfront-2_232
+  - first:
+      213: 3326297561864400124
+    second: Pixel Gym Shopfront-2_233
+  - first:
+      213: 7672531668063579470
+    second: Pixel Gym Shopfront-2_234
+  - first:
+      213: -6390827030449694020
+    second: Pixel Gym Shopfront-2_235
+  - first:
+      213: -5297983386945030422
+    second: Pixel Gym Shopfront-2_236
+  - first:
+      213: -4997796555765670791
+    second: Pixel Gym Shopfront-2_237
+  - first:
+      213: 303562933815001432
+    second: Pixel Gym Shopfront-2_238
+  - first:
+      213: -3225833431569016651
+    second: Pixel Gym Shopfront-2_239
+  - first:
+      213: 45775042648120941
+    second: Pixel Gym Shopfront-2_240
+  - first:
+      213: -3921250697802047401
+    second: Pixel Gym Shopfront-2_241
+  - first:
+      213: -8474348193224277122
+    second: Pixel Gym Shopfront-2_242
+  - first:
+      213: 7576261546786514316
+    second: Pixel Gym Shopfront-2_243
+  - first:
+      213: 6619556438098563217
+    second: Pixel Gym Shopfront-2_244
+  - first:
+      213: 1641658639146853228
+    second: Pixel Gym Shopfront-2_245
+  - first:
+      213: -4608052588662178114
+    second: Pixel Gym Shopfront-2_246
+  - first:
+      213: 8063421902279501866
+    second: Pixel Gym Shopfront-2_247
+  - first:
+      213: 19550397490125265
+    second: Pixel Gym Shopfront-2_248
+  - first:
+      213: 4884865906579994056
+    second: Pixel Gym Shopfront-2_249
+  - first:
+      213: -5999575421625128499
+    second: Pixel Gym Shopfront-2_250
+  - first:
+      213: -5717076329103585293
+    second: Pixel Gym Shopfront-2_251
+  - first:
+      213: -7458867133243765206
+    second: Pixel Gym Shopfront-2_252
+  - first:
+      213: -2553881629020928623
+    second: Pixel Gym Shopfront-2_253
+  - first:
+      213: -6068103688923726199
+    second: Pixel Gym Shopfront-2_254
+  - first:
+      213: -6654430896125216654
+    second: Pixel Gym Shopfront-2_255
+  - first:
+      213: -1714751935669506659
+    second: Pixel Gym Shopfront-2_256
+  - first:
+      213: -5967480652374493585
+    second: Pixel Gym Shopfront-2_257
+  - first:
+      213: 457243925939855861
+    second: Pixel Gym Shopfront-2_258
+  - first:
+      213: 7954225645858523647
+    second: Pixel Gym Shopfront-2_259
+  - first:
+      213: -1642399680270356276
+    second: Pixel Gym Shopfront-2_260
+  - first:
+      213: -3596631061112947229
+    second: Pixel Gym Shopfront-2_261
+  - first:
+      213: -21290506942035170
+    second: Pixel Gym Shopfront-2_262
+  - first:
+      213: 1379899547461243472
+    second: Pixel Gym Shopfront-2_263
+  - first:
+      213: 3450449241527697901
+    second: Pixel Gym Shopfront-2_264
+  - first:
+      213: 7201854139056988975
+    second: Pixel Gym Shopfront-2_265
+  - first:
+      213: 1440106532009298541
+    second: Pixel Gym Shopfront-2_266
+  - first:
+      213: 267386042089444021
+    second: Pixel Gym Shopfront-2_267
+  - first:
+      213: 7038876649947689290
+    second: Pixel Gym Shopfront-2_268
+  - first:
+      213: 162025449323261559
+    second: Pixel Gym Shopfront-2_269
+  - first:
+      213: 1933473846505228800
+    second: Pixel Gym Shopfront-2_270
+  - first:
+      213: 3859051957727328232
+    second: Pixel Gym Shopfront-2_271
+  - first:
+      213: -4035922870046916717
+    second: Pixel Gym Shopfront-2_272
+  - first:
+      213: 5015717078950464234
+    second: Pixel Gym Shopfront-2_273
+  - first:
+      213: -73976541778483102
+    second: Pixel Gym Shopfront-2_274
+  - first:
+      213: -3785882128240002795
+    second: Pixel Gym Shopfront-2_275
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 132
+        width: 333
+        height: 1117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac333c9c6d96e51a0800000000000000
+      internalID: -6818896414563421238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_1
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 1156
+        width: 98
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e25424818bfa09110800000000000000
+      internalID: 1265704700506948910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_2
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 883
+        width: 179
+        height: 367
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24bcd9229071d5000800000000000000
+      internalID: 26202500837002050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_3
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1222
+        width: 28
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64fb6df7a78c3a0f0800000000000000
+      internalID: -1106820654946664634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_4
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 1221
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92d371b6f1480d980800000000000000
+      internalID: -8516161624882070231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_5
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 1035
+        width: 168
+        height: 212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18dd69a73e3cb2430800000000000000
+      internalID: 3759313695752510849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_6
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 1223
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7db9002adfa4c2990800000000000000
+      internalID: -7409464833726178345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_7
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 1130
+        width: 78
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34bb26cd36854ba00800000000000000
+      internalID: 771338622109662019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_8
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 1223
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 348e6995f6a333040800000000000000
+      internalID: 4626105492158474307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_9
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 1189
+        width: 37
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 728780d008f343c30800000000000000
+      internalID: 4338162160271652903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_10
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 1214
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aedfb6202b4597c0800000000000000
+      internalID: -4065260487170859357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_11
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 1175
+        width: 43
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 551c85310bacb0df0800000000000000
+      internalID: -212853699782327979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_12
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 1218
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a54160bb68dca0960800000000000000
+      internalID: 7569088102296589402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_13
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 1012
+        width: 128
+        height: 213
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab437eae323b98c00800000000000000
+      internalID: 903450167110743226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_14
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 1223
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc83075f9e622ada0800000000000000
+      internalID: -5935138572633884467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_15
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 1222
+        width: 37
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81a81b957a41d590800000000000000
+      internalID: -7651252422952050293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_16
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 1222
+        width: 31
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bbc4630f196c9120800000000000000
+      internalID: 2421926281540324274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_17
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 980
+        width: 208
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9520938fa98ee4d0800000000000000
+      internalID: -3103391706292148833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_18
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 1214
+        width: 33
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5141df8ba8c000d40800000000000000
+      internalID: 5548448530869064725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_19
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1191
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 055334b130734a710800000000000000
+      internalID: 1703547045534709072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_20
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 1179
+        width: 44
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 960b45f1da3847560800000000000000
+      internalID: 7310612874707382377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_21
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 1162
+        width: 31
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 853e1b0716ee52610800000000000000
+      internalID: 1595943745242653528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_22
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 1197
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96626e05fd9919f30800000000000000
+      internalID: 4580611480426522217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_23
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 1157
+        width: 41
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10883d46576c1bb70800000000000000
+      internalID: 8913123345047980033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_24
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 1160
+        width: 32
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c05b6da80eefce970800000000000000
+      internalID: 8785677213448451340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_25
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 1127
+        width: 34
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3b1169eeea72dc40800000000000000
+      internalID: 5535622058528021310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_26
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 1167
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f912ac78268b00aa0800000000000000
+      internalID: -6196750353937325665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_27
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 1162
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d14410596717dd8d0800000000000000
+      internalID: -2819973037544094691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_28
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 1162
+        width: 15
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bac5e10f9110fd740800000000000000
+      internalID: 5178859307413691563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_29
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 1167
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c54d71af5e897870800000000000000
+      internalID: 8681126298115720648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_30
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 1162
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c13ac90ea97095e0800000000000000
+      internalID: -1904888853982203448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_31
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 1154
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36de44f2e6e018740800000000000000
+      internalID: 5152415315090795875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_32
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 1160
+        width: 33
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e93fad839c1cb4a0800000000000000
+      internalID: -6576349935804925464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_33
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 1125
+        width: 30
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ada1966122572cd80800000000000000
+      internalID: -8231888379614520614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_34
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 1155
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0736057b29c769280800000000000000
+      internalID: -9036898632689753232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_35
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 1131
+        width: 31
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc606fd1c4f3dcdd0800000000000000
+      internalID: -2464243824949066033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_36
+      rect:
+        serializedVersion: 2
+        x: 1235
+        y: 1132
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fadd7caa2e7157f0800000000000000
+      internalID: -625580151480132872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_37
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 1132
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f243507152db3aa00800000000000000
+      internalID: 766664328580772911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_38
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 1100
+        width: 33
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 860ffad9b57efbf50800000000000000
+      internalID: 6899487534828482664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_39
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 1130
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc673afdb6a9d04b0800000000000000
+      internalID: -5472548184081074481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_40
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 1094
+        width: 32
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa2f8b533aaf69890800000000000000
+      internalID: -7451492954549980502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_41
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 1121
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858d0ae52f29ab600800000000000000
+      internalID: 484861479563090008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_42
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 1094
+        width: 36
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aceb4a5a1d4da0230800000000000000
+      internalID: 3605928448555794122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_43
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 1095
+        width: 33
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747c468f9e8e462a0800000000000000
+      internalID: -6745010250301782201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_44
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 1100
+        width: 29
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecfd6ff7ccfaa0a40800000000000000
+      internalID: 5335270001428848590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_45
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 1130
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77dfc9cc585382ce0800000000000000
+      internalID: -1429834032910369417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_46
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 1100
+        width: 61
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5789de72560a295a0800000000000000
+      internalID: -6515969354529662859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_47
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 1120
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11e5bd6b8975d280800000000000000
+      internalID: -9019169038991498978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_48
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 1092
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0f7ed62a839206c0800000000000000
+      internalID: -4178615282679513330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_49
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 1068
+        width: 31
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d306ba891f11d180800000000000000
+      internalID: -9092451978122492970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_50
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 1070
+        width: 37
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd857851c5fc2f50800000000000000
+      internalID: 6858126543340015068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_51
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 1011
+        width: 80
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d83f0e4302cafab50800000000000000
+      internalID: 6606688432701895565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_52
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 1092
+        width: 23
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5a8556fb76541550800000000000000
+      internalID: 6130620083171854938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_53
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 1102
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cae36ab498510bc0800000000000000
+      internalID: -3818673613227955515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_54
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 1102
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ba4ea3cb87d949a0800000000000000
+      internalID: -6248226012716447050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_55
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 1047
+        width: 78
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 664510705444de830800000000000000
+      internalID: 4102009898865349734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_56
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 1059
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf58d17408ec64510800000000000000
+      internalID: 1533139773510485500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_57
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 1060
+        width: 28
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1bedaf934fe39940800000000000000
+      internalID: 5301844260066028316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_58
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 1071
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dcb33cb5524cb660800000000000000
+      internalID: 7402864823487413460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_59
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 1050
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d91db2ce9bb15af0800000000000000
+      internalID: -409339800567604783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_60
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 1071
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e334fa535dff29c40800000000000000
+      internalID: 5517753784676074302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_61
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 1060
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b7570738840d1d0800000000000000
+      internalID: -3328080395262133435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_62
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 1061
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c280761851e8d050800000000000000
+      internalID: 5825653886453580480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_63
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 1060
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e4d4c1620e5237b0800000000000000
+      internalID: -5246027251609971483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_64
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 998
+        width: 53
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 115fd0987204dacb0800000000000000
+      internalID: -4851150685060860655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_65
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 1042
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae5459c387d169350800000000000000
+      internalID: 6023033953904313834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_66
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 1056
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f8b4a5da532f8dd0800000000000000
+      internalID: -2481725996619482891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_67
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 1036
+        width: 30
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b20bb86892c64a50800000000000000
+      internalID: 6505100671631164083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_68
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 1040
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cda61454ed62bbb0800000000000000
+      internalID: -4921750615331787323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_69
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 1029
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ef53a63cd6cac1e0800000000000000
+      internalID: -2176708820768432154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_70
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 986
+        width: 35
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d31aab1d2adebcc60800000000000000
+      internalID: 7839620859927634237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_71
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1010
+        width: 41
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eeb6519d4e1b0b70800000000000000
+      internalID: 8866213609908649697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_72
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 1028
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 907e280a2cb56def0800000000000000
+      internalID: -83778651585059063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_73
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 1012
+        width: 31
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 893883346a51611a0800000000000000
+      internalID: -6839255180278987880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_74
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1012
+        width: 26
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a5d7c97e65b2f7b0800000000000000
+      internalID: -5191887934310591072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_75
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 1018
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c96df62b294ab1b0800000000000000
+      internalID: -5640115133641561658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_76
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 1014
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1326f4f2986a88e40800000000000000
+      internalID: 5658956039925490225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_77
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 1029
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f095c7ae75bc31a0800000000000000
+      internalID: -6828383379415265039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_78
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 996
+        width: 26
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8589a915d04baef0800000000000000
+      internalID: -95911683055581809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_79
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 1010
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 439dd594469707000800000000000000
+      internalID: 31658669026171188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_80
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 988
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36802ff594086b0e0800000000000000
+      internalID: -2254473510821689245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_81
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 988
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb7809d4cb10ad600800000000000000
+      internalID: 493709017417287615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_82
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 982
+        width: 33
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8a3a3914a5c454f0800000000000000
+      internalID: -840829921822885237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_83
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 873
+        width: 180
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a8b795d21f0dd490800000000000000
+      internalID: -7719997612675843934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_84
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 987
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 912d75d7aa8dac230800000000000000
+      internalID: 3659975873950896665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_85
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 980
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 693a007de052cf2e0800000000000000
+      internalID: -2090755381339839594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_86
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 972
+        width: 55
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70419209ef370d760800000000000000
+      internalID: 7480606518239892487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_87
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 980
+        width: 40
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0020bcfd910eb27f0800000000000000
+      internalID: -636168520609365504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_88
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 982
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bad0689eb23d8fea0800000000000000
+      internalID: -5838684731330916949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_89
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 978
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adf5f85d15a41f620800000000000000
+      internalID: 2806105758164279258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_90
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 982
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17383e04177200e50800000000000000
+      internalID: 6773457206938665841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_91
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 980
+        width: 40
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfec939b92c86e900800000000000000
+      internalID: 713411701813923580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_92
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 982
+        width: 39
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe0c8139a9e7938e0800000000000000
+      internalID: -1713198980879826705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_93
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 924
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e8ce809c7936d6a0800000000000000
+      internalID: -6424884611233429271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_94
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 883
+        width: 240
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5de710550a0336f0800000000000000
+      internalID: -706209698632176291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_95
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 740
+        width: 211
+        height: 236
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd359045e3aac7120800000000000000
+      internalID: 2412990685038334939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_96
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 953
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1793de1c7ba76fc0800000000000000
+      internalID: -3501641635675793634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_97
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 948
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a9d1e41db3c4d280800000000000000
+      internalID: -9019368936849679968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_98
+      rect:
+        serializedVersion: 2
+        x: 1234
+        y: 951
+        width: 13
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95a53cc8f8cea32b0800000000000000
+      internalID: -5603906685023069607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_99
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 919
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6d6c6d54b1924c0800000000000000
+      internalID: -4311885181460490566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_100
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 914
+        width: 43
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9118976870767c50800000000000000
+      internalID: 6662636361177633182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_101
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 883
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1336f010bc2873aa0800000000000000
+      internalID: -6181328155134958799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_102
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 883
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad51da6f4122bdbd0800000000000000
+      internalID: -2604450486070471206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_103
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 883
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a4ef2d26caee8ca0800000000000000
+      internalID: -6012610315610495833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_104
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 873
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 516c7b0953b8cc6c0800000000000000
+      internalID: -4121766496773356011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_105
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 879
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1425c334df32a6d0800000000000000
+      internalID: -2980749822731672548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_106
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 361
+        width: 657
+        height: 494
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18189214cef2dfdc0800000000000000
+      internalID: -3603671435074502271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_107
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 835
+        width: 30
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5ab533d852091570800000000000000
+      internalID: 8437777957379226206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_108
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 841
+        width: 30
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e822075e82c4df260800000000000000
+      internalID: 7132941123356467854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_109
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 853
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 541b9e2e6665680e0800000000000000
+      internalID: -2268030362440847035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_110
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 851
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37f1efcb91508b6a0800000000000000
+      internalID: -6433386459595661453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_111
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 815
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04566c18240258030800000000000000
+      internalID: 3496236155740251456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_112
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 797
+        width: 21
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abc26f21bca4365b0800000000000000
+      internalID: -5376371294093300550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_113
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 706
+        width: 71
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c8a7fafb30630e0800000000000000
+      internalID: -2290639238653637608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_114
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 704
+        width: 31
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ab695339ab6bf60800000000000000
+      internalID: 8049826525393369711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_115
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 680
+        width: 108
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea190d5b425d82a40800000000000000
+      internalID: 5343755311520977326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_116
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 737
+        width: 40
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10a81748964d3a10800000000000000
+      internalID: 1890745038407245854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_117
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 680
+        width: 41
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ef86b561cbe9db0800000000000000
+      internalID: -4783178950011978123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_118
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 650
+        width: 30
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43fdfff2357bd36e0800000000000000
+      internalID: -1856125903491309772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_119
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 652
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a33836dcd4800370800000000000000
+      internalID: 8286769398383391653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_120
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 658
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6469b42eda38e6680800000000000000
+      internalID: -8759919442339850682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_121
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 560
+        width: 199
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e91dc28f40f6ab300800000000000000
+      internalID: 268649194916204958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_122
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 612
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ab3965714d684c00800000000000000
+      internalID: 885077454688435108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_123
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 618
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 551c91aa2176838c0800000000000000
+      internalID: -4019349337567280811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_124
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 595
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ced0d0dfc3e8435f0800000000000000
+      internalID: -777840443033580052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_125
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 608
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 660dfcd38bba72860800000000000000
+      internalID: 7505156111835582566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_126
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 546
+        width: 29
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c259208fcd36f1f00800000000000000
+      internalID: 1089699435551823148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_127
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 111
+        width: 265
+        height: 448
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6653984b8e0fead0800000000000000
+      internalID: -2670900062626556305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_128
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 546
+        width: 29
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbf244daf8dac8580800000000000000
+      internalID: -8823486737326788677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_129
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 530
+        width: 23
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79d3fa1c631896c60800000000000000
+      internalID: 7811917100828540311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_130
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 535
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef8575174a4d9140800000000000000
+      internalID: 4728016852972048360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_131
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 519
+        width: 32
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03f3544b53a71a4d0800000000000000
+      internalID: -3125082295342121168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_132
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 433
+        width: 41
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d2b419f8aed21cd0800000000000000
+      internalID: -2588762018469858608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_133
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 465
+        width: 33
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8c6b8dd89485b40800000000000000
+      internalID: 5429170224370206920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_134
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 438
+        width: 41
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9dfdcde3b37a2e30800000000000000
+      internalID: 4479519995999419805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_135
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 404
+        width: 39
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71928167b0da3a060800000000000000
+      internalID: 6963599713582459159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_136
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 389
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 164a390177e151cc0800000000000000
+      internalID: -3741050418733276063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_137
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 230
+        width: 36
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51e7fd4ea83b7f070800000000000000
+      internalID: 8140172260622171669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_138
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 239
+        width: 244
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c871a45ba15e410800000000000000
+      internalID: 1505639016359758939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_139
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 156
+        width: 69
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcbe0906f49b08440800000000000000
+      internalID: 4936148942171728843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_140
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 264
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184e8d48c686847e0800000000000000
+      internalID: -1781058837330467711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_141
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 280
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86bdec49709b11150800000000000000
+      internalID: 5841653633888738152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_142
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 278
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e11e68e81406860800000000000000
+      internalID: 7521083458112790072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_143
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 272
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b1c3931b740618f0800000000000000
+      internalID: -570263376159850057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_144
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 232
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b634a8a0b47dec230800000000000000
+      internalID: 3661100264398144363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_145
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 247
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35631240dcaf7ea30800000000000000
+      internalID: 4244636932264506963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_146
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 232
+        width: 37
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea154dd5d8d650870800000000000000
+      internalID: 8648439113366917550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_147
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 230
+        width: 27
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 372c04269ccbb21e0800000000000000
+      internalID: -2221474418054348173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_148
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 232
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec02599b6154211d0800000000000000
+      internalID: -3381564406296665906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_149
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 230
+        width: 41
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eafdb8fe50124d20800000000000000
+      internalID: 3261187080255830756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_150
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 287
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 148b48293a1e0dbc0800000000000000
+      internalID: -3760257596200273855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_151
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 184
+        width: 35
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f135b278bf166b0800000000000000
+      internalID: -5304682328099709070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_152
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 282
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 360360bda58b17980800000000000000
+      internalID: -8542844317783936925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_153
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 232
+        width: 275
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f0d6f14a345a820800000000000000
+      internalID: 2928821504855314255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_154
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 232
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebd02cc6080017ff0800000000000000
+      internalID: -40250370089153090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_155
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 202
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54e078062171bda50800000000000000
+      internalID: 6546851851009461829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_156
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 234
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7249502e0cf92bf0800000000000000
+      internalID: -348470358542040449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_157
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 230
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 262ef607112055aa0800000000000000
+      internalID: -6173025440317316510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_158
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 290
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d0fad42371eb4ce0800000000000000
+      internalID: -1419793372849442605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_159
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 202
+        width: 31
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7012c8098fc6ea80800000000000000
+      internalID: -8437828664367640452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_160
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 288
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51d939909a2653990800000000000000
+      internalID: -7406905533991248619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_161
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 230
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8ef4176084253d90800000000000000
+      internalID: -7118743502085357941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_162
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 289
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 323e46232e150cf00800000000000000
+      internalID: 1134997138047296291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_163
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 101
+        width: 148
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caf1bab30353d0f80800000000000000
+      internalID: -8138790470312845396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_164
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 245
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 803ed1d6c0ce23390800000000000000
+      internalID: -7839944463184174328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_165
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 264
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fa1b6aa070a35180800000000000000
+      internalID: -9127775613993936138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_166
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 296
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a18e6cb97d1d1fb0800000000000000
+      internalID: -4675548429451099735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_167
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 233
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38f319699165d5a60800000000000000
+      internalID: 7664376808754724739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_168
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 302
+        width: 17
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3138208ccd97db70800000000000000
+      internalID: 8923774688306934078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_169
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 304
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bddebe61507b45030800000000000000
+      internalID: 3482609644351516123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_170
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 256
+        width: 37
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd772da75efa1c3c0800000000000000
+      internalID: -4340995165665462307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_171
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 233
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b96b693f4f2fdcd00800000000000000
+      internalID: 994718226591430299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_172
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 190
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f77cfe66eee311840800000000000000
+      internalID: 5193001038985021311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_173
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 202
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed5ea2b47393bf500800000000000000
+      internalID: 431001098991101406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_174
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 143
+        width: 103
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c663f896c36442630800000000000000
+      internalID: 3901320402492667500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_175
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 190
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df75218f2dfa3eef0800000000000000
+      internalID: -80027047722592259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_176
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 190
+        width: 56
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fecf408f1560df40800000000000000
+      internalID: 5751207910123228919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_177
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 201
+        width: 35
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abd17c84a049c9ad0800000000000000
+      internalID: -2694115705182806598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_178
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 198
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbeb73c8aebba8af0800000000000000
+      internalID: -393295401392292161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_179
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 101
+        width: 144
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65faa272e0884df50800000000000000
+      internalID: 6905293723033841494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_180
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 191
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52a720aec6dceec10800000000000000
+      internalID: 2084829545185311269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_181
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 182
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da737bac3a3d85070800000000000000
+      internalID: 8095453030632601517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_182
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 81
+        width: 83
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f787a483cb7ee1fa0800000000000000
+      internalID: -5827966072186570625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_183
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 150
+        width: 20
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd67752e5bf9babe0800000000000000
+      internalID: -1464901650243684641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_184
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 166
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c98544cc966e78c30800000000000000
+      internalID: 4361708106204600476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_185
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 136
+        width: 91
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d86e20c411f9e1f0800000000000000
+      internalID: -1015015169569429292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_186
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 160
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a8e0b6b8755f0b0800000000000000
+      internalID: -5695549897431938433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_187
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 167
+        width: 27
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fbb23acab55cfa00800000000000000
+      internalID: 791601895254965239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_188
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 168
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a42e69249534edc90800000000000000
+      internalID: -7143197908314693046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_189
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 173
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd2d7ebd175f85570800000000000000
+      internalID: 8455778169757618907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_190
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 180
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 648b78c107a2d3450800000000000000
+      internalID: 6070054533768656966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_191
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 102
+        width: 5
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9b2328da0c94dc70800000000000000
+      internalID: 8994985926155512735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_192
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 113
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23bd486a46d22dc10800000000000000
+      internalID: 2076772288484924210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_193
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 0
+        width: 181
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f6b2962141c322e0800000000000000
+      internalID: -2151663711388780813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_194
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 146
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6b9112322473810800000000000000
+      internalID: 1744936099275978427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_195
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 111
+        width: 44
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1c77b0404ed04dc0800000000000000
+      internalID: -3656678529879802853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_196
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 144
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dfb49b2134e7cbb0800000000000000
+      internalID: -4915709568415907886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_197
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 142
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ec4ab123409327a0800000000000000
+      internalID: -6403115627187647262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_198
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 113
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab7081e382d476430800000000000000
+      internalID: 3776071647809243066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_199
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 130
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d5fddc17ed76b000800000000000000
+      internalID: 51366877336565204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_200
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 96
+        width: 44
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c73978c910765e60800000000000000
+      internalID: 7950665448209070016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_201
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 135
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61c17f335731bc280800000000000000
+      internalID: -9022096034402722794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_202
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 132
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f5c6d7da28fb8d20800000000000000
+      internalID: 3281989616363030009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_203
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 113
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7815f80c6a521d0800000000000000
+      internalID: -3376108999675901953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_204
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 113
+        width: 10
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f1d567ee9202c40800000000000000
+      internalID: 5485430450302033764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_205
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 111
+        width: 28
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f443605ea6f8e5af0800000000000000
+      internalID: -405729227145071537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_206
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 109
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f080f00796ed730800000000000000
+      internalID: 4025771046925242251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_207
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 100
+        width: 37
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b66b6b1aad19b8ee0800000000000000
+      internalID: -1257751302717917589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_208
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 101
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e534720e626c0f6f0800000000000000
+      internalID: -652804075696995490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_209
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 129
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be3686b4b2315080800000000000000
+      internalID: -9200516812003459400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_210
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 111
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c004fb83d5bfa40800000000000000
+      internalID: 5403014676269239373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_211
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 111
+        width: 32
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f534a4a6b173a1c0800000000000000
+      internalID: -4493622973925411338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_212
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 93
+        width: 38
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e8ed6f00222cbe0800000000000000
+      internalID: -1458565941777494453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_213
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 113
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27dbd745d5bda410800000000000000
+      internalID: 1490046979367753514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_214
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 117
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96e9eb86f19155450800000000000000
+      internalID: 6076790894898355817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_215
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 76
+        width: 28
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36aafe344a4e4cfb0800000000000000
+      internalID: -4628323122864477597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_216
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 111
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87b9bed63aef4f90800000000000000
+      internalID: -6967092577133021299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_217
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 113
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 430d12b91338f1da0800000000000000
+      internalID: -5971910331790667724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_218
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 113
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7787f44037b58a190800000000000000
+      internalID: -7951004592570926985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_219
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 113
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8daa04960699c7e10800000000000000
+      internalID: 2196799357611715288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_220
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 113
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87194e95746b12850800000000000000
+      internalID: 6350557367136194936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_221
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 83
+        width: 19
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc96a331d4c6d4d50800000000000000
+      internalID: 6723148897024895436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_222
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 113
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b9b3e80964337b40800000000000000
+      internalID: 5436746800891673012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_223
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 103
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 489cc5a6a621ed530800000000000000
+      internalID: 3881560177100245380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_224
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 83
+        width: 31
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b861f71f37900e8c0800000000000000
+      internalID: -3972164477763250549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_225
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 113
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad00b945450147950800000000000000
+      internalID: 6445794921056764122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_226
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 82
+        width: 34
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbdab174b199eacc0800000000000000
+      internalID: -3697849901588435525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_227
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 53
+        width: 34
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12f601c77ac543510800000000000000
+      internalID: 1527948047996186401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_228
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 68
+        width: 11
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea6b86d3d3b46d4c0800000000000000
+      internalID: -4263137270864234834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_229
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 52
+        width: 36
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d823eb588a0b3570800000000000000
+      internalID: 8447357106836941012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_230
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 79
+        width: 30
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e890603c99e96f0800000000000000
+      internalID: -675933831160033644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_231
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 79
+        width: 45
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17fe2b06df40b8700800000000000000
+      internalID: 543533666323853169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_232
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 0
+        width: 149
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af31f066a85909b70800000000000000
+      internalID: 8903780884961760250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_233
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 79
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfcec205202692e20800000000000000
+      internalID: 3326297561864400124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_234
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 77
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4d6ddab6ee4a7a60800000000000000
+      internalID: 7672531668063579470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_235
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 78
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbad4150da83f47a0800000000000000
+      internalID: -6390827030449694020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_236
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 78
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae67833fd28c976b0800000000000000
+      internalID: -5297983386945030422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_237
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 71
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c9ae1138244aab0800000000000000
+      internalID: -4997796555765670791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_238
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 83
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 851c40541e8763400800000000000000
+      internalID: 303562933815001432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_239
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 53
+        width: 39
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b8dfbec5998b33d0800000000000000
+      internalID: -3225833431569016651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_240
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 17
+        width: 76
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6e9e94a820a2a000800000000000000
+      internalID: 45775042648120941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_241
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 75
+        width: 64
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 750a14a144be499c0800000000000000
+      internalID: -3921250697802047401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_242
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 77
+        width: 31
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e73c4ef9731156a80800000000000000
+      internalID: -8474348193224277122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_243
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 54
+        width: 29
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8569ad6cb9442960800000000000000
+      internalID: 7576261546786514316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_244
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 0
+        width: 146
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 190d38f22836ddb50800000000000000
+      internalID: 6619556438098563217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_245
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 79
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c63accc95d758c610800000000000000
+      internalID: 1641658639146853228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_246
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 72
+        width: 6
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebeb87ac598ec00c0800000000000000
+      internalID: -4608052588662178114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_247
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 79
+        width: 33
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a28697f8f7707ef60800000000000000
+      internalID: 8063421902279501866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_248
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 53
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d9dd91abf4754000800000000000000
+      internalID: 19550397490125265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_249
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 0
+        width: 116
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c5fd1139a78ac340800000000000000
+      internalID: 4884865906579994056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_250
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 0
+        width: 56
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc9aedee0f93dbca0800000000000000
+      internalID: -5999575421625128499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_251
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 53
+        width: 27
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff8cf97e5dd8a0b0800000000000000
+      internalID: -5717076329103585293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_252
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 47
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e4b207cd7cc7890800000000000000
+      internalID: -7458867133243765206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_253
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 39
+        width: 54
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 195cfcf703ace8cd0800000000000000
+      internalID: -2553881629020928623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_254
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 15
+        width: 36
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98eb67958d3c9cba0800000000000000
+      internalID: -6068103688923726199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_255
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 54
+        width: 29
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 278721e4b56b6a3a0800000000000000
+      internalID: -6654430896125216654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_256
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 0
+        width: 89
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d618c133af338e0800000000000000
+      internalID: -1714751935669506659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_257
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 39
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f66b337b6ff3f2da0800000000000000
+      internalID: -5967480652374493585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_258
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 53
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f1a9559de4785600800000000000000
+      internalID: 457243925939855861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_259
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 47
+        width: 21
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff903b4e416136e60800000000000000
+      internalID: 7954225645858523647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_260
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 0
+        width: 47
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc0354e41360539e0800000000000000
+      internalID: -1642399680270356276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_261
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 54
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3edf93e0b13361ec0800000000000000
+      internalID: -3596631061112947229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_262
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 0
+        width: 50
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1bc1a0956c54bff0800000000000000
+      internalID: -21290506942035170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_263
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 11
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0525620d353662310800000000000000
+      internalID: 1379899547461243472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_264
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 15
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de146cccd4572ef20800000000000000
+      internalID: 3450449241527697901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_265
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 15
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f232ba2be2022f360800000000000000
+      internalID: 7201854139056988975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_266
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 15
+        width: 34
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6a4227c2494cf310800000000000000
+      internalID: 1440106532009298541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_267
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 24
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b293a84032f5b300800000000000000
+      internalID: 267386042089444021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_268
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 15
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a417ce1050d1fa160800000000000000
+      internalID: 7038876649947689290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_269
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 7
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e6c77a941af3200800000000000000
+      internalID: 162025449323261559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_270
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 15
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00ac37b283415da10800000000000000
+      internalID: 1933473846505228800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_271
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 20
+        width: 31
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e7fc163f4b1e8530800000000000000
+      internalID: 3859051957727328232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_272
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 0
+        width: 36
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39f7afd68858df7c0800000000000000
+      internalID: -4035922870046916717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_273
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 18
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeac3b0eb186b9540800000000000000
+      internalID: 5015717078950464234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_274
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 13
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 268e4992abe29fef0800000000000000
+      internalID: -73976541778483102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Gym Shopfront-2_275
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 0
+        width: 42
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51931c84348d57bc0800000000000000
+      internalID: -3785882128240002795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pixel Gym Shopfront-2_0: -6818896414563421238
+      Pixel Gym Shopfront-2_1: 1265704700506948910
+      Pixel Gym Shopfront-2_10: -4065260487170859357
+      Pixel Gym Shopfront-2_100: 6662636361177633182
+      Pixel Gym Shopfront-2_101: -6181328155134958799
+      Pixel Gym Shopfront-2_102: -2604450486070471206
+      Pixel Gym Shopfront-2_103: -6012610315610495833
+      Pixel Gym Shopfront-2_104: -4121766496773356011
+      Pixel Gym Shopfront-2_105: -2980749822731672548
+      Pixel Gym Shopfront-2_106: -3603671435074502271
+      Pixel Gym Shopfront-2_107: 8437777957379226206
+      Pixel Gym Shopfront-2_108: 7132941123356467854
+      Pixel Gym Shopfront-2_109: -2268030362440847035
+      Pixel Gym Shopfront-2_11: -212853699782327979
+      Pixel Gym Shopfront-2_110: -6433386459595661453
+      Pixel Gym Shopfront-2_111: 3496236155740251456
+      Pixel Gym Shopfront-2_112: -5376371294093300550
+      Pixel Gym Shopfront-2_113: -2290639238653637608
+      Pixel Gym Shopfront-2_114: 8049826525393369711
+      Pixel Gym Shopfront-2_115: 5343755311520977326
+      Pixel Gym Shopfront-2_116: 1890745038407245854
+      Pixel Gym Shopfront-2_117: -4783178950011978123
+      Pixel Gym Shopfront-2_118: -1856125903491309772
+      Pixel Gym Shopfront-2_119: 8286769398383391653
+      Pixel Gym Shopfront-2_12: 7569088102296589402
+      Pixel Gym Shopfront-2_120: -8759919442339850682
+      Pixel Gym Shopfront-2_121: 268649194916204958
+      Pixel Gym Shopfront-2_122: 885077454688435108
+      Pixel Gym Shopfront-2_123: -4019349337567280811
+      Pixel Gym Shopfront-2_124: -777840443033580052
+      Pixel Gym Shopfront-2_125: 7505156111835582566
+      Pixel Gym Shopfront-2_126: 1089699435551823148
+      Pixel Gym Shopfront-2_127: -2670900062626556305
+      Pixel Gym Shopfront-2_128: -8823486737326788677
+      Pixel Gym Shopfront-2_129: 7811917100828540311
+      Pixel Gym Shopfront-2_13: 903450167110743226
+      Pixel Gym Shopfront-2_130: 4728016852972048360
+      Pixel Gym Shopfront-2_131: -3125082295342121168
+      Pixel Gym Shopfront-2_132: -2588762018469858608
+      Pixel Gym Shopfront-2_133: 5429170224370206920
+      Pixel Gym Shopfront-2_134: 4479519995999419805
+      Pixel Gym Shopfront-2_135: 6963599713582459159
+      Pixel Gym Shopfront-2_136: -3741050418733276063
+      Pixel Gym Shopfront-2_137: 8140172260622171669
+      Pixel Gym Shopfront-2_138: 1505639016359758939
+      Pixel Gym Shopfront-2_139: 4936148942171728843
+      Pixel Gym Shopfront-2_14: -5935138572633884467
+      Pixel Gym Shopfront-2_140: -1781058837330467711
+      Pixel Gym Shopfront-2_141: 5841653633888738152
+      Pixel Gym Shopfront-2_142: 7521083458112790072
+      Pixel Gym Shopfront-2_143: -570263376159850057
+      Pixel Gym Shopfront-2_144: 3661100264398144363
+      Pixel Gym Shopfront-2_145: 4244636932264506963
+      Pixel Gym Shopfront-2_146: 8648439113366917550
+      Pixel Gym Shopfront-2_147: -2221474418054348173
+      Pixel Gym Shopfront-2_148: -3381564406296665906
+      Pixel Gym Shopfront-2_149: 3261187080255830756
+      Pixel Gym Shopfront-2_15: -7651252422952050293
+      Pixel Gym Shopfront-2_150: -3760257596200273855
+      Pixel Gym Shopfront-2_151: -5304682328099709070
+      Pixel Gym Shopfront-2_152: -8542844317783936925
+      Pixel Gym Shopfront-2_153: 2928821504855314255
+      Pixel Gym Shopfront-2_154: -40250370089153090
+      Pixel Gym Shopfront-2_155: 6546851851009461829
+      Pixel Gym Shopfront-2_156: -348470358542040449
+      Pixel Gym Shopfront-2_157: -6173025440317316510
+      Pixel Gym Shopfront-2_158: -1419793372849442605
+      Pixel Gym Shopfront-2_159: -8437828664367640452
+      Pixel Gym Shopfront-2_16: 2421926281540324274
+      Pixel Gym Shopfront-2_160: -7406905533991248619
+      Pixel Gym Shopfront-2_161: -7118743502085357941
+      Pixel Gym Shopfront-2_162: 1134997138047296291
+      Pixel Gym Shopfront-2_163: -8138790470312845396
+      Pixel Gym Shopfront-2_164: -7839944463184174328
+      Pixel Gym Shopfront-2_165: -9127775613993936138
+      Pixel Gym Shopfront-2_166: -4675548429451099735
+      Pixel Gym Shopfront-2_167: 7664376808754724739
+      Pixel Gym Shopfront-2_168: 8923774688306934078
+      Pixel Gym Shopfront-2_169: 3482609644351516123
+      Pixel Gym Shopfront-2_17: -3103391706292148833
+      Pixel Gym Shopfront-2_170: -4340995165665462307
+      Pixel Gym Shopfront-2_171: 994718226591430299
+      Pixel Gym Shopfront-2_172: 5193001038985021311
+      Pixel Gym Shopfront-2_173: 431001098991101406
+      Pixel Gym Shopfront-2_174: 3901320402492667500
+      Pixel Gym Shopfront-2_175: -80027047722592259
+      Pixel Gym Shopfront-2_176: 5751207910123228919
+      Pixel Gym Shopfront-2_177: -2694115705182806598
+      Pixel Gym Shopfront-2_178: -393295401392292161
+      Pixel Gym Shopfront-2_179: 6905293723033841494
+      Pixel Gym Shopfront-2_18: 5548448530869064725
+      Pixel Gym Shopfront-2_180: 2084829545185311269
+      Pixel Gym Shopfront-2_181: 8095453030632601517
+      Pixel Gym Shopfront-2_182: -5827966072186570625
+      Pixel Gym Shopfront-2_183: -1464901650243684641
+      Pixel Gym Shopfront-2_184: 4361708106204600476
+      Pixel Gym Shopfront-2_185: -1015015169569429292
+      Pixel Gym Shopfront-2_186: -5695549897431938433
+      Pixel Gym Shopfront-2_187: 791601895254965239
+      Pixel Gym Shopfront-2_188: -7143197908314693046
+      Pixel Gym Shopfront-2_189: 8455778169757618907
+      Pixel Gym Shopfront-2_19: 1703547045534709072
+      Pixel Gym Shopfront-2_190: 6070054533768656966
+      Pixel Gym Shopfront-2_191: 8994985926155512735
+      Pixel Gym Shopfront-2_192: 2076772288484924210
+      Pixel Gym Shopfront-2_193: -2151663711388780813
+      Pixel Gym Shopfront-2_194: 1744936099275978427
+      Pixel Gym Shopfront-2_195: -3656678529879802853
+      Pixel Gym Shopfront-2_196: -4915709568415907886
+      Pixel Gym Shopfront-2_197: -6403115627187647262
+      Pixel Gym Shopfront-2_198: 3776071647809243066
+      Pixel Gym Shopfront-2_199: 51366877336565204
+      Pixel Gym Shopfront-2_2: 26202500837002050
+      Pixel Gym Shopfront-2_20: 7310612874707382377
+      Pixel Gym Shopfront-2_200: 7950665448209070016
+      Pixel Gym Shopfront-2_201: -9022096034402722794
+      Pixel Gym Shopfront-2_202: 3281989616363030009
+      Pixel Gym Shopfront-2_203: -3376108999675901953
+      Pixel Gym Shopfront-2_204: 5485430450302033764
+      Pixel Gym Shopfront-2_205: -405729227145071537
+      Pixel Gym Shopfront-2_206: 4025771046925242251
+      Pixel Gym Shopfront-2_207: -1257751302717917589
+      Pixel Gym Shopfront-2_208: -652804075696995490
+      Pixel Gym Shopfront-2_209: -9200516812003459400
+      Pixel Gym Shopfront-2_21: 1595943745242653528
+      Pixel Gym Shopfront-2_210: 5403014676269239373
+      Pixel Gym Shopfront-2_211: -4493622973925411338
+      Pixel Gym Shopfront-2_212: -1458565941777494453
+      Pixel Gym Shopfront-2_213: 1490046979367753514
+      Pixel Gym Shopfront-2_214: 6076790894898355817
+      Pixel Gym Shopfront-2_215: -4628323122864477597
+      Pixel Gym Shopfront-2_216: -6967092577133021299
+      Pixel Gym Shopfront-2_217: -5971910331790667724
+      Pixel Gym Shopfront-2_218: -7951004592570926985
+      Pixel Gym Shopfront-2_219: 2196799357611715288
+      Pixel Gym Shopfront-2_22: 4580611480426522217
+      Pixel Gym Shopfront-2_220: 6350557367136194936
+      Pixel Gym Shopfront-2_221: 6723148897024895436
+      Pixel Gym Shopfront-2_222: 5436746800891673012
+      Pixel Gym Shopfront-2_223: 3881560177100245380
+      Pixel Gym Shopfront-2_224: -3972164477763250549
+      Pixel Gym Shopfront-2_225: 6445794921056764122
+      Pixel Gym Shopfront-2_226: -3697849901588435525
+      Pixel Gym Shopfront-2_227: 1527948047996186401
+      Pixel Gym Shopfront-2_228: -4263137270864234834
+      Pixel Gym Shopfront-2_229: 8447357106836941012
+      Pixel Gym Shopfront-2_23: 8913123345047980033
+      Pixel Gym Shopfront-2_230: -675933831160033644
+      Pixel Gym Shopfront-2_231: 543533666323853169
+      Pixel Gym Shopfront-2_232: 8903780884961760250
+      Pixel Gym Shopfront-2_233: 3326297561864400124
+      Pixel Gym Shopfront-2_234: 7672531668063579470
+      Pixel Gym Shopfront-2_235: -6390827030449694020
+      Pixel Gym Shopfront-2_236: -5297983386945030422
+      Pixel Gym Shopfront-2_237: -4997796555765670791
+      Pixel Gym Shopfront-2_238: 303562933815001432
+      Pixel Gym Shopfront-2_239: -3225833431569016651
+      Pixel Gym Shopfront-2_24: 8785677213448451340
+      Pixel Gym Shopfront-2_240: 45775042648120941
+      Pixel Gym Shopfront-2_241: -3921250697802047401
+      Pixel Gym Shopfront-2_242: -8474348193224277122
+      Pixel Gym Shopfront-2_243: 7576261546786514316
+      Pixel Gym Shopfront-2_244: 6619556438098563217
+      Pixel Gym Shopfront-2_245: 1641658639146853228
+      Pixel Gym Shopfront-2_246: -4608052588662178114
+      Pixel Gym Shopfront-2_247: 8063421902279501866
+      Pixel Gym Shopfront-2_248: 19550397490125265
+      Pixel Gym Shopfront-2_249: 4884865906579994056
+      Pixel Gym Shopfront-2_25: 5535622058528021310
+      Pixel Gym Shopfront-2_250: -5999575421625128499
+      Pixel Gym Shopfront-2_251: -5717076329103585293
+      Pixel Gym Shopfront-2_252: -7458867133243765206
+      Pixel Gym Shopfront-2_253: -2553881629020928623
+      Pixel Gym Shopfront-2_254: -6068103688923726199
+      Pixel Gym Shopfront-2_255: -6654430896125216654
+      Pixel Gym Shopfront-2_256: -1714751935669506659
+      Pixel Gym Shopfront-2_257: -5967480652374493585
+      Pixel Gym Shopfront-2_258: 457243925939855861
+      Pixel Gym Shopfront-2_259: 7954225645858523647
+      Pixel Gym Shopfront-2_26: -6196750353937325665
+      Pixel Gym Shopfront-2_260: -1642399680270356276
+      Pixel Gym Shopfront-2_261: -3596631061112947229
+      Pixel Gym Shopfront-2_262: -21290506942035170
+      Pixel Gym Shopfront-2_263: 1379899547461243472
+      Pixel Gym Shopfront-2_264: 3450449241527697901
+      Pixel Gym Shopfront-2_265: 7201854139056988975
+      Pixel Gym Shopfront-2_266: 1440106532009298541
+      Pixel Gym Shopfront-2_267: 267386042089444021
+      Pixel Gym Shopfront-2_268: 7038876649947689290
+      Pixel Gym Shopfront-2_269: 162025449323261559
+      Pixel Gym Shopfront-2_27: -2819973037544094691
+      Pixel Gym Shopfront-2_270: 1933473846505228800
+      Pixel Gym Shopfront-2_271: 3859051957727328232
+      Pixel Gym Shopfront-2_272: -4035922870046916717
+      Pixel Gym Shopfront-2_273: 5015717078950464234
+      Pixel Gym Shopfront-2_274: -73976541778483102
+      Pixel Gym Shopfront-2_275: -3785882128240002795
+      Pixel Gym Shopfront-2_28: 5178859307413691563
+      Pixel Gym Shopfront-2_29: 8681126298115720648
+      Pixel Gym Shopfront-2_3: -1106820654946664634
+      Pixel Gym Shopfront-2_30: -1904888853982203448
+      Pixel Gym Shopfront-2_31: 5152415315090795875
+      Pixel Gym Shopfront-2_32: -6576349935804925464
+      Pixel Gym Shopfront-2_33: -8231888379614520614
+      Pixel Gym Shopfront-2_34: -9036898632689753232
+      Pixel Gym Shopfront-2_35: -2464243824949066033
+      Pixel Gym Shopfront-2_36: -625580151480132872
+      Pixel Gym Shopfront-2_37: 766664328580772911
+      Pixel Gym Shopfront-2_38: 6899487534828482664
+      Pixel Gym Shopfront-2_39: -5472548184081074481
+      Pixel Gym Shopfront-2_4: -8516161624882070231
+      Pixel Gym Shopfront-2_40: -7451492954549980502
+      Pixel Gym Shopfront-2_41: 484861479563090008
+      Pixel Gym Shopfront-2_42: 3605928448555794122
+      Pixel Gym Shopfront-2_43: -6745010250301782201
+      Pixel Gym Shopfront-2_44: 5335270001428848590
+      Pixel Gym Shopfront-2_45: -1429834032910369417
+      Pixel Gym Shopfront-2_46: -6515969354529662859
+      Pixel Gym Shopfront-2_47: -9019169038991498978
+      Pixel Gym Shopfront-2_48: -4178615282679513330
+      Pixel Gym Shopfront-2_49: -9092451978122492970
+      Pixel Gym Shopfront-2_5: 3759313695752510849
+      Pixel Gym Shopfront-2_50: 6858126543340015068
+      Pixel Gym Shopfront-2_51: 6606688432701895565
+      Pixel Gym Shopfront-2_52: 6130620083171854938
+      Pixel Gym Shopfront-2_53: -3818673613227955515
+      Pixel Gym Shopfront-2_54: -6248226012716447050
+      Pixel Gym Shopfront-2_55: 4102009898865349734
+      Pixel Gym Shopfront-2_56: 1533139773510485500
+      Pixel Gym Shopfront-2_57: 5301844260066028316
+      Pixel Gym Shopfront-2_58: 7402864823487413460
+      Pixel Gym Shopfront-2_59: -409339800567604783
+      Pixel Gym Shopfront-2_6: -7409464833726178345
+      Pixel Gym Shopfront-2_60: 5517753784676074302
+      Pixel Gym Shopfront-2_61: -3328080395262133435
+      Pixel Gym Shopfront-2_62: 5825653886453580480
+      Pixel Gym Shopfront-2_63: -5246027251609971483
+      Pixel Gym Shopfront-2_64: -4851150685060860655
+      Pixel Gym Shopfront-2_65: 6023033953904313834
+      Pixel Gym Shopfront-2_66: -2481725996619482891
+      Pixel Gym Shopfront-2_67: 6505100671631164083
+      Pixel Gym Shopfront-2_68: -4921750615331787323
+      Pixel Gym Shopfront-2_69: -2176708820768432154
+      Pixel Gym Shopfront-2_7: 771338622109662019
+      Pixel Gym Shopfront-2_70: 7839620859927634237
+      Pixel Gym Shopfront-2_71: 8866213609908649697
+      Pixel Gym Shopfront-2_72: -83778651585059063
+      Pixel Gym Shopfront-2_73: -6839255180278987880
+      Pixel Gym Shopfront-2_74: -5191887934310591072
+      Pixel Gym Shopfront-2_75: -5640115133641561658
+      Pixel Gym Shopfront-2_76: 5658956039925490225
+      Pixel Gym Shopfront-2_77: -6828383379415265039
+      Pixel Gym Shopfront-2_78: -95911683055581809
+      Pixel Gym Shopfront-2_79: 31658669026171188
+      Pixel Gym Shopfront-2_8: 4626105492158474307
+      Pixel Gym Shopfront-2_80: -2254473510821689245
+      Pixel Gym Shopfront-2_81: 493709017417287615
+      Pixel Gym Shopfront-2_82: -840829921822885237
+      Pixel Gym Shopfront-2_83: -7719997612675843934
+      Pixel Gym Shopfront-2_84: 3659975873950896665
+      Pixel Gym Shopfront-2_85: -2090755381339839594
+      Pixel Gym Shopfront-2_86: 7480606518239892487
+      Pixel Gym Shopfront-2_87: -636168520609365504
+      Pixel Gym Shopfront-2_88: -5838684731330916949
+      Pixel Gym Shopfront-2_89: 2806105758164279258
+      Pixel Gym Shopfront-2_9: 4338162160271652903
+      Pixel Gym Shopfront-2_90: 6773457206938665841
+      Pixel Gym Shopfront-2_91: 713411701813923580
+      Pixel Gym Shopfront-2_92: -1713198980879826705
+      Pixel Gym Shopfront-2_93: -6424884611233429271
+      Pixel Gym Shopfront-2_94: -706209698632176291
+      Pixel Gym Shopfront-2_95: 2412990685038334939
+      Pixel Gym Shopfront-2_96: -3501641635675793634
+      Pixel Gym Shopfront-2_97: -9019368936849679968
+      Pixel Gym Shopfront-2_98: -5603906685023069607
+      Pixel Gym Shopfront-2_99: -4311885181460490566
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
