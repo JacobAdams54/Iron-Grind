@@ -119,21 +119,10 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!114 &215791331 stripped
+--- !u!114 &316297031 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 998148988034159012, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-  m_PrefabInstance: {fileID: 6214742059518320790}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!114 &222948623 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2241643597177410697, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-  m_PrefabInstance: {fileID: 6214742059518320790}
+  m_CorrespondingSourceObject: {fileID: 1925178173976792232, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+  m_PrefabInstance: {fileID: 1687659872}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -220,6 +209,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &450665920 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5676261221657131209, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+  m_PrefabInstance: {fileID: 1687659872}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -465,10 +465,10 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &632523020 stripped
+--- !u!114 &885978691 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6091246954572049620, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-  m_PrefabInstance: {fileID: 6214742059518320790}
+  m_CorrespondingSourceObject: {fileID: 2241643597177410697, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+  m_PrefabInstance: {fileID: 1687659872}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -476,26 +476,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!114 &736311012 stripped
+--- !u!114 &1599382415 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1925178173976792232, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-  m_PrefabInstance: {fileID: 6214742059518320790}
+  m_CorrespondingSourceObject: {fileID: 7645232250857251352, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+  m_PrefabInstance: {fileID: 1687659872}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!1 &1520666900 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1664263041180714475, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-  m_PrefabInstance: {fileID: 6214742059518320790}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1688330347 stripped
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &1611784071 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5880984622058436342, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-  m_PrefabInstance: {fileID: 6214742059518320790}
+  m_PrefabInstance: {fileID: 1687659872}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -503,6 +498,169 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1617366549 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 998148988034159012, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+  m_PrefabInstance: {fileID: 1687659872}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1680214673 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6091246954572049620, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+  m_PrefabInstance: {fileID: 1687659872}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1001 &1687659872
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: dayText
+      value: 
+      objectReference: {fileID: 316297031}
+    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: gameFlow
+      value: 
+      objectReference: {fileID: 1992403385}
+    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: moneyText
+      value: 
+      objectReference: {fileID: 450665920}
+    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: speedText
+      value: 
+      objectReference: {fileID: 1680214673}
+    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: energyText
+      value: 
+      objectReference: {fileID: 885978691}
+    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: strengthText
+      value: 
+      objectReference: {fileID: 1617366549}
+    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: activeConsumablesText
+      value: 
+      objectReference: {fileID: 1611784071}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2851785081265597016, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_Name
+      value: Canvas 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4962386058286423009, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1992403385}
+    - target: {fileID: 4962386058286423009, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: EndDay
+      objectReference: {fileID: 0}
+    - target: {fileID: 5034295341230638217, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: gameFlow
+      value: 
+      objectReference: {fileID: 1992403385}
+    - target: {fileID: 5034295341230638217, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: jumpRopeButton
+      value: 
+      objectReference: {fileID: 1599382415}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
 --- !u!1 &1758892848
 GameObject:
   m_ObjectHideFlags: 0
@@ -595,28 +753,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &1772710972 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5676261221657131209, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-  m_PrefabInstance: {fileID: 6214742059518320790}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!114 &1827555673 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7645232250857251352, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-  m_PrefabInstance: {fileID: 6214742059518320790}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!114 &1992403385 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8358717844853407503, guid: b00737066e1405d40ae2894b001036a8, type: 3}
@@ -660,377 +796,6 @@ Transform:
   - {fileID: 1758892849}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &6214742059518320790
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 22182062769957415, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -34.999996
-      objectReference: {fileID: 0}
-    - target: {fileID: 327084866166486675, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_text
-      value: 'PROTEIN SHAKE: +1 GAINS TO NEXT WORKOUT
-
-        COST: 10 MONEY '
-      objectReference: {fileID: 0}
-    - target: {fileID: 499150003867937102, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_text
-      value: 'BENCH PRESS
-
-        Increase Strength Stat based on performance
-
-        Cost: 1 Energy'
-      objectReference: {fileID: 0}
-    - target: {fileID: 499150003867937102, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_fontSize
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 499150003867937102, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 1527405411086730120, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_text
-      value: 'WRIST WRAPS: INCREASE BENCH PRESS GAINS
-
-        COST: 10 MONEY'
-      objectReference: {fileID: 0}
-    - target: {fileID: 1551042165217258154, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1551042165217258154, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1551042165217258154, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1551042165217258154, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1551042165217258154, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1551042165217258154, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1551042165217258154, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1557372300176171392, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_text
-      value: STEROIDS
-      objectReference: {fileID: 0}
-    - target: {fileID: 1666456265992430710, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_text
-      value: 'PRE WORKOUT: +1 ENERGY, ONCE PER DAY
-
-        COST: 10 MONEY'
-      objectReference: {fileID: 0}
-    - target: {fileID: 2241643597177410697, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_text
-      value: 'Energy = 3 / 3
-
-        Jump Rope Bonus: not earned'
-      objectReference: {fileID: 0}
-    - target: {fileID: 2241643597177410697, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_fontSize
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 2241643597177410697, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: dayText
-      value: 
-      objectReference: {fileID: 736311012}
-    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: gameFlow
-      value: 
-      objectReference: {fileID: 1992403385}
-    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: moneyText
-      value: 
-      objectReference: {fileID: 1772710972}
-    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: speedText
-      value: 
-      objectReference: {fileID: 632523020}
-    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: energyText
-      value: 
-      objectReference: {fileID: 222948623}
-    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: strengthText
-      value: 
-      objectReference: {fileID: 215791331}
-    - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: activeConsumablesText
-      value: 
-      objectReference: {fileID: 1688330347}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2819105245603589485, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2851785081265597016, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_Name
-      value: Canvas
-      objectReference: {fileID: 0}
-    - target: {fileID: 4131948148794836253, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_text
-      value: 'STEROIDS: INCREASE STRENGTH GAIN, CHANCE OF INJURY
-
-        COST: 10 MONEY'
-      objectReference: {fileID: 0}
-    - target: {fileID: 4190106518360915164, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 95
-      objectReference: {fileID: 0}
-    - target: {fileID: 4190106518360915164, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 18
-      objectReference: {fileID: 0}
-    - target: {fileID: 4191654261584960245, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_text
-      value: 'MYSTERY SUPPLEMENT: +2 STENGTH/SPEED, NOTHING, OR GET SICK
-
-        COST: 10 MONEY'
-      objectReference: {fileID: 0}
-    - target: {fileID: 4246692388938074757, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_Name
-      value: MoneyText
-      objectReference: {fileID: 0}
-    - target: {fileID: 4275303207169588728, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_Name
-      value: EnergyText
-      objectReference: {fileID: 0}
-    - target: {fileID: 4391660659985672965, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_text
-      value: 'JUMP ROPE
-
-        Increase Total Energy by 1 for the Rest of the Week if you succeed
-
-        Cost: 2 Energy'
-      objectReference: {fileID: 0}
-    - target: {fileID: 4391660659985672965, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_fontSize
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 4391660659985672965, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 4962386058286423009, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1992403385}
-    - target: {fileID: 5034295341230638217, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: gameFlow
-      value: 
-      objectReference: {fileID: 1992403385}
-    - target: {fileID: 5034295341230638217, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: jumpRopeButton
-      value: 
-      objectReference: {fileID: 1827555673}
-    - target: {fileID: 5177609015273453873, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_text
-      value: 'RUNNING SHOES: INCREASE TREADMILL GAINS
-
-        COST: 10 MONEY'
-      objectReference: {fileID: 0}
-    - target: {fileID: 5880984622058436342, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_fontSize
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 5880984622058436342, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 5880984622058436342, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_TextWrappingMode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5880984622058436342, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_VerticalAlignment
-      value: 256
-      objectReference: {fileID: 0}
-    - target: {fileID: 5880984622058436342, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_HorizontalAlignment
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6737196254506977402, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_text
-      value: 'SPOTTER: GIVES LIGHT REWARDS IF YOU FAIL A HARD EXERCISE
-
-        COST: 10 MONEY'
-      objectReference: {fileID: 0}
-    - target: {fileID: 7382765274600251288, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1520666900}
-    - target: {fileID: 8074591317159735383, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8074591317159735383, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8074591317159735383, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8074591317159735383, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8074591317159735383, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8074591317159735383, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: -2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8074591317159735383, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8513200409537065649, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_text
-      value: 'TREADMILL
-
-        Increase Speed Stat based on performance
-
-        Cost: 1 Energy'
-      objectReference: {fileID: 0}
-    - target: {fileID: 8513200409537065649, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_fontSize
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 8513200409537065649, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 8563540087313370868, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_text
-      value: 'CAFFEINE PILL: PERMANENT +1 ENERGY
-
-        COST: 10 MONEY'
-      objectReference: {fileID: 0}
-    - target: {fileID: 8667910887541361092, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: costText
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8667910887541361092, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: gameFlow
-      value: 
-      objectReference: {fileID: 1992403385}
-    - target: {fileID: 8744766382365190871, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8784558808080184140, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 8784558808080184140, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 28
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
 --- !u!1001 &7642783272941763785
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1096,5 +861,5 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 2125412622}
   - {fileID: 442875175}
-  - {fileID: 6214742059518320790}
+  - {fileID: 1687659872}
   - {fileID: 7642783272941763785}
