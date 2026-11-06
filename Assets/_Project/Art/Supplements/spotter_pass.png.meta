@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 37d407034619ed749a05a33db7ef7c15
+guid: 61334bea4e3676f408d47cfc53907953
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6201206214120884819
-    second: spotter_pass_0
+      213: 5877789841049810027
+    second: spotter_pass 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: spotter_pass_0
+      name: spotter_pass 1_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 8
-        width: 42
-        height: 33
+        x: 199
+        y: 359
+        width: 1602
+        height: 1242
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: da5316cbdc3e0f9a0800000000000000
-      internalID: -6201206214120884819
+      spriteID: b647c24f7ba129150800000000000000
+      internalID: 5877789841049810027
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      spotter_pass_0: -6201206214120884819
+      spotter_pass 1_0: 5877789841049810027
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
