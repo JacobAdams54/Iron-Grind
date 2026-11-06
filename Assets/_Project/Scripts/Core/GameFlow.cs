@@ -50,18 +50,26 @@ namespace IronGrind.Workouts
 
     public int Coins => coins;
 
-    public bool SteroidsActive => steroidDaysRemaining > 0;
+    // Active consumables
     public int ProteinBonus => proteinBonus;
     public bool PreWorkoutActive => preWorkoutBoughtToday;
+    public bool SteroidsActive => steroidDaysRemaining > 0;
     public int SteroidDaysRemaining => steroidDaysRemaining;
+
+    // Consumables and upgrades
+    public bool HasSpotterPass => spotterCharges > 0;
+    public bool HasJumpRopeBonus =>
+      jumpRopeBonusEarnedThisWeek;
+    public bool HasWristWraps => hasWristWraps;
+    public bool HasRunningShoes => hasRunningShoes;
+    public bool HasCaffeineUpgrade => caffeineUsed;
+
     public bool IsInjured => injuryDaysRemaining > 0;
     public bool IsSick => sickDaysRemaining > 0;
     public bool WillBeSickTomorrow => sickTomorrow;
     public int InjuryDaysRemaining => injuryDaysRemaining;
     public string LastDayMessage { get; private set; } = "";
     public string LastShopMessage { get; private set; } = "";
-
-    public bool HasSpotterPass => spotterCharges > 0;
 
     public string JumpRopeBonusStatus
     {
