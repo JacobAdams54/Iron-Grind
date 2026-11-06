@@ -97,6 +97,10 @@ namespace IronGrind.Workouts
     public bool HasActiveWorkout =>
       activeAttemptId != Guid.Empty;
 
+    public bool CanEndDay =>
+      !HasActiveWorkout &&
+      (currentEnergy == 0 || IsInjured || IsSick);
+
     public int GetWorkoutEnergyCost(ExerciseType exercise)
     {
       switch (exercise)
@@ -521,6 +525,15 @@ namespace IronGrind.Workouts
       {
         Debug.LogWarning(
           "Cannot end the day during a workout.");
+
+        return;
+      }
+
+      if (!CanEndDay)
+      {
+        Debug.LogWarning(
+          $"Cannot end the day with " +
+          $"{currentEnergy} Energy remaining.");
 
         return;
       }

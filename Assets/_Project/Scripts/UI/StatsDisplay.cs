@@ -23,6 +23,11 @@ namespace IronGrind.Workouts
     [Header("Money")]
     [SerializeField] private TMP_Text moneyText;
 
+    [Header("End Day Confirmation")]
+    [SerializeField] private GameObject endDayConfirmationPanel;
+    [SerializeField] private TMP_Text endDayConfirmationText;
+    [SerializeField] private Button confirmEndDayButton;
+
     private void Update()
     {
       strengthText.text = $"Strength: {gameFlow.Strength}";
@@ -79,6 +84,46 @@ namespace IronGrind.Workouts
 
       activeConsumablesText.text =
         $"Active Bonuses\n{bonuses}";
+    }
+
+    public void OnEndDayClicked()
+    {
+      endDayConfirmationPanel.SetActive(true);
+
+      if (!gameFlow.CanEndDay)
+      {
+        endDayConfirmationText.text =
+          $"You still have {gameFlow.CurrentEnergy} " +
+          $"Energy remaining.\n" +
+          "Spend it before ending the day.";
+
+        confirmEndDayButton.interactable = false;
+        return;
+      }
+
+      endDayConfirmationText.text =
+        gameFlow.IsInjured || gameFlow.IsSick
+          ? "End this rest day?"
+          : "Are you sure you want to end the day?";
+
+      confirmEndDayButton.interactable = true;
+    }
+
+    public void ConfirmEndDay()
+    {
+      if (!gameFlow.CanEndDay)
+      {
+        OnEndDayClicked();
+        return;
+      }
+
+      endDayConfirmationPanel.SetActive(false);
+      gameFlow.EndDay();
+    }
+
+    public void CloseEndDayConfirmation()
+    {
+      endDayConfirmationPanel.SetActive(false);
     }
   }
 }
