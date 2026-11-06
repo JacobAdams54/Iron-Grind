@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: dd593ab260764a242b9de49f0ebcbd89
+guid: 6a1c02031f21cd2419c5696266373493
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8970399353390948701
-    second: Pixel protein shaker with bicep_0
-  - first:
-      213: -121603592366972535
-    second: Pixel protein shaker with bicep_1
+      213: 2313709831837436190
+    second: protein_shake_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -118,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Pixel protein shaker with bicep_0
+      name: protein_shake_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 55
-        width: 1211
-        height: 1167
+        x: 519
+        y: 239
+        width: 962
+        height: 1562
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -133,30 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3ae1db7b05db28380800000000000000
-      internalID: -8970399353390948701
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Pixel protein shaker with bicep_1
-      rect:
-        serializedVersion: 2
-        x: 96
-        y: 168
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9812e815d2aff4ef0800000000000000
-      internalID: -121603592366972535
+      spriteID: e19cfff55d2fb1020800000000000000
+      internalID: 2313709831837436190
       vertices: []
       indices: 
       edges: []
@@ -175,8 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Pixel protein shaker with bicep_0: -8970399353390948701
-      Pixel protein shaker with bicep_1: -121603592366972535
+      protein_shake_0: 2313709831837436190
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

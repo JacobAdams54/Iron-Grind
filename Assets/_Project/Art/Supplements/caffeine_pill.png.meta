@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f69c62cb971e6d949ac1c4c495f322fb
+guid: 770b0933fb2c39845a235f0adceea65c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7098694435551579045
-    second: caffeine_pill_0
+      213: 8176160225417326799
+    second: caffeine_pill 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: caffeine_pill_0
+      name: caffeine_pill 1_0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 7
-        width: 40
-        height: 35
+        x: 359
+        y: 319
+        width: 1362
+        height: 1322
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b54f7e7750f5c7d90800000000000000
-      internalID: -7098694435551579045
+      spriteID: fc07da6e76e877170800000000000000
+      internalID: 8176160225417326799
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      caffeine_pill_0: -7098694435551579045
+      caffeine_pill 1_0: 8176160225417326799
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

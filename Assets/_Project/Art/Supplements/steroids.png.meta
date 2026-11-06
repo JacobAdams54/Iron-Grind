@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9e6f2bd0696e187428839a79d5f19fa4
+guid: 5c697ead9dd41404192a876c01e291b8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -851128565335050208
-    second: steroids_0
+      213: -1878784636471582012
+    second: steroids 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: steroids_0
+      name: steroids 1_0
       rect:
         serializedVersion: 2
-        x: 9
-        y: 4
-        width: 31
-        height: 41
+        x: 399
+        y: 199
+        width: 1122
+        height: 1522
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 028340d441f2034f0800000000000000
-      internalID: -851128565335050208
+      spriteID: 4c266adc3573de5e0800000000000000
+      internalID: -1878784636471582012
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      steroids_0: -851128565335050208
+      steroids 1_0: -1878784636471582012
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 4f869f37778292d4fbe956ac2aef0869
+guid: cee5bca76e240164d9853410306c996c
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -48,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -118,10 +118,10 @@ TextureImporter:
       name: running_shoes_0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 8
-        width: 43
-        height: 32
+        x: 159
+        y: 359
+        width: 1642
+        height: 1162
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

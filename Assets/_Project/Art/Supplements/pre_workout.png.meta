@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: cb2615541dc4e0d44b20ecc230300d17
+guid: c4a5d34ab8d0b2f4a8be86c1bd4b1e86
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3750254524261266621
-    second: pre_workout_0
+      213: 3185490918432133050
+    second: pre_workout 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pre_workout_0
+      name: pre_workout 1_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 5
-        width: 36
-        height: 37
+        x: 319
+        y: 239
+        width: 1362
+        height: 1402
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 34b0b10416b64fbc0800000000000000
-      internalID: -3750254524261266621
+      spriteID: abf4164ec13253c20800000000000000
+      internalID: 3185490918432133050
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      pre_workout_0: -3750254524261266621
+      pre_workout 1_0: 3185490918432133050
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
