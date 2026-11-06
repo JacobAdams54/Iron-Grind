@@ -17,11 +17,33 @@ namespace IronGrind.Workouts
     [SerializeField] private TMP_Text energyText;
     [SerializeField] private Button endDayButton;
 
-    [Header("Active Consumables")]
-    [SerializeField] private TMP_Text activeConsumablesText;
-
     [Header("Money")]
     [SerializeField] private TMP_Text moneyText;
+
+    [Header("Status Icons")]
+    [SerializeField]
+    private StatusIconTooltip proteinShakeIcon;
+
+    [SerializeField]
+    private StatusIconTooltip preWorkoutIcon;
+
+    [SerializeField]
+    private StatusIconTooltip steroidsIcon;
+
+    [SerializeField]
+    private StatusIconTooltip spotterPassIcon;
+
+    [SerializeField]
+    private StatusIconTooltip wristWrapsIcon;
+
+    [SerializeField]
+    private StatusIconTooltip runningShoesIcon;
+
+    [SerializeField]
+    private StatusIconTooltip caffeineIcon;
+
+    [SerializeField]
+    private StatusIconTooltip jumpRopeBonusIcon;
 
     [Header("End Day Confirmation")]
     [SerializeField] private GameObject endDayConfirmationPanel;
@@ -39,51 +61,70 @@ namespace IronGrind.Workouts
       moneyText.text = $"Cash: {gameFlow.Coins}";
 
       endDayButton.interactable = !gameFlow.HasActiveWorkout;
-      UpdateActiveConsumables();
+      UpdateStatusIcons();
     }
 
-    private void UpdateActiveConsumables()
+    private void UpdateStatusIcons()
     {
-      string bonuses = "";
+      SetStatusIcon(
+        proteinShakeIcon,
+        gameFlow.ProteinBonus > 0,
+        $"Protein Shake\n" +
+        $"+{gameFlow.ProteinBonus} gain on next workout.");
 
-      if (gameFlow.ProteinBonus > 0)
+      SetStatusIcon(
+        preWorkoutIcon,
+        gameFlow.PreWorkoutActive,
+        "Pre-Workout\n+1 maximum Energy today.");
+
+      SetStatusIcon(
+        steroidsIcon,
+        gameFlow.SteroidsActive,
+        $"Steroids\n+50% Strength gain. " +
+        $"{gameFlow.SteroidDaysRemaining} day(s) remaining.");
+
+      SetStatusIcon(
+        spotterPassIcon,
+        gameFlow.HasSpotterPass,
+        "Spotter Pass\nSaves one failed Heavy workout.");
+
+      SetStatusIcon(
+        wristWrapsIcon,
+        gameFlow.HasWristWraps,
+        "Wrist Wraps\n+1 Bench Press Strength permanently.");
+
+      SetStatusIcon(
+        runningShoesIcon,
+        gameFlow.HasRunningShoes,
+        "Running Shoes\n+1 Treadmill Speed permanently.");
+
+      SetStatusIcon(
+        caffeineIcon,
+        gameFlow.HasCaffeineUpgrade,
+        "Caffeine Pills\n+1 maximum Energy permanently.");
+
+      string jumpRopeDescription =
+        gameFlow.JumpRopeBonusStatus == "Pending"
+          ? "Jump Rope Bonus\n+1 maximum Energy starting tomorrow."
+          : "Jump Rope Bonus\n+1 maximum Energy for the rest of the week.";
+
+      SetStatusIcon(
+        jumpRopeBonusIcon,
+        gameFlow.HasJumpRopeBonus,
+        jumpRopeDescription);
+    }
+
+    private void SetStatusIcon(
+      StatusIconTooltip icon,
+      bool visible,
+      string description)
+    {
+      icon.gameObject.SetActive(visible);
+
+      if (visible)
       {
-        bonuses =
-          $"Protein Shake: +{gameFlow.ProteinBonus} next workout";
+        icon.SetDescription(description);
       }
-
-      if (gameFlow.PreWorkoutActive)
-      {
-        if (bonuses != "")
-        {
-          bonuses += "\n";
-        }
-
-        bonuses += "Pre-Workout: +1 Energy today";
-      }
-
-      if (gameFlow.SteroidsActive)
-      {
-        if (bonuses != "")
-        {
-          bonuses += "\n";
-        }
-
-        bonuses +=
-          $"Steroids: +50% Strength " +
-          $"({gameFlow.SteroidDaysRemaining} days)";
-      }
-
-      if (bonuses != "")
-      {
-        bonuses += "\n";
-      }
-
-      bonuses +=
-        $"Jump Rope Bonus: {gameFlow.JumpRopeBonusStatus}";
-
-      activeConsumablesText.text =
-        $"Active Bonuses\n{bonuses}";
     }
 
     public void OnEndDayClicked()
