@@ -1,0 +1,236 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace IronGrind.Workouts
+{
+  public class CompetitionPanel : MonoBehaviour
+  {
+    private const int StatBarMaximum = 100;
+
+    private const int LocalSpeedRecommendation = 30;
+    private const int RegionalStrengthRecommendation = 60;
+    private const int FinalRecommendation = 90;
+
+    [Header("Main References")]
+    [SerializeField] private GameFlow gameFlow;
+    [SerializeField] private GameObject competitionOverlay;
+
+    [Header("Tabs")]
+    [SerializeField] private Button localTabButton;
+    [SerializeField] private Button regionalTabButton;
+    [SerializeField] private Button finalTabButton;
+
+    [Header("Competition Information")]
+    [SerializeField] private TMP_Text competitionTitleText;
+    [SerializeField] private TMP_Text focusText;
+    [SerializeField] private TMP_Text descriptionText;
+
+    [Header("Prize Descriptions")]
+    [TextArea(2, 4)]
+    [SerializeField] private string localPrizeDescription =
+      "1st Place Prize\n2nd Place Prize\n3rd Place Prize";
+
+    [TextArea(2, 4)]
+    [SerializeField] private string regionalPrizeDescription =
+      "1st Place Prize\n2nd Place Prize\n3rd Place Prize";
+
+    [TextArea(2, 4)]
+    [SerializeField] private string finalPrizeDescription =
+      "1st Place Prize\n2nd Place Prize\n3rd Place Prize";
+
+    [Header("Speed Preparation")]
+    [SerializeField] private GameObject speedRow;
+    [SerializeField] private TMP_Text speedValueText;
+    [SerializeField] private TMP_Text speedStatusText;
+    [SerializeField] private TMP_Text speedRecommendedText;
+    [SerializeField] private Image speedFill;
+    [SerializeField] private RectTransform speedRecommendedMarker;
+
+    [Header("Strength Preparation")]
+    [SerializeField] private GameObject strengthRow;
+    [SerializeField] private TMP_Text strengthValueText;
+    [SerializeField] private TMP_Text strengthStatusText;
+    [SerializeField] private TMP_Text strengthRecommendedText;
+    [SerializeField] private Image strengthFill;
+    [SerializeField] private RectTransform strengthRecommendedMarker;
+
+    [Header("Colors")]
+    [SerializeField] private Color selectedTabColor =
+      new Color32(20, 170, 180, 255);
+
+    [SerializeField] private Color unselectedTabColor =
+      new Color32(55, 52, 52, 255);
+
+    [SerializeField] private Color preparedColor =
+      new Color32(75, 230, 65, 255);
+
+    [SerializeField] private Color underpreparedColor =
+      new Color32(240, 165, 43, 255);
+
+    private void Awake()
+    {
+      competitionOverlay.SetActive(false);
+    }
+
+    public void Open()
+    {
+      competitionOverlay.SetActive(true);
+      competitionOverlay.transform.SetAsLastSibling();
+
+      ShowLocal();
+    }
+
+    public void Close()
+    {
+      competitionOverlay.SetActive(false);
+    }
+
+    public void ShowLocal()
+    {
+      competitionTitleText.text = "LOCAL COMPETITION";
+      focusText.text = "SPEED FOCUSED";
+      descriptionText.text = localPrizeDescription;
+
+      speedRow.SetActive(true);
+      strengthRow.SetActive(false);
+
+      UpdatePreparationRow(
+        "SPEED",
+        gameFlow.Speed,
+        LocalSpeedRecommendation,
+        speedValueText,
+        speedStatusText,
+        speedRecommendedText,
+        speedFill,
+        speedRecommendedMarker);
+
+      SetSelectedTab(localTabButton);
+    }
+
+    public void ShowRegional()
+    {
+      competitionTitleText.text = "REGIONAL COMPETITION";
+      focusText.text = "STRENGTH FOCUSED";
+      descriptionText.text = regionalPrizeDescription;
+
+      speedRow.SetActive(false);
+      strengthRow.SetActive(true);
+
+      UpdatePreparationRow(
+        "STRENGTH",
+        gameFlow.Strength,
+        RegionalStrengthRecommendation,
+        strengthValueText,
+        strengthStatusText,
+        strengthRecommendedText,
+        strengthFill,
+        strengthRecommendedMarker);
+
+      SetSelectedTab(regionalTabButton);
+    }
+
+    public void ShowFinal()
+    {
+      competitionTitleText.text = "FINAL COMPETITION";
+      focusText.text = "STRENGTH AND SPEED";
+      descriptionText.text = finalPrizeDescription;
+
+      speedRow.SetActive(true);
+      strengthRow.SetActive(true);
+
+      UpdatePreparationRow(
+        "SPEED",
+        gameFlow.Speed,
+        FinalRecommendation,
+        speedValueText,
+        speedStatusText,
+        speedRecommendedText,
+        speedFill,
+        speedRecommendedMarker);
+
+      UpdatePreparationRow(
+        "STRENGTH",
+        gameFlow.Strength,
+        FinalRecommendation,
+        strengthValueText,
+        strengthStatusText,
+        strengthRecommendedText,
+        strengthFill,
+        strengthRecommendedMarker);
+
+      SetSelectedTab(finalTabButton);
+    }
+
+    private void UpdatePreparationRow(
+      string statName,
+      int currentValue,
+      int recommendedValue,
+      TMP_Text valueText,
+      TMP_Text statusText,
+      TMP_Text recommendedText,
+      Image fillImage,
+      RectTransform recommendedMarker)
+    {
+      valueText.text =
+        $"{statName} {currentValue} / {StatBarMaximum}";
+
+      fillImage.fillAmount =
+        Mathf.Clamp01(
+          (float)currentValue / StatBarMaximum);
+
+      recommendedText.text =
+        $"RECOMMENDED: {recommendedValue}";
+
+      bool prepared =
+        currentValue >= recommendedValue;
+
+      statusText.text = prepared
+        ? "PREPARED"
+        : "UNDERPREPARED";
+
+      statusText.color = prepared
+        ? preparedColor
+        : underpreparedColor;
+
+      float markerPosition =
+        Mathf.Clamp01(
+          (float)recommendedValue / StatBarMaximum);
+
+      Vector2 minimumAnchor =
+        recommendedMarker.anchorMin;
+
+      Vector2 maximumAnchor =
+        recommendedMarker.anchorMax;
+
+      minimumAnchor.x = markerPosition;
+      maximumAnchor.x = markerPosition;
+
+      recommendedMarker.anchorMin = minimumAnchor;
+      recommendedMarker.anchorMax = maximumAnchor;
+
+      recommendedMarker.anchoredPosition =
+        new Vector2(
+          0f,
+          recommendedMarker.anchoredPosition.y);
+    }
+
+    private void SetSelectedTab(Button selectedButton)
+    {
+      localTabButton.image.color =
+        localTabButton == selectedButton
+          ? selectedTabColor
+          : unselectedTabColor;
+
+      regionalTabButton.image.color =
+        regionalTabButton == selectedButton
+          ? selectedTabColor
+          : unselectedTabColor;
+
+      finalTabButton.image.color =
+        finalTabButton == selectedButton
+          ? selectedTabColor
+          : unselectedTabColor;
+    }
+  }
+}
