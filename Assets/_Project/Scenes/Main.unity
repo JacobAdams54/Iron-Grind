@@ -1159,7 +1159,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3131785975686216189, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnEndDayClicked
+      value: ConfirmEndDay
       objectReference: {fileID: 0}
     - target: {fileID: 3131785975686216189, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
