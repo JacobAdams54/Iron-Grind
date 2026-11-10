@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using IronGrind.Saving;
 
 namespace IronGrind.Workouts
 {
@@ -13,7 +14,7 @@ namespace IronGrind.Workouts
     [SerializeField] private int currentEnergy = 3;
     [SerializeField] private int maximumEnergy = 3;
 
-    [SerializeField] private int coins = 0;
+    [SerializeField] private int cash = 0;
 
     // Chance (0 to 1) of getting injured each day steroids are active.
     [SerializeField] private float steroidInjuryChance = 0.15f;
@@ -48,7 +49,7 @@ namespace IronGrind.Workouts
       (jumpRopeBonusActive ? 1 : 0) +
       (preWorkoutBoughtToday ? 1 : 0);
 
-    public int Coins => coins;
+    public int Cash => cash;
 
     // Active consumables
     public int ProteinBonus => proteinBonus;
@@ -196,6 +197,9 @@ namespace IronGrind.Workouts
 
       currentEnergy -= energyCost;
 
+      // Save right away so quitting mid-workout can't refund the Energy.
+      SaveGame();
+
       activeAttemptId = Guid.NewGuid();
       activeExercise = exercise;
 
@@ -276,7 +280,7 @@ namespace IronGrind.Workouts
           break;
       }
 
-      coins += succeeded ? 5 : 2;
+      SaveGame();
 
       Debug.Log(
         $"{activeExercise} finished. " +
@@ -474,13 +478,13 @@ namespace IronGrind.Workouts
         return false;
       }
 
-      if (coins < cost)
+      if (cash < cost)
       {
-        Debug.LogWarning("Not enough coins.");
+        Debug.LogWarning("Not enough cash.");
         return false;
       }
 
-      coins -= cost;
+      cash -= cost;
       LastShopMessage = "";
 
       switch (item)
@@ -522,9 +526,90 @@ namespace IronGrind.Workouts
       }
 
       Debug.Log(
-        $"Bought {item}. Coins left: {coins}");
+        $"Bought {item}. Cash left: {cash}");
+
+      SaveGame();
 
       return true;
+    }
+
+  //temporary method to add cash for testing purposes and the competition can use this to add cash for the player as well
+    public void AddCash(int amount)
+    {
+      if (amount <= 0)
+      {
+        return;
+      }
+
+      cash += amount;
+      SaveGame();
+    }
+
+    private void Awake()
+    {
+      LoadGame();
+    }
+
+    private void LoadGame()
+    {
+      SaveData data = SaveSystem.Load();
+
+      if (data == null)
+      {
+        return;
+      }
+
+      strength = data.strength;
+      speed = data.speed;
+      currentDay = data.currentDay;
+      currentEnergy = data.currentEnergy;
+      maximumEnergy = data.maximumEnergy;
+      cash = data.cash;
+
+      jumpRopeBonusEarnedThisWeek = data.jumpRopeBonusEarnedThisWeek;
+      jumpRopeBonusActive = data.jumpRopeBonusActive;
+
+      proteinBonus = data.proteinBonus;
+      hasWristWraps = data.hasWristWraps;
+      hasRunningShoes = data.hasRunningShoes;
+      caffeineUsed = data.caffeineUsed;
+      preWorkoutBoughtToday = data.preWorkoutBoughtToday;
+      spotterCharges = data.spotterCharges;
+
+      steroidDaysRemaining = data.steroidDaysRemaining;
+      injuryDaysRemaining = data.injuryDaysRemaining;
+
+      sickTomorrow = data.sickTomorrow;
+      sickDaysRemaining = data.sickDaysRemaining;
+    }
+
+    public void SaveGame()
+    {
+      SaveSystem.Save(new SaveData
+      {
+        strength = strength,
+        speed = speed,
+        currentDay = currentDay,
+        currentEnergy = currentEnergy,
+        maximumEnergy = maximumEnergy,
+        cash = cash,
+
+        jumpRopeBonusEarnedThisWeek = jumpRopeBonusEarnedThisWeek,
+        jumpRopeBonusActive = jumpRopeBonusActive,
+
+        proteinBonus = proteinBonus,
+        hasWristWraps = hasWristWraps,
+        hasRunningShoes = hasRunningShoes,
+        caffeineUsed = caffeineUsed,
+        preWorkoutBoughtToday = preWorkoutBoughtToday,
+        spotterCharges = spotterCharges,
+
+        steroidDaysRemaining = steroidDaysRemaining,
+        injuryDaysRemaining = injuryDaysRemaining,
+
+        sickTomorrow = sickTomorrow,
+        sickDaysRemaining = sickDaysRemaining
+      });
     }
 
     public void EndDay()
@@ -613,6 +698,8 @@ namespace IronGrind.Workouts
       }
 
       currentEnergy = MaximumEnergy;
+
+      SaveGame();
 
       Debug.Log(
         $"Day {currentDay} started. " +

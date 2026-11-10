@@ -58,7 +58,7 @@ namespace IronGrind.Workouts
       energyText.text =
         $"Energy: {gameFlow.CurrentEnergy}/{gameFlow.MaximumEnergy}";
 
-      moneyText.text = $"Cash: {gameFlow.Coins}";
+      moneyText.text = $"Cash: {gameFlow.Cash}";
 
       endDayButton.interactable = !gameFlow.HasActiveWorkout;
       UpdateStatusIcons();
