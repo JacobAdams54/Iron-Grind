@@ -12,6 +12,7 @@ namespace IronGrind.Workouts
     private const int RegionalStrengthRecommendation = 60;
     private const int FinalRecommendation = 90;
     private int selectedCompetitionIndex;
+    private GameObject finalTreadmillPrefab;
 
     [Header("Main References")]
     [SerializeField] private GameFlow gameFlow;
@@ -186,9 +187,8 @@ namespace IronGrind.Workouts
     private void RefreshStartButton(int competitionIndex)
     {
       bool isNext = gameFlow.CompetitionsWon == competitionIndex;
-      bool built = competitionIndex == 0 || competitionIndex == 1;
       startButton.interactable =
-        isNext && built && gameFlow.CompetitionAvailable;
+        isNext && gameFlow.CompetitionAvailable;
 
       if (startHintText == null)
       {
@@ -202,10 +202,6 @@ namespace IronGrind.Workouts
       else if (!isNext)
       {
         startHintText.text = "Win the earlier competitions first.";
-      }
-      else if (!built)
-      {
-        startHintText.text = "Coming soon.";
       }
       else if (!gameFlow.CompetitionPending)
       {
@@ -224,66 +220,69 @@ namespace IronGrind.Workouts
 
     public void StartCompetition()
     {
-      if (selectedCompetitionIndex != gameFlow.CompetitionsWon ||
+      if (selectedCompetitionIndex < 0 || selectedCompetitionIndex > 2 ||
+          selectedCompetitionIndex != gameFlow.CompetitionsWon ||
           !gameFlow.CompetitionAvailable)
       {
         return;
       }
 
-      if (selectedCompetitionIndex == 0)
+      bool isLocal = selectedCompetitionIndex == 0;
+      string path = isLocal
+        ? "Workouts/CompetitionTreadmill"
+        : "Workouts/CompetitionBenchPress";
+      GameObject prefab = Resources.Load<GameObject>(path);
+
+      if (prefab == null ||
+          (isLocal && prefab.GetComponent<CompetitionTreadmill>() == null) ||
+          (!isLocal && prefab.GetComponent<CompetitionBenchPress>() == null))
       {
-        GameObject prefab =
+        Debug.LogError("Competition prefab is missing or invalid: " + path);
+        return;
+      }
+
+      // Check both Final prefabs before starting the competition.
+      if (selectedCompetitionIndex == 2)
+      {
+        finalTreadmillPrefab =
           Resources.Load<GameObject>("Workouts/CompetitionTreadmill");
-
-        if (prefab == null ||
-            prefab.GetComponent<CompetitionTreadmill>() == null)
+        if (finalTreadmillPrefab == null ||
+            finalTreadmillPrefab.GetComponent<CompetitionTreadmill>() == null)
         {
-          Debug.LogError("Competition treadmill prefab is missing or invalid.");
+          Debug.LogError("Final treadmill prefab is missing or invalid.");
           return;
         }
+      }
 
-        if (!gameFlow.BeginCompetition())
-        {
-          return;
-        }
+      if (!gameFlow.BeginCompetition()) return;
+      Close();
 
-        Close();
+      GameObject competition = Instantiate(prefab, minigameParent, false);
+      competition.transform.SetAsLastSibling();
 
-        GameObject competition =
-          Instantiate(prefab, minigameParent, false);
-
-        competition.transform.SetAsLastSibling();
-
+      if (isLocal)
+      {
         competition.GetComponent<CompetitionTreadmill>()
           .Begin(gameFlow, LocalSpeedRecommendation);
       }
       else if (selectedCompetitionIndex == 1)
       {
-        GameObject prefab =
-          Resources.Load<GameObject>("Workouts/CompetitionBenchPress");
-
-        if (prefab == null ||
-            prefab.GetComponent<CompetitionBenchPress>() == null)
-        {
-          Debug.LogError("Competition bench press prefab is missing or invalid.");
-          return;
-        }
-
-        if (!gameFlow.BeginCompetition())
-        {
-          return;
-        }
-
-        Close();
-
-        GameObject competition =
-          Instantiate(prefab, minigameParent, false);
-
-        competition.transform.SetAsLastSibling();
-
         competition.GetComponent<CompetitionBenchPress>()
           .Begin(gameFlow, RegionalStrengthRecommendation);
       }
+      else
+      {
+        competition.GetComponent<CompetitionBenchPress>()
+          .Begin(gameFlow, FinalRecommendation, StartFinalTreadmill);
+      }
+    }
+
+    private void StartFinalTreadmill(int benchPlace)
+    {
+      GameObject treadmill = Instantiate(finalTreadmillPrefab, minigameParent, false);
+      treadmill.transform.SetAsLastSibling();
+      treadmill.GetComponent<CompetitionTreadmill>()
+        .Begin(gameFlow, FinalRecommendation, benchPlace);
     }
 
     private void UpdatePreparationRow(

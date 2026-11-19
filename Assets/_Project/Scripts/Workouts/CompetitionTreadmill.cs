@@ -47,10 +47,13 @@ namespace IronGrind.Workouts
     private int hits;
     private bool active;
     private bool won;
+    private bool resultHandled;
+    private int finalBenchPlace;
 
-    public void Begin(GameFlow flow, int recommendedSpeed)
+    public void Begin(GameFlow flow, int recommendedSpeed, int benchPlace = 0)
     {
       gameFlow = flow;
+      finalBenchPlace = benchPlace;
 
       // Below the recommendation = harder (difficulty above 1).
       float difficulty = Mathf.Clamp(
@@ -78,11 +81,13 @@ namespace IronGrind.Workouts
       timeLeft = duration;
       hits = 0;
       won = false;
+      resultHandled = false;
 
       pointer.position = pointA.position;
       targetPosition = pointB.position;
 
-      titleText.text = "LOCAL COMPETITION";
+      titleText.text = finalBenchPlace == 0
+        ? "LOCAL COMPETITION" : "FINAL: TREADMILL";
       instructionsText.text =
         "Press SPACE when the pointer is in the green zone.\n" +
         $"Beat {secondPlaceScore} to place 2nd or better.";
@@ -168,9 +173,16 @@ namespace IronGrind.Workouts
 
     private void EndCompetition()
     {
+      if (!active) return;
       active = false;
       timeLeft = 0f;
       UpdateTimeText();
+
+      if (finalBenchPlace != 0)
+      {
+        ShowFinalResult();
+        return;
+      }
 
       int place = GetPlace(hits);
       won = place <= 2;
@@ -200,6 +212,33 @@ namespace IronGrind.Workouts
         returnButtonText.text = "RESTART";
       }
 
+      returnButton.SetActive(true);
+    }
+
+    private void ShowFinalResult()
+    {
+      int treadmillPlace = GetPlace(hits);
+      int place = gameFlow.FinishFinalCompetition(
+        finalBenchPlace, treadmillPlace, out int prize);
+
+      if (place == 0)
+      {
+        Debug.LogError("Final competition result rejected.");
+        instructionsText.text = "Competition result could not be applied.";
+        returnButtonText.text = "RESTART";
+        returnButton.SetActive(true);
+        return;
+      }
+
+      won = place <= 2;
+      instructionsText.text =
+        $"Bench press: {PlaceName(finalBenchPlace)}\n" +
+        $"Treadmill: {PlaceName(treadmillPlace)}\n" +
+        $"Final placement: {PlaceName(place)}\n" +
+        (won ? $"You won the Final! Prize: ${prize:N0}"
+             : "You're too broke to continue.");
+
+      returnButtonText.text = won ? "CONTINUE" : "RESTART";
       returnButton.SetActive(true);
     }
 
@@ -234,6 +273,10 @@ namespace IronGrind.Workouts
 
     public void OnResultButtonClicked()
     {
+      if (active || resultHandled) return;
+      resultHandled = true;
+      returnButton.SetActive(false);
+
       if (won)
       {
         Destroy(gameObject);

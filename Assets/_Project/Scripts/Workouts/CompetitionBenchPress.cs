@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using IronGrind.Saving;
+using System;
 
 namespace IronGrind.Workouts
 {
@@ -47,16 +48,21 @@ namespace IronGrind.Workouts
     private int expectedKey;
     private bool active;
     private bool won;
+    private bool resultHandled;
     private bool showingRaisedFrame;
+    private Action<int> finalNextEvent;
+    private int resultPlace;
+
 
     private void Awake()
     {
       input = new IronGrindInput();
     }
 
-    public void Begin(GameFlow flow, int recommendedStrength)
+    public void Begin(GameFlow flow, int recommendedStrength, Action<int> onFinalNextEvent = null)
     {
       gameFlow = flow;
+      finalNextEvent = onFinalNextEvent;
 
       float difficulty = Mathf.Clamp(
         (float)recommendedStrength / Mathf.Max(1, gameFlow.Strength),
@@ -70,9 +76,10 @@ namespace IronGrind.Workouts
       progressSteps = 0;
       expectedKey = -1;
       won = false;
+      resultHandled = false;
       showingRaisedFrame = false;
 
-      titleText.text = "REGIONAL COMPETITION";
+      titleText.text = finalNextEvent == null ? "REGIONAL COMPETITION" : "FINAL: BENCH PRESS";
       returnButton.SetActive(false);
       inputPrompts.SetActive(true);
       repProgressBar.SetActive(true);
@@ -156,36 +163,70 @@ namespace IronGrind.Workouts
 
     private void EndCompetition()
     {
+      if (!active) return;
       active = false;
       timeRemaining = 0f;
       input.Workout.Disable();
+
       showingRaisedFrame = false;
       UpdateAnimation();
       UpdateDisplay();
+
       inputPrompts.SetActive(false);
       repProgressBar.SetActive(false);
 
-      int place = reps >= firstPlaceReps ? 1 :
+      resultPlace = reps >= firstPlaceReps ? 1 :
         reps >= secondPlaceReps ? 2 :
         reps >= thirdPlaceReps ? 3 : 4;
-      won = place <= 2;
+
+      // In the Final, show the event result and continue to treadmill.
+      // The overall win or loss is determined after both events.
+      if (finalNextEvent != null)
+      {
+        string placeName = resultPlace == 1 ? "1st" :
+          resultPlace == 2 ? "2nd" :
+          resultPlace == 3 ? "3rd" : "4th or lower";
+
+        instructionsText.text =
+          $"Bench press: {placeName} place\n" +
+          $"Reps: {reps}\n" +
+          "Next: Treadmill";
+
+        returnButtonText.text = "NEXT EVENT";
+        returnButton.SetActive(true);
+        return;
+      }
+
+      // Regional competition behavior.
+      won = resultPlace <= 2;
 
       if (won)
       {
-        int prize = place == 1 ? firstPlacePrize : secondPlacePrize;
+        int prize = resultPlace == 1
+          ? firstPlacePrize
+          : secondPlacePrize;
+
         gameFlow.WinCompetition(prize);
+
         instructionsText.text =
-          $"You placed {(place == 1 ? "1st" : "2nd")}!\n" +
-          $"Reps: {reps}\nPrize: ${prize}";
+          $"You placed {(resultPlace == 1 ? "1st" : "2nd")}!\n" +
+          $"Reps: {reps}\n" +
+          $"Prize: ${prize}";
+
         returnButtonText.text = "CONTINUE";
       }
       else
       {
         SaveSystem.Delete();
-        string placeName = place == 3 ? "3rd" : "4th or lower";
+
+        string placeName = resultPlace == 3
+          ? "3rd"
+          : "4th or lower";
+
         instructionsText.text =
           $"You placed {placeName} with {reps} reps.\n" +
           "You're too broke to continue.";
+
         returnButtonText.text = "RESTART";
       }
 
@@ -194,6 +235,22 @@ namespace IronGrind.Workouts
 
     public void OnResultButtonClicked()
     {
+      if (active || resultHandled) return;
+      resultHandled = true;
+      returnButton.SetActive(false);
+
+      if (finalNextEvent != null)
+      {
+        Action<int> nextEvent = finalNextEvent;
+        finalNextEvent = null;
+
+        returnButton.SetActive(false);
+        Destroy(gameObject);
+
+        nextEvent(resultPlace);
+        return;
+      }
+
       if (won)
       {
         Destroy(gameObject);
