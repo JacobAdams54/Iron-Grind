@@ -1,25 +1,23 @@
 using System;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace IronGrind.Workouts
 {
   public class ExerciseSelection : MonoBehaviour
   {
     [SerializeField] private GameFlow gameFlow;
-    [SerializeField] private Button jumpRopeButton;
-
-    private void Update()
-    {
-      if (jumpRopeButton != null)
-      {
-        jumpRopeButton.interactable =
-          gameFlow.CanStartWorkout(ExerciseType.JumpRope);
-      }
-    }
 
     public void SelectBenchPress()
     {
+      GameObject prefab =
+        Resources.Load<GameObject>("Workouts/BenchPressWorkout");
+
+      if (prefab == null || prefab.GetComponent<BenchPressWorkout>() == null)
+      {
+        Debug.LogError("Bench Press workout prefab is missing or invalid.");
+        return;
+      }
+
       Guid attemptId = gameFlow.StartWorkout(ExerciseType.BenchPress);
 
       if (attemptId == Guid.Empty)
@@ -27,25 +25,9 @@ namespace IronGrind.Workouts
         return;
       }
 
-      GameObject prefab =
-        Resources.Load<GameObject>("Workouts/BenchPressWorkout");
-
-      if (prefab == null)
-      {
-        Debug.LogError("Bench Press workout prefab could not be loaded.");
-        gameFlow.FinishWorkout(attemptId);
-        return;
-      }
-
-      GameObject workoutObject =
-        Instantiate(prefab, transform, false);
-
+      GameObject workoutObject = Instantiate(prefab, transform, false);
       workoutObject.transform.SetAsLastSibling();
-
-      BenchPressWorkout workout =
-        workoutObject.GetComponent<BenchPressWorkout>();
-
-      workout.Begin(gameFlow, attemptId);
+      workoutObject.GetComponent<BenchPressWorkout>().Begin(gameFlow, attemptId);
     }
 
     public void SelectTreadmill()

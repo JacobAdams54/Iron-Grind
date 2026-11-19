@@ -49,6 +49,9 @@ namespace IronGrind.Workouts
     private bool competitionRunning;
     private const int DaysPerCompetition = 5;
     private const int TotalCompetitions = 3;
+    private const int FinalFirstPlacePrize = 1000000;
+    private const int FinalSecondPlacePrize = 500000;
+    private bool finalResultApplied;
 
     public int CurrentDay => currentDay;
     public int CurrentEnergy => currentEnergy;
@@ -155,7 +158,7 @@ namespace IronGrind.Workouts
 
     public bool CanStartWorkout(ExerciseType exercise)
     {
-      if (HasActiveWorkout)
+      if (HasActiveWorkout || competitionRunning)
       {
         return false;
       }
@@ -176,50 +179,13 @@ namespace IronGrind.Workouts
 
     public Guid StartWorkout(ExerciseType exercise)
     {
-      if (HasActiveWorkout)
+      if (!CanStartWorkout(exercise))
       {
-        Debug.LogWarning(
-          "Cannot start another workout right now.");
-
-        return Guid.Empty;
-      }
-
-      if (IsInjured)
-      {
-        Debug.LogWarning(
-          $"You're injured. Rest for {injuryDaysRemaining} " +
-          "more day(s).");
-
-        return Guid.Empty;
-      }
-
-      if (IsSick)
-      {
-        Debug.LogWarning(
-          "You're sick today. Rest until tomorrow.");
-
-        return Guid.Empty;
-      }
-
-      if (exercise == ExerciseType.JumpRope &&
-          !JumpRopeAvailable)
-      {
-        Debug.LogWarning(
-          "Jump Rope has already been completed this week.");
-
+        Debug.LogWarning("This workout is not available right now.");
         return Guid.Empty;
       }
 
       int energyCost = GetWorkoutEnergyCost(exercise);
-
-      if (currentEnergy < energyCost)
-      {
-        Debug.LogWarning(
-          $"Not enough Energy. {exercise} costs " +
-          $"{energyCost} Energy.");
-
-        return Guid.Empty;
-      }
 
       currentEnergy -= energyCost;
 
@@ -497,16 +463,19 @@ namespace IronGrind.Workouts
       }
     }
 
+    public bool CanBuyItem(ShopItemType item, int cost)
+    {
+      return !HasActiveWorkout &&
+        !competitionRunning &&
+        cost >= 0 &&
+        cash >= cost &&
+        CanBuy(item);
+    }
+
     public bool TryBuyItem(ShopItemType item, int cost)
     {
-      if (HasActiveWorkout || !CanBuy(item))
+      if (!CanBuyItem(item, cost))
       {
-        return false;
-      }
-
-      if (cash < cost)
-      {
-        Debug.LogWarning("Not enough cash.");
         return false;
       }
 
@@ -580,6 +549,7 @@ namespace IronGrind.Workouts
       }
 
       competitionRunning = true;
+      finalResultApplied = false;
 
       // Quitting mid-competition counts as a loss.
       // Winning saves the game again.
@@ -597,7 +567,42 @@ namespace IronGrind.Workouts
 
       competitionRunning = false;
       competitionsWon++;
-      AddCash(prize);   // AddCash also saves the game
+      cash += Mathf.Max(0, prize);
+      SaveGame();
+    }
+
+    // Each event earns 4, 3, 2 or 1 points for its placement.
+    public int FinishFinalCompetition(int benchPlace, int treadmillPlace, out int prize)
+    {
+      prize = 0;
+      if (!competitionRunning || competitionsWon != 2 || finalResultApplied)
+      {
+        return 0;
+      }
+
+      if (benchPlace < 1 || benchPlace > 4 || treadmillPlace < 1 || treadmillPlace > 4)
+      {
+        return 0;
+      }
+
+      finalResultApplied = true;
+      int totalPoints = (5 - benchPlace) + (5 - treadmillPlace);
+      int place = totalPoints >= 7 ? 1 :
+        totalPoints >= 5 ? 2 :
+        totalPoints == 4 ? 3 : 4;
+
+      if (place <= 2)
+      {
+        prize = place == 1 ? FinalFirstPlacePrize : FinalSecondPlacePrize;
+        WinCompetition(prize);
+      }
+      else
+      {
+        // Keep activities blocked until Restart returns to the menu.
+        SaveSystem.Delete();
+      }
+
+      return place;
     }
 
     private void Awake()

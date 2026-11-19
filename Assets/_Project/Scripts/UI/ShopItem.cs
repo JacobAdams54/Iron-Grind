@@ -24,6 +24,11 @@ namespace IronGrind.Workouts
       Refresh();
     }
 
+    private void Update()
+    {
+      Refresh();
+    }
+
     private void OnClicked()
     {
       if (gameFlow.TryBuyItem(itemType, cost)) Refresh();
@@ -31,7 +36,7 @@ namespace IronGrind.Workouts
 
     private void Refresh()
     {
-      button.interactable = gameFlow.CanBuy(itemType);
+      button.interactable = gameFlow.CanBuyItem(itemType, cost);
     }
   }
 }
