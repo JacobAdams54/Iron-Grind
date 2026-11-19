@@ -1184,7 +1184,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7414528272114706236}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2601093335924754244}
+        m_TargetAssemblyTypeName: IronGrind.Workouts.StatsDisplay, Assembly-CSharp
+        m_MethodName: ConfirmEndDay
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &952388675959813923
 GameObject:
   m_ObjectHideFlags: 0
@@ -1306,9 +1318,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: IronGrind.Workouts.GameFlow, Assembly-CSharp
-        m_MethodName: EndDay
+      - m_Target: {fileID: 4933232417111217586}
+        m_TargetAssemblyTypeName: IronGrind.Workouts.CompetitionPanel, Assembly-CSharp
+        m_MethodName: Open
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2083,7 +2095,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5953330335213523883
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2098,10 +2110,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6019488910185286780}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 8, y: -8}
+  m_SizeDelta: {x: 16, y: 16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &231193339659064919
 CanvasRenderer:
@@ -2153,7 +2165,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97a889b8a9034c9468dc84cd4a2add18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.StatusIconTooltip
-  tooltipPanel: {fileID: 9097631650451631204}
+  tooltipPanel: {fileID: 7777195811170279075}
   tooltipText: {fileID: 6909375348169877481}
 --- !u!1 &1442417401112307376
 GameObject:
@@ -2188,6 +2200,7 @@ RectTransform:
   - {fileID: 7770646679845100276}
   - {fileID: 5383377726399077877}
   - {fileID: 1780456239722369391}
+  - {fileID: 6281095801545077022}
   - {fileID: 6543021184596276411}
   m_Father: {fileID: 6970123728092724142}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2285,7 +2298,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000030517578, y: -0.000015258789}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &333611606340626591
@@ -2496,7 +2509,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8096284228908916089
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2511,10 +2524,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6019488910185286780}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 44, y: -8}
+  m_SizeDelta: {x: 16, y: 16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3556498415427584086
 CanvasRenderer:
@@ -2688,7 +2701,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4286526516300121559}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4933232417111217586}
+        m_TargetAssemblyTypeName: IronGrind.Workouts.CompetitionPanel, Assembly-CSharp
+        m_MethodName: ShowRegional
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2168555827085833913
 GameObject:
   m_ObjectHideFlags: 0
@@ -3050,6 +3075,143 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &2552663010219385366
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3368081195758073071}
+  - component: {fileID: 7779545419696916333}
+  - component: {fileID: 2868936279815661569}
+  m_Layer: 5
+  m_Name: Text (TMP)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3368081195758073071
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2552663010219385366}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1573532718083827071}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7779545419696916333
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2552663010219385366}
+  m_CullTransparentMesh: 1
+--- !u!114 &2868936279815661569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2552663010219385366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: START
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
+  m_sharedMaterial: {fileID: -8556449559822315876, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 7
+  m_fontSizeBase: 7
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &2662771036941930008
 GameObject:
   m_ObjectHideFlags: 0
@@ -3068,7 +3230,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &333580481854586133
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3083,10 +3245,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6019488910185286780}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 8, y: -26}
+  m_SizeDelta: {x: 16, y: 16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5225127254613920011
 CanvasRenderer:
@@ -3175,10 +3337,10 @@ RectTransform:
   - {fileID: 4103062632443912818}
   m_Father: {fileID: 1858674365509769667}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 84, y: -29.75}
+  m_SizeDelta: {x: 168, y: 18.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6325727532173421416
 MonoBehaviour:
@@ -3639,7 +3801,6 @@ GameObject:
   - component: {fileID: 6199993034472184502}
   - component: {fileID: 5034295341230638217}
   - component: {fileID: 2601093335924754244}
-  - component: {fileID: 1537627833975159383}
   m_Layer: 5
   m_Name: Canvas 1
   m_TagString: Untagged
@@ -3727,7 +3888,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
-  m_IgnoreReversedGraphics: 1
+  m_IgnoreReversedGraphics: 0
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
@@ -3759,74 +3920,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.StatsDisplay
   gameFlow: {fileID: 0}
-  strengthText: {fileID: 0}
-  speedText: {fileID: 0}
-  dayText: {fileID: 0}
-  energyText: {fileID: 0}
+  strengthText: {fileID: 998148988034159012}
+  speedText: {fileID: 6091246954572049620}
+  dayText: {fileID: 1925178173976792232}
+  energyText: {fileID: 2241643597177410697}
   endDayButton: {fileID: 4962386058286423009}
-  moneyText: {fileID: 0}
-  proteinShakeIcon: {fileID: 0}
-  preWorkoutIcon: {fileID: 0}
-  steroidsIcon: {fileID: 0}
-  spotterPassIcon: {fileID: 0}
-  wristWrapsIcon: {fileID: 0}
-  runningShoesIcon: {fileID: 0}
-  caffeineIcon: {fileID: 0}
-  jumpRopeBonusIcon: {fileID: 0}
-  endDayConfirmationPanel: {fileID: 0}
-  endDayConfirmationText: {fileID: 0}
-  confirmEndDayButton: {fileID: 0}
---- !u!114 &1537627833975159383
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2851785081265597016}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da38a935cc050304d8bf7443f03abaa7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.CompetitionPanel
-  gameFlow: {fileID: 0}
-  competitionOverlay: {fileID: 4338456721081069185}
-  localTabButton: {fileID: 0}
-  regionalTabButton: {fileID: 0}
-  finalTabButton: {fileID: 0}
-  competitionTitleText: {fileID: 0}
-  focusText: {fileID: 0}
-  descriptionText: {fileID: 0}
-  localPrizeDescription: '1st Place Prize
-
-    2nd Place Prize
-
-    3rd Place Prize'
-  regionalPrizeDescription: '1st Place Prize
-
-    2nd Place Prize
-
-    3rd Place Prize'
-  finalPrizeDescription: '1st Place Prize
-
-    2nd Place Prize
-
-    3rd Place Prize'
-  speedRow: {fileID: 0}
-  speedValueText: {fileID: 0}
-  speedStatusText: {fileID: 0}
-  speedRecommendedText: {fileID: 0}
-  speedFill: {fileID: 0}
-  speedRecommendedMarker: {fileID: 0}
-  strengthRow: {fileID: 0}
-  strengthValueText: {fileID: 0}
-  strengthStatusText: {fileID: 0}
-  strengthRecommendedText: {fileID: 0}
-  strengthFill: {fileID: 0}
-  strengthRecommendedMarker: {fileID: 0}
-  selectedTabColor: {r: 0.078431375, g: 0.6666667, b: 0.7058824, a: 1}
-  unselectedTabColor: {r: 0.21568628, g: 0.20392157, b: 0.20392157, a: 1}
-  preparedColor: {r: 0.29411766, g: 0.9019608, b: 0.25490198, a: 1}
-  underpreparedColor: {r: 0.9411765, g: 0.64705884, b: 0.16862746, a: 1}
+  moneyText: {fileID: 5676261221657131209}
+  proteinShakeIcon: {fileID: 5886035523189514383}
+  preWorkoutIcon: {fileID: 6892964580874575316}
+  steroidsIcon: {fileID: 4228309145445723817}
+  spotterPassIcon: {fileID: 1958824068583452802}
+  wristWrapsIcon: {fileID: 6439680703524330591}
+  runningShoesIcon: {fileID: 4244005005878708452}
+  caffeineIcon: {fileID: 2771076665364221385}
+  jumpRopeBonusIcon: {fileID: 9116787153360214062}
+  endDayConfirmationPanel: {fileID: 5203435976362348500}
+  endDayConfirmationText: {fileID: 7708568433309914754}
+  confirmEndDayButton: {fileID: 3131785975686216189}
 --- !u!1 &2906515608102519132
 GameObject:
   m_ObjectHideFlags: 0
@@ -6956,7 +7066,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5107814968587168918
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9227,7 +9337,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7173115488693208578
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9242,10 +9352,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6019488910185286780}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 44, y: -26}
+  m_SizeDelta: {x: 16, y: 16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7080783485740507234
 CanvasRenderer:
@@ -10868,7 +10978,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8952738631116021976}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2601093335924754244}
+        m_TargetAssemblyTypeName: IronGrind.Workouts.StatsDisplay, Assembly-CSharp
+        m_MethodName: CloseEndDayConfirmation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6509557772720346519
 GameObject:
   m_ObjectHideFlags: 0
@@ -10902,6 +11024,7 @@ RectTransform:
   - {fileID: 8619384167699971120}
   - {fileID: 1623333413707544607}
   - {fileID: 8533433775118626730}
+  - {fileID: 1573532718083827071}
   m_Father: {fileID: 6970123728092724142}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -11254,7 +11377,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5961757421197692536
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11269,10 +11392,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6019488910185286780}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 26, y: -26}
+  m_SizeDelta: {x: 16, y: 16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7345316204462400785
 CanvasRenderer:
@@ -11538,6 +11661,127 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &6968433901835770606
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1573532718083827071}
+  - component: {fileID: 5289588102073656627}
+  - component: {fileID: 6897006129516084380}
+  - component: {fileID: 7007476903225895988}
+  m_Layer: 5
+  m_Name: StartButton
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1573532718083827071
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6968433901835770606}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3368081195758073071}
+  m_Father: {fileID: 4964029016270574534}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 160, y: 0}
+  m_SizeDelta: {x: 58, y: 26}
+  m_Pivot: {x: 0, y: 1}
+--- !u!222 &5289588102073656627
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6968433901835770606}
+  m_CullTransparentMesh: 1
+--- !u!114 &6897006129516084380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6968433901835770606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.2264151, g: 0.21893913, b: 0.21893913, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7007476903225895988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6968433901835770606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 0
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 6897006129516084380}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &7011845308953755471
 GameObject:
   m_ObjectHideFlags: 0
@@ -11573,10 +11817,10 @@ RectTransform:
   - {fileID: 2728409471136218374}
   m_Father: {fileID: 1858674365509769667}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 84, y: -9.25}
+  m_SizeDelta: {x: 168, y: 18.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1612445089116755773
 MonoBehaviour:
@@ -12052,6 +12296,7 @@ GameObject:
   - component: {fileID: 6970123728092724142}
   - component: {fileID: 9152041500765095029}
   - component: {fileID: 301955252038743033}
+  - component: {fileID: 4933232417111217586}
   m_Layer: 5
   m_Name: CompetitionPanel
   m_TagString: Untagged
@@ -12119,6 +12364,60 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4933232417111217586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7270793573046041670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da38a935cc050304d8bf7443f03abaa7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.CompetitionPanel
+  gameFlow: {fileID: 0}
+  competitionOverlay: {fileID: 4338456721081069185}
+  localTabButton: {fileID: 979390756389070527}
+  regionalTabButton: {fileID: 6689616019603254747}
+  finalTabButton: {fileID: 7283282605382395817}
+  competitionTitleText: {fileID: 6563920309975359698}
+  focusText: {fileID: 983329387627520874}
+  descriptionText: {fileID: 3808409502485611358}
+  startButton: {fileID: 7007476903225895988}
+  startHintText: {fileID: 452382467140332770}
+  minigameParent: {fileID: 2819105245603589485}
+  localPrizeDescription: '1st: beat 20 hits - 50$
+
+    2nd: beat 16 hits - 25$
+
+    3rd or lower: you''re out'
+  regionalPrizeDescription: '1st Place Prize
+
+    2nd Place Prize
+
+    3rd Place Prize'
+  finalPrizeDescription: '1st Place Prize
+
+    2nd Place Prize
+
+    3rd Place Prize'
+  speedRow: {fileID: 7011845308953755471}
+  speedValueText: {fileID: 7986071018332254742}
+  speedStatusText: {fileID: 5078644058829756394}
+  speedRecommendedText: {fileID: 3281579720000733540}
+  speedFill: {fileID: 7313097721450134166}
+  speedRecommendedMarker: {fileID: 157866456065082414}
+  strengthRow: {fileID: 2666889796728389458}
+  strengthValueText: {fileID: 4845075316506663469}
+  strengthStatusText: {fileID: 8568833360173386868}
+  strengthRecommendedText: {fileID: 8482442216949637303}
+  strengthFill: {fileID: 8645742045161348876}
+  strengthRecommendedMarker: {fileID: 5259082918604266016}
+  selectedTabColor: {r: 0.078431375, g: 0.6666667, b: 0.7058824, a: 1}
+  unselectedTabColor: {r: 0.21568628, g: 0.20392157, b: 0.20392157, a: 1}
+  preparedColor: {r: 0.29411766, g: 0.9019608, b: 0.25490198, a: 1}
+  underpreparedColor: {r: 0.9411765, g: 0.64705884, b: 0.16862746, a: 1}
 --- !u!1 &7327445219510229665
 GameObject:
   m_ObjectHideFlags: 0
@@ -12239,7 +12538,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2263843749400579293}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4933232417111217586}
+        m_TargetAssemblyTypeName: IronGrind.Workouts.CompetitionPanel, Assembly-CSharp
+        m_MethodName: ShowFinal
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7333013509759967576
 GameObject:
   m_ObjectHideFlags: 0
@@ -12874,7 +13185,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 4, y: 40}
+  m_AnchoredPosition: {x: 0, y: 40}
   m_SizeDelta: {x: 115, y: 30}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &6795824674557274968
@@ -13414,7 +13725,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 431859202682235227}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4933232417111217586}
+        m_TargetAssemblyTypeName: IronGrind.Workouts.CompetitionPanel, Assembly-CSharp
+        m_MethodName: ShowLocal
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8073573205383370757
 GameObject:
   m_ObjectHideFlags: 0
@@ -14161,7 +14484,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6321217169403447688}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4933232417111217586}
+        m_TargetAssemblyTypeName: IronGrind.Workouts.CompetitionPanel, Assembly-CSharp
+        m_MethodName: Close
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8560006699611901276
 GameObject:
   m_ObjectHideFlags: 0
@@ -14180,7 +14515,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3178457143516231880
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14195,10 +14530,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6019488910185286780}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 8, y: -8}
+  m_SizeDelta: {x: 16, y: 16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2410568738859456544
 CanvasRenderer:
@@ -14449,9 +14784,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: IronGrind.Workouts.GameFlow, Assembly-CSharp
-        m_MethodName: EndDay
+      - m_Target: {fileID: 2601093335924754244}
+        m_TargetAssemblyTypeName: IronGrind.Workouts.StatsDisplay, Assembly-CSharp
+        m_MethodName: OnEndDayClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -14479,7 +14814,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5044161386020232757
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14494,10 +14829,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6019488910185286780}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 26, y: -8}
+  m_SizeDelta: {x: 16, y: 16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3478217967504120570
 CanvasRenderer:
@@ -14628,6 +14963,143 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &8786654427660120537
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6281095801545077022}
+  - component: {fileID: 2989732152957423810}
+  - component: {fileID: 452382467140332770}
+  m_Layer: 5
+  m_Name: StartHintText
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6281095801545077022
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8786654427660120537}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 161017456138347062}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 96.9, y: -24.5}
+  m_SizeDelta: {x: 172, y: 16}
+  m_Pivot: {x: 0, y: 1}
+--- !u!222 &2989732152957423810
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8786654427660120537}
+  m_CullTransparentMesh: 1
+--- !u!114 &452382467140332770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8786654427660120537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: A
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
+  m_sharedMaterial: {fileID: -8556449559822315876, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 8
+  m_fontSizeBase: 8
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 114.93942, w: 5.317487}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &8790491625881885018
 GameObject:
   m_ObjectHideFlags: 0
@@ -14859,7 +15331,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1853901620840514177
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14874,10 +15346,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6019488910185286780}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 62, y: -8}
+  m_SizeDelta: {x: 16, y: 16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8210104917813508810
 CanvasRenderer:
@@ -15048,7 +15520,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 4, y: 4}
+  m_AnchoredPosition: {x: 0, y: 4}
   m_SizeDelta: {x: 70, y: 34}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &3248185500230178856
