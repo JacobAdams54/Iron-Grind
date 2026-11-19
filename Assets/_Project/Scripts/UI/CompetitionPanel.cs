@@ -71,6 +71,7 @@ namespace IronGrind.Workouts
     private void Awake()
     {
       competitionOverlay.SetActive(false);
+      startButton.onClick.AddListener(StartCompetition);
     }
 
     public void Open()
