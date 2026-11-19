@@ -11,6 +11,7 @@ namespace IronGrind.Workouts
     private const int LocalSpeedRecommendation = 30;
     private const int RegionalStrengthRecommendation = 60;
     private const int FinalRecommendation = 90;
+    private int selectedCompetitionIndex;
 
     [Header("Main References")]
     [SerializeField] private GameFlow gameFlow;
@@ -22,6 +23,7 @@ namespace IronGrind.Workouts
     [SerializeField] private Button finalTabButton;
 
     [Header("Competition Information")]
+
     [SerializeField] private TMP_Text competitionTitleText;
     [SerializeField] private TMP_Text focusText;
     [SerializeField] private TMP_Text descriptionText;
@@ -33,15 +35,18 @@ namespace IronGrind.Workouts
 
     [Header("Prize Descriptions")]
     [TextArea(2, 4)]
-    [SerializeField] private string localPrizeDescription =
+    [SerializeField]
+    private string localPrizeDescription =
       "1st Place Prize\n2nd Place Prize\n3rd Place Prize";
 
     [TextArea(2, 4)]
-    [SerializeField] private string regionalPrizeDescription =
+    [SerializeField]
+    private string regionalPrizeDescription =
       "1st Place Prize\n2nd Place Prize\n3rd Place Prize";
 
     [TextArea(2, 4)]
-    [SerializeField] private string finalPrizeDescription =
+    [SerializeField]
+    private string finalPrizeDescription =
       "1st Place Prize\n2nd Place Prize\n3rd Place Prize";
 
     [Header("Speed Preparation")]
@@ -61,16 +66,20 @@ namespace IronGrind.Workouts
     [SerializeField] private RectTransform strengthRecommendedMarker;
 
     [Header("Colors")]
-    [SerializeField] private Color selectedTabColor =
+    [SerializeField]
+    private Color selectedTabColor =
       new Color32(20, 170, 180, 255);
 
-    [SerializeField] private Color unselectedTabColor =
+    [SerializeField]
+    private Color unselectedTabColor =
       new Color32(55, 52, 52, 255);
 
-    [SerializeField] private Color preparedColor =
+    [SerializeField]
+    private Color preparedColor =
       new Color32(75, 230, 65, 255);
 
-    [SerializeField] private Color underpreparedColor =
+    [SerializeField]
+    private Color underpreparedColor =
       new Color32(240, 165, 43, 255);
 
     private void Awake()
@@ -94,6 +103,7 @@ namespace IronGrind.Workouts
 
     public void ShowLocal()
     {
+      selectedCompetitionIndex = 0;
       competitionTitleText.text = "LOCAL COMPETITION";
       focusText.text = "SPEED FOCUSED";
       descriptionText.text = localPrizeDescription;
@@ -117,6 +127,7 @@ namespace IronGrind.Workouts
 
     public void ShowRegional()
     {
+      selectedCompetitionIndex = 1;
       competitionTitleText.text = "REGIONAL COMPETITION";
       focusText.text = "STRENGTH FOCUSED";
       descriptionText.text = regionalPrizeDescription;
@@ -140,6 +151,7 @@ namespace IronGrind.Workouts
 
     public void ShowFinal()
     {
+      selectedCompetitionIndex = 2;
       competitionTitleText.text = "FINAL COMPETITION";
       focusText.text = "STRENGTH AND SPEED";
       descriptionText.text = finalPrizeDescription;
@@ -174,8 +186,7 @@ namespace IronGrind.Workouts
     private void RefreshStartButton(int competitionIndex)
     {
       bool isNext = gameFlow.CompetitionsWon == competitionIndex;
-      bool built = competitionIndex == 0;   // only Local exists so far
-
+      bool built = competitionIndex == 0 || competitionIndex == 1;
       startButton.interactable =
         isNext && built && gameFlow.CompetitionAvailable;
 
@@ -213,30 +224,66 @@ namespace IronGrind.Workouts
 
     public void StartCompetition()
     {
-      GameObject prefab =
-        Resources.Load<GameObject>("Workouts/CompetitionTreadmill");
-
-      if (prefab == null ||
-          prefab.GetComponent<CompetitionTreadmill>() == null)
-      {
-        Debug.LogError("Competition prefab is missing or invalid.");
-        return;
-      }
-
-      if (!gameFlow.BeginCompetition())
+      if (selectedCompetitionIndex != gameFlow.CompetitionsWon ||
+          !gameFlow.CompetitionAvailable)
       {
         return;
       }
 
-      Close();
+      if (selectedCompetitionIndex == 0)
+      {
+        GameObject prefab =
+          Resources.Load<GameObject>("Workouts/CompetitionTreadmill");
 
-      GameObject competition =
-        Instantiate(prefab, minigameParent, false);
+        if (prefab == null ||
+            prefab.GetComponent<CompetitionTreadmill>() == null)
+        {
+          Debug.LogError("Competition treadmill prefab is missing or invalid.");
+          return;
+        }
 
-      competition.transform.SetAsLastSibling();
+        if (!gameFlow.BeginCompetition())
+        {
+          return;
+        }
 
-      competition.GetComponent<CompetitionTreadmill>()
-        .Begin(gameFlow, LocalSpeedRecommendation);
+        Close();
+
+        GameObject competition =
+          Instantiate(prefab, minigameParent, false);
+
+        competition.transform.SetAsLastSibling();
+
+        competition.GetComponent<CompetitionTreadmill>()
+          .Begin(gameFlow, LocalSpeedRecommendation);
+      }
+      else if (selectedCompetitionIndex == 1)
+      {
+        GameObject prefab =
+          Resources.Load<GameObject>("Workouts/CompetitionBenchPress");
+
+        if (prefab == null ||
+            prefab.GetComponent<CompetitionBenchPress>() == null)
+        {
+          Debug.LogError("Competition bench press prefab is missing or invalid.");
+          return;
+        }
+
+        if (!gameFlow.BeginCompetition())
+        {
+          return;
+        }
+
+        Close();
+
+        GameObject competition =
+          Instantiate(prefab, minigameParent, false);
+
+        competition.transform.SetAsLastSibling();
+
+        competition.GetComponent<CompetitionBenchPress>()
+          .Begin(gameFlow, RegionalStrengthRecommendation);
+      }
     }
 
     private void UpdatePreparationRow(
