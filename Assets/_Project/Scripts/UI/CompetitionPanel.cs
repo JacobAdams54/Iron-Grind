@@ -26,6 +26,11 @@ namespace IronGrind.Workouts
     [SerializeField] private TMP_Text focusText;
     [SerializeField] private TMP_Text descriptionText;
 
+    [Header("Start Competition")]
+    [SerializeField] private Button startButton;
+    [SerializeField] private TMP_Text startHintText;      // optional
+    [SerializeField] private Transform minigameParent;    // drag Canvas 1 here
+
     [Header("Prize Descriptions")]
     [TextArea(2, 4)]
     [SerializeField] private string localPrizeDescription =
@@ -71,6 +76,7 @@ namespace IronGrind.Workouts
     private void Awake()
     {
       competitionOverlay.SetActive(false);
+      startButton.onClick.AddListener(StartCompetition);
     }
 
     public void Open()
@@ -106,6 +112,7 @@ namespace IronGrind.Workouts
         speedRecommendedMarker);
 
       SetSelectedTab(localTabButton);
+      RefreshStartButton(0);
     }
 
     public void ShowRegional()
@@ -128,6 +135,7 @@ namespace IronGrind.Workouts
         strengthRecommendedMarker);
 
       SetSelectedTab(regionalTabButton);
+      RefreshStartButton(1);
     }
 
     public void ShowFinal()
@@ -160,6 +168,75 @@ namespace IronGrind.Workouts
         strengthRecommendedMarker);
 
       SetSelectedTab(finalTabButton);
+      RefreshStartButton(2);
+    }
+
+    private void RefreshStartButton(int competitionIndex)
+    {
+      bool isNext = gameFlow.CompetitionsWon == competitionIndex;
+      bool built = competitionIndex == 0;   // only Local exists so far
+
+      startButton.interactable =
+        isNext && built && gameFlow.CompetitionAvailable;
+
+      if (startHintText == null)
+      {
+        return;
+      }
+
+      if (gameFlow.CompetitionsWon > competitionIndex)
+      {
+        startHintText.text = "Already won.";
+      }
+      else if (!isNext)
+      {
+        startHintText.text = "Win the earlier competitions first.";
+      }
+      else if (!built)
+      {
+        startHintText.text = "Coming soon.";
+      }
+      else if (!gameFlow.CompetitionPending)
+      {
+        startHintText.text =
+          $"Opens on day {gameFlow.NextCompetitionDay}.";
+      }
+      else if (!gameFlow.CanEndDay)
+      {
+        startHintText.text = "Use up all your Energy first.";
+      }
+      else
+      {
+        startHintText.text = "Ready!";
+      }
+    }
+
+    public void StartCompetition()
+    {
+      GameObject prefab =
+        Resources.Load<GameObject>("Workouts/CompetitionTreadmill");
+
+      if (prefab == null ||
+          prefab.GetComponent<CompetitionTreadmill>() == null)
+      {
+        Debug.LogError("Competition prefab is missing or invalid.");
+        return;
+      }
+
+      if (!gameFlow.BeginCompetition())
+      {
+        return;
+      }
+
+      Close();
+
+      GameObject competition =
+        Instantiate(prefab, minigameParent, false);
+
+      competition.transform.SetAsLastSibling();
+
+      competition.GetComponent<CompetitionTreadmill>()
+        .Begin(gameFlow, LocalSpeedRecommendation);
     }
 
     private void UpdatePreparationRow(

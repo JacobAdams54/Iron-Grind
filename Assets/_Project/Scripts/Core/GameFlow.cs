@@ -16,6 +16,9 @@ namespace IronGrind.Workouts
 
     [SerializeField] private int cash = 0;
 
+    // Competitions won so far (0 = Local not won yet).
+    [SerializeField] private int competitionsWon = 0;
+
     // Chance (0 to 1) of getting injured each day steroids are active.
     [SerializeField] private float steroidInjuryChance = 0.15f;
 
@@ -41,6 +44,11 @@ namespace IronGrind.Workouts
     // Sickness from the Mystery Supplement
     private bool sickTomorrow;
     private int sickDaysRemaining;
+
+    // Competition state
+    private bool competitionRunning;
+    private const int DaysPerCompetition = 5;
+    private const int TotalCompetitions = 3;
 
     public int CurrentDay => currentDay;
     public int CurrentEnergy => currentEnergy;
@@ -109,6 +117,24 @@ namespace IronGrind.Workouts
     public bool CanEndDay =>
       !HasActiveWorkout &&
       (currentEnergy == 0 || IsInjured || IsSick);
+
+    public int CompetitionsWon => competitionsWon;
+    public bool GameWon => competitionsWon >= TotalCompetitions;
+    public int NextCompetitionDay =>
+      DaysPerCompetition * (competitionsWon + 1);
+
+    public string NextCompetitionName =>
+      competitionsWon == 0 ? "Local" :
+      competitionsWon == 1 ? "Regional" : "Final";
+
+    // True from a competition's day until it is won.
+    public bool CompetitionPending =>
+      competitionsWon < TotalCompetitions &&
+      currentDay >= NextCompetitionDay;
+
+    // The player has finished the day's training and can compete.
+    public bool CompetitionAvailable =>
+      CompetitionPending && CanEndDay && !competitionRunning;
 
     public int GetWorkoutEnergyCost(ExerciseType exercise)
     {
@@ -545,6 +571,35 @@ namespace IronGrind.Workouts
       SaveGame();
     }
 
+    // Starts a competition. Returns false if one isn't available.
+    public bool BeginCompetition()
+    {
+      if (!CompetitionAvailable)
+      {
+        return false;
+      }
+
+      competitionRunning = true;
+
+      // Quitting mid-competition counts as a loss.
+      // Winning saves the game again.
+      SaveSystem.Delete();
+
+      return true;
+    }
+
+    public void WinCompetition(int prize)
+    {
+      if (!competitionRunning)
+      {
+        return;
+      }
+
+      competitionRunning = false;
+      competitionsWon++;
+      AddCash(prize);   // AddCash also saves the game
+    }
+
     private void Awake()
     {
       LoadGame();
@@ -581,6 +636,8 @@ namespace IronGrind.Workouts
 
       sickTomorrow = data.sickTomorrow;
       sickDaysRemaining = data.sickDaysRemaining;
+
+      competitionsWon = data.competitionsWon;
     }
 
     public void SaveGame()
@@ -608,7 +665,9 @@ namespace IronGrind.Workouts
         injuryDaysRemaining = injuryDaysRemaining,
 
         sickTomorrow = sickTomorrow,
-        sickDaysRemaining = sickDaysRemaining
+        sickDaysRemaining = sickDaysRemaining,
+
+        competitionsWon = competitionsWon
       });
     }
 
@@ -627,6 +686,14 @@ namespace IronGrind.Workouts
         Debug.LogWarning(
           $"Cannot end the day with " +
           $"{currentEnergy} Energy remaining.");
+
+        return;
+      }
+
+      if (CompetitionPending)
+      {
+        Debug.LogWarning(
+          "Finish the competition before ending the day.");
 
         return;
       }

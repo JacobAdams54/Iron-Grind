@@ -142,6 +142,17 @@ namespace IronGrind.Workouts
         return;
       }
 
+      if (gameFlow.CompetitionPending)
+      {
+        endDayConfirmationText.text =
+          $"It's time for the {gameFlow.NextCompetitionName} " +
+          "Competition!\nFinish your preparations, then press " +
+          "the trophy to compete.";
+
+        confirmEndDayButton.interactable = false;
+        return;
+      }
+
       endDayConfirmationText.text =
         gameFlow.IsInjured || gameFlow.IsSick
           ? "End this rest day?"
@@ -152,7 +163,7 @@ namespace IronGrind.Workouts
 
     public void ConfirmEndDay()
     {
-      if (!gameFlow.CanEndDay)
+      if (!gameFlow.CanEndDay || gameFlow.CompetitionPending)
       {
         OnEndDayClicked();
         return;

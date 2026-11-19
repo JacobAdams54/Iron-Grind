@@ -7,7 +7,7 @@ namespace IronGrind.Saving
   [Serializable]
   public class SaveData
   {
-    public const int CurrentVersion = 1;
+    public const int CurrentVersion = 2;
     public int version = CurrentVersion;
 
     public int strength;
@@ -32,6 +32,8 @@ namespace IronGrind.Saving
 
     public bool sickTomorrow;
     public int sickDaysRemaining;
+
+    public int competitionsWon;
   }
 
   public static class SaveSystem
