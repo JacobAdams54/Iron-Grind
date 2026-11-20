@@ -33,9 +33,6 @@ namespace IronGrind.Workouts
 
     [Header("Competition")]
     [SerializeField] private float duration = 15f;
-    [SerializeField] private int firstPlaceScore = 20;
-    [SerializeField] private int secondPlaceScore = 16;
-    [SerializeField] private int thirdPlaceScore = 10;
     [SerializeField] private int firstPlacePrize = 50;
     [SerializeField] private int secondPlacePrize = 25;
     [SerializeField] private string menuSceneName = "MainMenu";
@@ -49,6 +46,14 @@ namespace IronGrind.Workouts
     private bool won;
     private bool resultHandled;
     private int finalBenchPlace;
+    private readonly int[] rivalScores = new int[3];
+
+    private const int Rival1Minimum = 11;
+    private const int Rival1Maximum = 15;
+    private const int Rival2Minimum = 15;
+    private const int Rival2Maximum = 19;
+    private const int Rival3Minimum = 19;
+    private const int Rival3Maximum = 23;
 
     public void Begin(GameFlow flow, int recommendedSpeed, int benchPlace = 0)
     {
@@ -82,6 +87,9 @@ namespace IronGrind.Workouts
       hits = 0;
       won = false;
       resultHandled = false;
+      rivalScores[0] = 0;
+      rivalScores[1] = 0;
+      rivalScores[2] = 0;
 
       pointer.position = pointA.position;
       targetPosition = pointB.position;
@@ -90,7 +98,7 @@ namespace IronGrind.Workouts
         ? "LOCAL COMPETITION" : "FINAL: TREADMILL";
       instructionsText.text =
         "Press SPACE when the pointer is in the green zone.\n" +
-        $"Beat {secondPlaceScore} to place 2nd or better.";
+        "Score as many hits as you can.";
 
       returnButton.SetActive(false);
       UpdateTimeText();
@@ -178,13 +186,23 @@ namespace IronGrind.Workouts
       timeLeft = 0f;
       UpdateTimeText();
 
+      rivalScores[0] =
+        Random.Range(Rival1Minimum, Rival1Maximum);
+      rivalScores[1] =
+        Random.Range(Rival2Minimum, Rival2Maximum);
+      rivalScores[2] =
+        Random.Range(Rival3Minimum, Rival3Maximum);
+
+      int[] scores = { hits, rivalScores[0], rivalScores[1], rivalScores[2] };
+      int[] placements = gameFlow.CalculatePlacements(scores);
+      int place = placements[0];
+
       if (finalBenchPlace != 0)
       {
-        ShowFinalResult();
+        ShowFinalResult(scores);
         return;
       }
 
-      int place = GetPlace(hits);
       won = place <= 2;
 
       if (won)
@@ -193,9 +211,8 @@ namespace IronGrind.Workouts
         gameFlow.WinCompetition(prize);
 
         instructionsText.text =
-          $"You placed {PlaceName(place)}!\n" +
-          $"Score: {hits}\n" +
-          $"Prize: ${prize}";
+          BuildResultText(scores, placements, "Hits") +
+          $"\nPrize: ${prize}";
 
         returnButtonText.text = "CONTINUE";
       }
@@ -206,8 +223,8 @@ namespace IronGrind.Workouts
         SaveSystem.Delete();
 
         instructionsText.text =
-          $"You placed {PlaceName(place)} with a score of {hits}.\n" +
-          "You're too broke to continue.";
+          BuildResultText(scores, placements, "Hits") +
+          "\nYou're too broke to continue.";
 
         returnButtonText.text = "RESTART";
       }
@@ -215,11 +232,20 @@ namespace IronGrind.Workouts
       returnButton.SetActive(true);
     }
 
-    private void ShowFinalResult()
+    private void ShowFinalResult(int[] treadmillScores)
     {
-      int treadmillPlace = GetPlace(hits);
+      int[] finalTreadmillScores;
+      int[] treadmillPlacements;
+      int[] combinedPoints;
+      int[] overallPlacements;
+      int prize;
       int place = gameFlow.FinishFinalCompetition(
-        finalBenchPlace, treadmillPlace, out int prize);
+        hits, rivalScores,
+        out finalTreadmillScores,
+        out treadmillPlacements,
+        out combinedPoints,
+        out overallPlacements,
+        out prize);
 
       if (place == 0)
       {
@@ -231,10 +257,24 @@ namespace IronGrind.Workouts
       }
 
       won = place <= 2;
+      int[] benchScores = gameFlow.FinalBenchScores;
+      int[] benchPlacements =
+        gameFlow.CalculatePlacements(benchScores);
+      int[] benchPoints = gameFlow.FinalBenchPoints;
       instructionsText.text =
-        $"Bench press: {PlaceName(finalBenchPlace)}\n" +
-        $"Treadmill: {PlaceName(treadmillPlace)}\n" +
-        $"Final placement: {PlaceName(place)}\n" +
+        "BENCH PRESS\n" +
+        BuildResultText(
+          benchScores,
+          benchPlacements,
+          benchPoints,
+          "Reps") +
+        "\nTREADMILL\n" +
+        BuildResultText(finalTreadmillScores, treadmillPlacements, "Hits") +
+        "\nTOTAL POINTS\n" +
+        $"Player: {combinedPoints[0]} - {PlaceName(overallPlacements[0])}\n" +
+        $"Rival 1: {combinedPoints[1]} - {PlaceName(overallPlacements[1])}\n" +
+        $"Rival 2: {combinedPoints[2]} - {PlaceName(overallPlacements[2])}\n" +
+        $"Rival 3: {combinedPoints[3]} - {PlaceName(overallPlacements[3])}\n" +
         (won ? $"You won the Final! Prize: ${prize:N0}"
              : "You're too broke to continue.");
 
@@ -242,12 +282,29 @@ namespace IronGrind.Workouts
       returnButton.SetActive(true);
     }
 
-    private int GetPlace(int score)
+    private string BuildResultText(
+      int[] scores,
+      int[] placements,
+      string scoreName)
     {
-      if (score > firstPlaceScore) return 1;
-      if (score > secondPlaceScore) return 2;
-      if (score > thirdPlaceScore) return 3;
-      return 4;
+      return
+        $"Player: {scores[0]} {scoreName} - {PlaceName(placements[0])}\n" +
+        $"Rival 1: {scores[1]} {scoreName} - {PlaceName(placements[1])}\n" +
+        $"Rival 2: {scores[2]} {scoreName} - {PlaceName(placements[2])}\n" +
+        $"Rival 3: {scores[3]} {scoreName} - {PlaceName(placements[3])}";
+    }
+
+    private string BuildResultText(
+      int[] scores,
+      int[] placements,
+      int[] points,
+      string scoreName)
+    {
+      return
+        $"Player: {scores[0]} {scoreName} - {PlaceName(placements[0])} ({points[0]} pts)\n" +
+        $"Rival 1: {scores[1]} {scoreName} - {PlaceName(placements[1])} ({points[1]} pts)\n" +
+        $"Rival 2: {scores[2]} {scoreName} - {PlaceName(placements[2])} ({points[2]} pts)\n" +
+        $"Rival 3: {scores[3]} {scoreName} - {PlaceName(placements[3])} ({points[3]} pts)";
     }
 
     private string PlaceName(int place)

@@ -52,6 +52,15 @@ namespace IronGrind.Workouts
     private const int FinalFirstPlacePrize = 1000000;
     private const int FinalSecondPlacePrize = 500000;
     private bool finalResultApplied;
+    private readonly int[] finalBenchScores = new int[4];
+    private readonly int[] finalBenchPoints = new int[4];
+    private readonly int[] finalTreadmillScores = new int[4];
+    private readonly int[] finalTreadmillPoints = new int[4];
+
+    public int[] FinalBenchScores =>
+      (int[])finalBenchScores.Clone();
+    public int[] FinalBenchPoints =>
+      (int[])finalBenchPoints.Clone();
 
     public int CurrentDay => currentDay;
     public int CurrentEnergy => currentEnergy;
@@ -550,12 +559,81 @@ namespace IronGrind.Workouts
 
       competitionRunning = true;
       finalResultApplied = false;
+      ClearFinalResults();
 
       // Quitting mid-competition counts as a loss.
       // Winning saves the game again.
       SaveSystem.Delete();
 
       return true;
+    }
+
+    private void ClearFinalResults()
+    {
+      for (int i = 0; i < 4; i++)
+      {
+        finalBenchScores[i] = 0;
+        finalBenchPoints[i] = 0;
+        finalTreadmillScores[i] = 0;
+        finalTreadmillPoints[i] = 0;
+      }
+    }
+
+    public int[] CalculatePlacements(int[] scores)
+    {
+      int[] placements = new int[4];
+
+      for (int competitor = 0; competitor < 4; competitor++)
+      {
+        int place = 1;
+
+        for (int other = 0; other < 4; other++)
+        {
+          if (other == competitor)
+          {
+            continue;
+          }
+
+          if (scores[other] > scores[competitor])
+          {
+            place++;
+          }
+          else if (scores[other] == scores[competitor] &&
+                   other < competitor)
+          {
+            place++;
+          }
+        }
+
+        placements[competitor] = place;
+      }
+
+      return placements;
+    }
+
+    public void RecordFinalBenchEvent(
+      int playerScore,
+      int[] rivalScores,
+      out int[] placements,
+      out int[] points,
+      out int playerPlace)
+    {
+      finalBenchScores[0] = playerScore;
+      for (int i = 0; i < 3; i++)
+      {
+        finalBenchScores[i + 1] = rivalScores[i];
+      }
+
+      placements = CalculatePlacements(finalBenchScores);
+      points = new int[4];
+
+      for (int i = 0; i < 4; i++)
+      {
+        points[i] = 5 - placements[i];
+        finalBenchPoints[i] = points[i];
+      }
+
+      playerPlace = placements[0];
     }
 
     public void WinCompetition(int prize)
@@ -572,28 +650,53 @@ namespace IronGrind.Workouts
     }
 
     // Each event earns 4, 3, 2 or 1 points for its placement.
-    public int FinishFinalCompetition(int benchPlace, int treadmillPlace, out int prize)
+    public int FinishFinalCompetition(
+      int playerTreadmillScore,
+      int[] rivalScores,
+      out int[] treadmillScores,
+      out int[] treadmillPlacements,
+      out int[] combinedPoints,
+      out int[] overallPlacements,
+      out int prize)
     {
       prize = 0;
-      if (!competitionRunning || competitionsWon != 2 || finalResultApplied)
+      combinedPoints = new int[4];
+      overallPlacements = new int[4];
+
+      if (!competitionRunning || competitionsWon != 2 ||
+          finalResultApplied)
       {
+        treadmillScores = new int[4];
+        treadmillPlacements = new int[4];
         return 0;
       }
 
-      if (benchPlace < 1 || benchPlace > 4 || treadmillPlace < 1 || treadmillPlace > 4)
+      finalTreadmillScores[0] = playerTreadmillScore;
+      for (int i = 0; i < 3; i++)
       {
-        return 0;
+        finalTreadmillScores[i + 1] = rivalScores[i];
       }
+
+      treadmillScores = (int[])finalTreadmillScores.Clone();
+      treadmillPlacements = CalculatePlacements(treadmillScores);
+
+      for (int i = 0; i < 4; i++)
+      {
+        finalTreadmillPoints[i] = 5 - treadmillPlacements[i];
+        combinedPoints[i] =
+          finalBenchPoints[i] + finalTreadmillPoints[i];
+      }
+
+      overallPlacements = CalculatePlacements(combinedPoints);
+      int playerPlace = overallPlacements[0];
 
       finalResultApplied = true;
-      int totalPoints = (5 - benchPlace) + (5 - treadmillPlace);
-      int place = totalPoints >= 7 ? 1 :
-        totalPoints >= 5 ? 2 :
-        totalPoints == 4 ? 3 : 4;
 
-      if (place <= 2)
+      if (playerPlace <= 2)
       {
-        prize = place == 1 ? FinalFirstPlacePrize : FinalSecondPlacePrize;
+        prize = playerPlace == 1
+          ? FinalFirstPlacePrize
+          : FinalSecondPlacePrize;
         WinCompetition(prize);
       }
       else
@@ -602,7 +705,7 @@ namespace IronGrind.Workouts
         SaveSystem.Delete();
       }
 
-      return place;
+      return playerPlace;
     }
 
     private void Awake()

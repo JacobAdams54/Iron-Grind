@@ -32,9 +32,6 @@ namespace IronGrind.Workouts
     [Header("Competition")]
     [SerializeField] private float duration = 20f;
     [SerializeField] private int basePressesPerRep = 20;
-    [SerializeField] private int firstPlaceReps = 4;
-    [SerializeField] private int secondPlaceReps = 3;
-    [SerializeField] private int thirdPlaceReps = 2;
     [SerializeField] private int firstPlacePrize = 50;
     [SerializeField] private int secondPlacePrize = 25;
     [SerializeField] private string menuSceneName = "MainMenu";
@@ -52,6 +49,14 @@ namespace IronGrind.Workouts
     private bool showingRaisedFrame;
     private Action<int> finalNextEvent;
     private int resultPlace;
+    private readonly int[] rivalScores = new int[3];
+
+    private const int Rival1Minimum = 1;
+    private const int Rival1Maximum = 3;
+    private const int Rival2Minimum = 2;
+    private const int Rival2Maximum = 4;
+    private const int Rival3Minimum = 3;
+    private const int Rival3Maximum = 5;
 
 
     private void Awake()
@@ -78,6 +83,9 @@ namespace IronGrind.Workouts
       won = false;
       resultHandled = false;
       showingRaisedFrame = false;
+      rivalScores[0] = 0;
+      rivalScores[1] = 0;
+      rivalScores[2] = 0;
 
       titleText.text = finalNextEvent == null ? "REGIONAL COMPETITION" : "FINAL: BENCH PRESS";
       returnButton.SetActive(false);
@@ -142,7 +150,7 @@ namespace IronGrind.Workouts
     private void UpdateDisplay()
     {
       timeText.text = $"Time: {Mathf.CeilToInt(timeRemaining)}";
-      repsText.text = $"Reps: {reps} | 2nd place: {secondPlaceReps}";
+      repsText.text = $"Reps: {reps}";
       repProgressFill.fillAmount = (float)progressSteps / requiredPressesPerRep;
     }
 
@@ -175,22 +183,31 @@ namespace IronGrind.Workouts
       inputPrompts.SetActive(false);
       repProgressBar.SetActive(false);
 
-      resultPlace = reps >= firstPlaceReps ? 1 :
-        reps >= secondPlaceReps ? 2 :
-        reps >= thirdPlaceReps ? 3 : 4;
+      rivalScores[0] =
+        UnityEngine.Random.Range(Rival1Minimum, Rival1Maximum);
+      rivalScores[1] =
+        UnityEngine.Random.Range(Rival2Minimum, Rival2Maximum);
+      rivalScores[2] =
+        UnityEngine.Random.Range(Rival3Minimum, Rival3Maximum);
+
+      int[] scores = { reps, rivalScores[0], rivalScores[1], rivalScores[2] };
+      int[] placements = gameFlow.CalculatePlacements(scores);
+      resultPlace = placements[0];
 
       // In the Final, show the event result and continue to treadmill.
       // The overall win or loss is determined after both events.
       if (finalNextEvent != null)
       {
-        string placeName = resultPlace == 1 ? "1st" :
-          resultPlace == 2 ? "2nd" :
-          resultPlace == 3 ? "3rd" : "4th or lower";
+        int[] finalPlacements;
+        int[] finalPoints;
+        int playerPlace;
+        gameFlow.RecordFinalBenchEvent(
+          reps, rivalScores, out finalPlacements,
+          out finalPoints, out playerPlace);
 
-        instructionsText.text =
-          $"Bench press: {placeName} place\n" +
-          $"Reps: {reps}\n" +
-          "Next: Treadmill";
+        instructionsText.text = BuildResultText(
+          scores, finalPlacements, finalPoints,
+          "Reps", "Next: Treadmill");
 
         returnButtonText.text = "NEXT EVENT";
         returnButton.SetActive(true);
@@ -209,9 +226,8 @@ namespace IronGrind.Workouts
         gameFlow.WinCompetition(prize);
 
         instructionsText.text =
-          $"You placed {(resultPlace == 1 ? "1st" : "2nd")}!\n" +
-          $"Reps: {reps}\n" +
-          $"Prize: ${prize}";
+          BuildResultText(scores, placements, "Reps") +
+          $"\nPrize: ${prize}";
 
         returnButtonText.text = "CONTINUE";
       }
@@ -219,18 +235,52 @@ namespace IronGrind.Workouts
       {
         SaveSystem.Delete();
 
-        string placeName = resultPlace == 3
-          ? "3rd"
-          : "4th or lower";
-
         instructionsText.text =
-          $"You placed {placeName} with {reps} reps.\n" +
-          "You're too broke to continue.";
+          BuildResultText(scores, placements, "Reps") +
+          "\nYou're too broke to continue.";
 
         returnButtonText.text = "RESTART";
       }
 
       returnButton.SetActive(true);
+    }
+
+    private string BuildResultText(
+      int[] scores,
+      int[] placements,
+      string scoreName)
+    {
+      return
+        $"Player: {scores[0]} {scoreName} - {PlaceName(placements[0])}\n" +
+        $"Rival 1: {scores[1]} {scoreName} - {PlaceName(placements[1])}\n" +
+        $"Rival 2: {scores[2]} {scoreName} - {PlaceName(placements[2])}\n" +
+        $"Rival 3: {scores[3]} {scoreName} - {PlaceName(placements[3])}";
+    }
+
+    private string BuildResultText(
+      int[] scores,
+      int[] placements,
+      int[] points,
+      string scoreName,
+      string extraLine)
+    {
+      return
+        $"Player: {scores[0]} {scoreName} - {PlaceName(placements[0])} ({points[0]} pts)\n" +
+        $"Rival 1: {scores[1]} {scoreName} - {PlaceName(placements[1])} ({points[1]} pts)\n" +
+        $"Rival 2: {scores[2]} {scoreName} - {PlaceName(placements[2])} ({points[2]} pts)\n" +
+        $"Rival 3: {scores[3]} {scoreName} - {PlaceName(placements[3])} ({points[3]} pts)\n" +
+        extraLine;
+    }
+
+    private string PlaceName(int place)
+    {
+      switch (place)
+      {
+        case 1: return "1st";
+        case 2: return "2nd";
+        case 3: return "3rd";
+        default: return "4th";
+      }
     }
 
     public void OnResultButtonClicked()
