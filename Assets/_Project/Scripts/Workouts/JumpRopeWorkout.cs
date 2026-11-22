@@ -72,6 +72,10 @@ namespace IronGrind.Workouts
         [SerializeField] private Sprite jumpRopeFrame1;
         [SerializeField] private Sprite jumpRopeFrame2;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource workoutAudioSource;
+        [SerializeField] private AudioClip workoutSuccessClip;
+
         private GameFlow gameFlow;
         private Guid attemptId;
         private WorkoutDifficulty selectedDifficulty;
@@ -457,6 +461,12 @@ namespace IronGrind.Workouts
                 int energySpent =
                     gameFlow.GetWorkoutEnergyCost(
                         ExerciseType.JumpRope);
+
+                if (succeeded && workoutAudioSource != null &&
+                    workoutSuccessClip != null)
+                {
+                    workoutAudioSource.PlayOneShot(workoutSuccessClip);
+                }
 
                 string result = succeeded
                     ? "Workout complete!"

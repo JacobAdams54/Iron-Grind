@@ -39,6 +39,10 @@ namespace IronGrind.Workouts
         [SerializeField] private Sprite loweredFrame;
         [SerializeField] private Sprite raisedFrame;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource workoutAudioSource;
+        [SerializeField] private AudioClip workoutSuccessClip;
+
         private IronGrindInput input;
         private GameFlow gameFlow;
         private Guid attemptId;
@@ -295,6 +299,12 @@ namespace IronGrind.Workouts
                 int energySpent =
                     gameFlow.GetWorkoutEnergyCost(
                         ExerciseType.BenchPress);
+
+                if (succeeded && workoutAudioSource != null &&
+                    workoutSuccessClip != null)
+                {
+                    workoutAudioSource.PlayOneShot(workoutSuccessClip);
+                }
 
                 string result = succeeded
                     ? "Goal reached!"

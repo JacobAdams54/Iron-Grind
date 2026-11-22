@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using IronGrind.Saving;
+using System.Collections;
 
 namespace IronGrind.Workouts
 {
@@ -18,6 +19,12 @@ namespace IronGrind.Workouts
     [SerializeField] private GameObject resultsPanel;
     [SerializeField] private TMP_Text standingsText;
     [SerializeField] private TMP_Text resultsSummaryText;
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource competitionAudioSource;
+    [SerializeField] private AudioClip competitionWinClip;
+    [SerializeField] private AudioClip competitionLossClip;
+    [SerializeField] private AudioClip finalVictoryClip;
 
     [Header("Pointer Bar")]
     [SerializeField] private RectTransform pointer;
@@ -213,6 +220,7 @@ namespace IronGrind.Workouts
       {
         int prize = place == 1 ? firstPlacePrize : secondPlacePrize;
         gameFlow.WinCompetition(prize);
+        PlayCompetitionClip(competitionWinClip);
 
         if (standingsText != null)
         {
@@ -233,6 +241,7 @@ namespace IronGrind.Workouts
         // A loss is final the moment it happens, even if the player
         // closes the game before pressing Restart.
         SaveSystem.Delete();
+        PlayCompetitionClip(competitionLossClip);
 
         if (standingsText != null)
         {
@@ -286,6 +295,10 @@ namespace IronGrind.Workouts
       }
 
       won = place <= 2;
+      AudioClip finalClip = won
+        ? (finalVictoryClip != null ? finalVictoryClip : competitionWinClip)
+        : competitionLossClip;
+      PlayCompetitionClip(finalClip);
       int[] benchScores = gameFlow.FinalBenchScores;
 
       if (standingsText != null)
@@ -377,6 +390,44 @@ namespace IronGrind.Workouts
       hitsText.text = $"Hits: {hits}";
     }
 
+    private void PlayCompetitionClip(AudioClip clip)
+    {
+      if (competitionAudioSource != null && clip != null)
+      {
+        competitionAudioSource.PlayOneShot(clip);
+      }
+    }
+
+    private IEnumerator RestartAfterLossSound()
+    {
+      float delay = competitionLossClip == null
+        ? 0f
+        : competitionLossClip.length;
+
+      if (delay > 0f)
+      {
+        yield return new WaitForSeconds(delay);
+      }
+
+      SceneManager.LoadScene(menuSceneName);
+    }
+
+    private IEnumerator DestroyAfterWinSound()
+    {
+      AudioClip winClip = finalBenchPlace != 0
+        ? (finalVictoryClip != null ? finalVictoryClip : competitionWinClip)
+        : competitionWinClip;
+
+      float delay = winClip == null ? 0f : winClip.length;
+
+      if (delay > 0f)
+      {
+        yield return new WaitForSeconds(delay);
+      }
+
+      Destroy(gameObject);
+    }
+
     public void OnResultButtonClicked()
     {
       if (active || resultHandled) return;
@@ -385,12 +436,12 @@ namespace IronGrind.Workouts
 
       if (won)
       {
-        Destroy(gameObject);
+        StartCoroutine(DestroyAfterWinSound());
         return;
       }
 
       SaveSystem.Delete();
-      SceneManager.LoadScene(menuSceneName);
+      StartCoroutine(RestartAfterLossSound());
     }
   }
 }

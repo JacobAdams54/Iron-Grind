@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using IronGrind.Saving;
 using System;
+using System.Collections;
 
 namespace IronGrind.Workouts
 {
@@ -19,6 +20,11 @@ namespace IronGrind.Workouts
     [SerializeField] private GameObject resultsPanel;
     [SerializeField] private TMP_Text standingsText;
     [SerializeField] private TMP_Text resultsSummaryText;
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource competitionAudioSource;
+    [SerializeField] private AudioClip competitionWinClip;
+    [SerializeField] private AudioClip competitionLossClip;
 
     [Header("Bench Press Visuals")]
     [SerializeField] private Image repProgressFill;
@@ -239,6 +245,7 @@ namespace IronGrind.Workouts
           : secondPlacePrize;
 
         gameFlow.WinCompetition(prize);
+        PlayCompetitionClip(competitionWinClip);
 
         if (standingsText != null)
         {
@@ -257,6 +264,7 @@ namespace IronGrind.Workouts
       else
       {
         SaveSystem.Delete();
+        PlayCompetitionClip(competitionLossClip);
 
         if (standingsText != null)
         {
@@ -356,12 +364,48 @@ namespace IronGrind.Workouts
 
       if (won)
       {
-        Destroy(gameObject);
+        StartCoroutine(DestroyAfterWinSound());
         return;
       }
 
       SaveSystem.Delete();
+      StartCoroutine(RestartAfterLossSound());
+    }
+
+    private void PlayCompetitionClip(AudioClip clip)
+    {
+      if (competitionAudioSource != null && clip != null)
+      {
+        competitionAudioSource.PlayOneShot(clip);
+      }
+    }
+
+    private IEnumerator RestartAfterLossSound()
+    {
+      float delay = competitionLossClip == null
+        ? 0f
+        : competitionLossClip.length;
+
+      if (delay > 0f)
+      {
+        yield return new WaitForSeconds(delay);
+      }
+
       SceneManager.LoadScene(menuSceneName);
+    }
+
+    private IEnumerator DestroyAfterWinSound()
+    {
+      float delay = competitionWinClip == null
+        ? 0f
+        : competitionWinClip.length;
+
+      if (delay > 0f)
+      {
+        yield return new WaitForSeconds(delay);
+      }
+
+      Destroy(gameObject);
     }
 
     private void OnDestroy()
