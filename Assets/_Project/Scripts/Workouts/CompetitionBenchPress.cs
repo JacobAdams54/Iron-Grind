@@ -16,6 +16,9 @@ namespace IronGrind.Workouts
     [SerializeField] private TMP_Text repsText;
     [SerializeField] private GameObject returnButton;
     [SerializeField] private TMP_Text returnButtonText;
+    [SerializeField] private GameObject resultsPanel;
+    [SerializeField] private TMP_Text standingsText;
+    [SerializeField] private TMP_Text resultsSummaryText;
 
     [Header("Bench Press Visuals")]
     [SerializeField] private Image repProgressFill;
@@ -86,6 +89,7 @@ namespace IronGrind.Workouts
       rivalScores[0] = 0;
       rivalScores[1] = 0;
       rivalScores[2] = 0;
+      if (resultsPanel != null) resultsPanel.SetActive(false);
 
       titleText.text = finalNextEvent == null ? "REGIONAL COMPETITION" : "FINAL: BENCH PRESS";
       returnButton.SetActive(false);
@@ -205,12 +209,23 @@ namespace IronGrind.Workouts
           reps, rivalScores, out finalPlacements,
           out finalPoints, out playerPlace);
 
-        instructionsText.text = BuildResultText(
-          scores, finalPlacements, finalPoints,
-          "Reps", "Next: Treadmill");
+        if (standingsText != null)
+        {
+          standingsText.text = BuildOrderedStandings(
+            scores, finalPlacements, finalPoints, "REPS");
+        }
+
+        if (resultsSummaryText != null)
+        {
+          resultsSummaryText.text =
+            $"YOU PLACED {PlaceName(playerPlace).ToUpperInvariant()}\n" +
+            $"EVENT POINTS: {finalPoints[0]}\n" +
+            "PRIZE: NOT AWARDED";
+        }
 
         returnButtonText.text = "NEXT EVENT";
         returnButton.SetActive(true);
+        if (resultsPanel != null) resultsPanel.SetActive(true);
         return;
       }
 
@@ -225,9 +240,17 @@ namespace IronGrind.Workouts
 
         gameFlow.WinCompetition(prize);
 
-        instructionsText.text =
-          BuildResultText(scores, placements, "Reps") +
-          $"\nPrize: ${prize}";
+        if (standingsText != null)
+        {
+          standingsText.text = BuildOrderedStandings(scores, placements, "REPS");
+        }
+
+        if (resultsSummaryText != null)
+        {
+          resultsSummaryText.text =
+            $"YOU PLACED {PlaceName(resultPlace).ToUpperInvariant()}\n" +
+            $"PRIZE: ${prize}";
+        }
 
         returnButtonText.text = "CONTINUE";
       }
@@ -235,41 +258,71 @@ namespace IronGrind.Workouts
       {
         SaveSystem.Delete();
 
-        instructionsText.text =
-          BuildResultText(scores, placements, "Reps") +
-          "\nYou're too broke to continue.";
+        if (standingsText != null)
+        {
+          standingsText.text = BuildOrderedStandings(scores, placements, "REPS");
+        }
+
+        if (resultsSummaryText != null)
+        {
+          resultsSummaryText.text =
+            $"YOU PLACED {PlaceName(resultPlace).ToUpperInvariant()}\n" +
+            "PRIZE: $0";
+        }
 
         returnButtonText.text = "RESTART";
       }
 
       returnButton.SetActive(true);
+      if (resultsPanel != null) resultsPanel.SetActive(true);
     }
 
-    private string BuildResultText(
-      int[] scores,
-      int[] placements,
-      string scoreName)
+    private string BuildOrderedStandings(
+      int[] scores, int[] placements, string scoreName)
     {
-      return
-        $"Player: {scores[0]} {scoreName} - {PlaceName(placements[0])}\n" +
-        $"Rival 1: {scores[1]} {scoreName} - {PlaceName(placements[1])}\n" +
-        $"Rival 2: {scores[2]} {scoreName} - {PlaceName(placements[2])}\n" +
-        $"Rival 3: {scores[3]} {scoreName} - {PlaceName(placements[3])}";
+      string result = "";
+
+      for (int place = 1; place <= 4; place++)
+      {
+        for (int competitor = 0; competitor < 4; competitor++)
+        {
+          if (placements[competitor] != place) continue;
+
+          if (result.Length > 0) result += "\n";
+          result +=
+            $"{PlaceName(place)}  {CompetitorName(competitor)}  -  " +
+            $"{scores[competitor]} {scoreName}";
+        }
+      }
+
+      return result;
     }
 
-    private string BuildResultText(
-      int[] scores,
-      int[] placements,
-      int[] points,
-      string scoreName,
-      string extraLine)
+    private string BuildOrderedStandings(
+      int[] scores, int[] placements, int[] points, string scoreName)
     {
-      return
-        $"Player: {scores[0]} {scoreName} - {PlaceName(placements[0])} ({points[0]} pts)\n" +
-        $"Rival 1: {scores[1]} {scoreName} - {PlaceName(placements[1])} ({points[1]} pts)\n" +
-        $"Rival 2: {scores[2]} {scoreName} - {PlaceName(placements[2])} ({points[2]} pts)\n" +
-        $"Rival 3: {scores[3]} {scoreName} - {PlaceName(placements[3])} ({points[3]} pts)\n" +
-        extraLine;
+      string result = "";
+
+      for (int place = 1; place <= 4; place++)
+      {
+        for (int competitor = 0; competitor < 4; competitor++)
+        {
+          if (placements[competitor] != place) continue;
+
+          if (result.Length > 0) result += "\n";
+          result +=
+            $"{PlaceName(place)}  {CompetitorName(competitor)}  -  " +
+            $"{scores[competitor]} {scoreName}  -  {points[competitor]} PTS";
+        }
+      }
+
+      return result;
+    }
+
+    private string CompetitorName(int competitor)
+    {
+      if (competitor == 0) return "YOU";
+      return $"RIVAL {competitor}";
     }
 
     private string PlaceName(int place)

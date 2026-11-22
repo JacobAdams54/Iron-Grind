@@ -15,6 +15,9 @@ namespace IronGrind.Workouts
     [SerializeField] private TMP_Text hitsText;
     [SerializeField] private GameObject returnButton;
     [SerializeField] private TMP_Text returnButtonText;
+    [SerializeField] private GameObject resultsPanel;
+    [SerializeField] private TMP_Text standingsText;
+    [SerializeField] private TMP_Text resultsSummaryText;
 
     [Header("Pointer Bar")]
     [SerializeField] private RectTransform pointer;
@@ -90,6 +93,7 @@ namespace IronGrind.Workouts
       rivalScores[0] = 0;
       rivalScores[1] = 0;
       rivalScores[2] = 0;
+      if (resultsPanel != null) resultsPanel.SetActive(false);
 
       pointer.position = pointA.position;
       targetPosition = pointB.position;
@@ -210,9 +214,17 @@ namespace IronGrind.Workouts
         int prize = place == 1 ? firstPlacePrize : secondPlacePrize;
         gameFlow.WinCompetition(prize);
 
-        instructionsText.text =
-          BuildResultText(scores, placements, "Hits") +
-          $"\nPrize: ${prize}";
+        if (standingsText != null)
+        {
+          standingsText.text = BuildOrderedStandings(scores, placements, "HITS");
+        }
+
+        if (resultsSummaryText != null)
+        {
+          resultsSummaryText.text =
+            $"YOU PLACED {PlaceName(place).ToUpperInvariant()}\n" +
+            $"PRIZE: ${prize}";
+        }
 
         returnButtonText.text = "CONTINUE";
       }
@@ -222,14 +234,23 @@ namespace IronGrind.Workouts
         // closes the game before pressing Restart.
         SaveSystem.Delete();
 
-        instructionsText.text =
-          BuildResultText(scores, placements, "Hits") +
-          "\nYou're too broke to continue.";
+        if (standingsText != null)
+        {
+          standingsText.text = BuildOrderedStandings(scores, placements, "HITS");
+        }
+
+        if (resultsSummaryText != null)
+        {
+          resultsSummaryText.text =
+            $"YOU PLACED {PlaceName(place).ToUpperInvariant()}\n" +
+            "PRIZE: $0";
+        }
 
         returnButtonText.text = "RESTART";
       }
 
       returnButton.SetActive(true);
+      if (resultsPanel != null) resultsPanel.SetActive(true);
     }
 
     private void ShowFinalResult(int[] treadmillScores)
@@ -250,61 +271,89 @@ namespace IronGrind.Workouts
       if (place == 0)
       {
         Debug.LogError("Final competition result rejected.");
-        instructionsText.text = "Competition result could not be applied.";
+        if (standingsText != null)
+        {
+          standingsText.text = "COMPETITION RESULT COULD NOT BE APPLIED.";
+        }
+        if (resultsSummaryText != null)
+        {
+          resultsSummaryText.text = "RESTART";
+        }
         returnButtonText.text = "RESTART";
         returnButton.SetActive(true);
+        if (resultsPanel != null) resultsPanel.SetActive(true);
         return;
       }
 
       won = place <= 2;
       int[] benchScores = gameFlow.FinalBenchScores;
-      int[] benchPlacements =
-        gameFlow.CalculatePlacements(benchScores);
-      int[] benchPoints = gameFlow.FinalBenchPoints;
-      instructionsText.text =
-        "BENCH PRESS\n" +
-        BuildResultText(
-          benchScores,
-          benchPlacements,
-          benchPoints,
-          "Reps") +
-        "\nTREADMILL\n" +
-        BuildResultText(finalTreadmillScores, treadmillPlacements, "Hits") +
-        "\nTOTAL POINTS\n" +
-        $"Player: {combinedPoints[0]} - {PlaceName(overallPlacements[0])}\n" +
-        $"Rival 1: {combinedPoints[1]} - {PlaceName(overallPlacements[1])}\n" +
-        $"Rival 2: {combinedPoints[2]} - {PlaceName(overallPlacements[2])}\n" +
-        $"Rival 3: {combinedPoints[3]} - {PlaceName(overallPlacements[3])}\n" +
-        (won ? $"You won the Final! Prize: ${prize:N0}"
-             : "You're too broke to continue.");
+
+      if (standingsText != null)
+      {
+        standingsText.text =
+          BuildOrderedOverallStandings(combinedPoints, overallPlacements);
+      }
+
+      if (resultsSummaryText != null)
+      {
+        int resultPrize = won ? prize : 0;
+        resultsSummaryText.text =
+          $"YOU PLACED {PlaceName(place).ToUpperInvariant()}\n" +
+          $"YOU: {benchScores[0]} REPS / {finalTreadmillScores[0]} HITS\n" +
+          $"PRIZE: ${resultPrize:N0}";
+      }
 
       returnButtonText.text = won ? "CONTINUE" : "RESTART";
       returnButton.SetActive(true);
+      if (resultsPanel != null) resultsPanel.SetActive(true);
     }
 
-    private string BuildResultText(
-      int[] scores,
-      int[] placements,
-      string scoreName)
+    private string BuildOrderedStandings(
+      int[] scores, int[] placements, string scoreName)
     {
-      return
-        $"Player: {scores[0]} {scoreName} - {PlaceName(placements[0])}\n" +
-        $"Rival 1: {scores[1]} {scoreName} - {PlaceName(placements[1])}\n" +
-        $"Rival 2: {scores[2]} {scoreName} - {PlaceName(placements[2])}\n" +
-        $"Rival 3: {scores[3]} {scoreName} - {PlaceName(placements[3])}";
+      string result = "";
+
+      for (int place = 1; place <= 4; place++)
+      {
+        for (int competitor = 0; competitor < 4; competitor++)
+        {
+          if (placements[competitor] != place) continue;
+
+          if (result.Length > 0) result += "\n";
+          result +=
+            $"{PlaceName(place)}  {CompetitorName(competitor)}  -  " +
+            $"{scores[competitor]} {scoreName}";
+        }
+      }
+
+      return result;
     }
 
-    private string BuildResultText(
-      int[] scores,
-      int[] placements,
-      int[] points,
-      string scoreName)
+    private string BuildOrderedOverallStandings(
+      int[] combinedPoints, int[] overallPlacements)
     {
-      return
-        $"Player: {scores[0]} {scoreName} - {PlaceName(placements[0])} ({points[0]} pts)\n" +
-        $"Rival 1: {scores[1]} {scoreName} - {PlaceName(placements[1])} ({points[1]} pts)\n" +
-        $"Rival 2: {scores[2]} {scoreName} - {PlaceName(placements[2])} ({points[2]} pts)\n" +
-        $"Rival 3: {scores[3]} {scoreName} - {PlaceName(placements[3])} ({points[3]} pts)";
+      string result = "";
+
+      for (int place = 1; place <= 4; place++)
+      {
+        for (int competitor = 0; competitor < 4; competitor++)
+        {
+          if (overallPlacements[competitor] != place) continue;
+
+          if (result.Length > 0) result += "\n";
+          result +=
+            $"{PlaceName(place)}  {CompetitorName(competitor)}  -  " +
+            $"{combinedPoints[competitor]} POINTS";
+        }
+      }
+
+      return result;
+    }
+
+    private string CompetitorName(int competitor)
+    {
+      if (competitor == 0) return "YOU";
+      return $"RIVAL {competitor}";
     }
 
     private string PlaceName(int place)
@@ -314,7 +363,7 @@ namespace IronGrind.Workouts
         case 1: return "1st";
         case 2: return "2nd";
         case 3: return "3rd";
-        default: return "4th or lower";
+        default: return "4th";
       }
     }
 
