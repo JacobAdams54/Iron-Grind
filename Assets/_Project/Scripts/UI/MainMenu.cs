@@ -8,6 +8,12 @@ namespace IronGrind.UI
   {
     [SerializeField] private string gameSceneName = "Main";
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource menuMusicSource;
+    [SerializeField] private AudioClip menuMusicClip;
+    [SerializeField] private AudioSource menuAudioSource;
+    [SerializeField] private AudioClip menuConfirmClip;
+
     [Header("Menu Screen")]
     [SerializeField] private GameObject menu;
     [SerializeField] private GameObject menuButtons;
@@ -21,6 +27,13 @@ namespace IronGrind.UI
 
     private void Start()
     {
+      if (menuMusicSource != null && menuMusicClip != null)
+      {
+        menuMusicSource.clip = menuMusicClip;
+        menuMusicSource.loop = true;
+        menuMusicSource.Play();
+      }
+
       ShowTitle();
     }
 
@@ -32,33 +45,47 @@ namespace IronGrind.UI
 
     public void ContinueGame()
     {
+      PlayMenuConfirm();
       SceneManager.LoadScene(gameSceneName);
     }
 
     public void NewGame()
     {
+      PlayMenuConfirm();
       ShowOnly(SaveSystem.Exists() ? confirmPanel : introPanel);
     }
 
     public void ConfirmNewGame()
     {
+      PlayMenuConfirm();
       ShowOnly(introPanel);
     }
 
     public void OpenSettings()
     {
+      PlayMenuConfirm();
       ShowOnly(settingsPanel);
     }
 
     public void IntroNext()
     {
+      PlayMenuConfirm();
       ShowOnly(introPanel2);
     }
 
     public void StartNewGame()
     {
+      PlayMenuConfirm();
       SaveSystem.Delete();
       SceneManager.LoadScene(gameSceneName);
+    }
+
+    private void PlayMenuConfirm()
+    {
+      if (menuAudioSource != null && menuConfirmClip != null)
+      {
+        menuAudioSource.PlayOneShot(menuConfirmClip);
+      }
     }
 
     // Passing null shows the title screen.

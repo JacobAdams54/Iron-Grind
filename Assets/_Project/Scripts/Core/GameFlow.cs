@@ -6,6 +6,10 @@ namespace IronGrind.Workouts
 {
   public class GameFlow : MonoBehaviour
   {
+    [Header("Audio")]
+    [SerializeField] private AudioSource gymMusicSource;
+    [SerializeField] private AudioClip gymMusicClip;
+
     [SerializeField] private int strength = 1;
     [SerializeField] private int speed = 1;
 
@@ -711,6 +715,16 @@ namespace IronGrind.Workouts
     private void Awake()
     {
       LoadGame();
+    }
+
+    private void Start()
+    {
+      if (gymMusicSource != null && gymMusicClip != null)
+      {
+        gymMusicSource.clip = gymMusicClip;
+        gymMusicSource.loop = true;
+        gymMusicSource.Play();
+      }
     }
 
     private void LoadGame()

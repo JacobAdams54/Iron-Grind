@@ -38,6 +38,10 @@ namespace IronGrind.Workouts
         [SerializeField] private Sprite treadmillFrame2;
         [SerializeField] private float animationFrameDuration = 0.25f;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource workoutAudioSource;
+        [SerializeField] private AudioClip workoutSuccessClip;
+
 
         private float shrinkPerHit;
         private float startingSafeZoneSize;
@@ -271,6 +275,12 @@ namespace IronGrind.Workouts
                 int energySpent =
                     gameFlow.GetWorkoutEnergyCost(
                         ExerciseType.Treadmill);
+
+                if (succeeded && workoutAudioSource != null &&
+                    workoutSuccessClip != null)
+                {
+                    workoutAudioSource.PlayOneShot(workoutSuccessClip);
+                }
 
                 string result = succeeded
                     ? "Goal reached!"

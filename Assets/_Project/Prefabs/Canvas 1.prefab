@@ -1064,6 +1064,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 3
   cost: 0
+  purchaseAudioSource: {fileID: 4800742357004488115}
+  purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &845065034824653316
 GameObject:
   m_ObjectHideFlags: 0
@@ -3801,6 +3803,7 @@ GameObject:
   - component: {fileID: 6199993034472184502}
   - component: {fileID: 5034295341230638217}
   - component: {fileID: 2601093335924754244}
+  - component: {fileID: 4800742357004488115}
   m_Layer: 5
   m_Name: Canvas 1
   m_TagString: Untagged
@@ -3906,7 +3909,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ExerciseSelection
   gameFlow: {fileID: 0}
-  jumpRopeButton: {fileID: 7645232250857251352}
 --- !u!114 &2601093335924754244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3937,6 +3939,103 @@ MonoBehaviour:
   endDayConfirmationPanel: {fileID: 5203435976362348500}
   endDayConfirmationText: {fileID: 7708568433309914754}
   confirmEndDayButton: {fileID: 3131785975686216189}
+--- !u!82 &4800742357004488115
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2851785081265597016}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &2906515608102519132
 GameObject:
   m_ObjectHideFlags: 0
@@ -4101,6 +4200,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 1
   cost: 0
+  purchaseAudioSource: {fileID: 4800742357004488115}
+  purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &2992814391556569210
 GameObject:
   m_ObjectHideFlags: 0
@@ -5933,6 +6034,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 8
   cost: 0
+  purchaseAudioSource: {fileID: 4800742357004488115}
+  purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &3786641027806677336
 GameObject:
   m_ObjectHideFlags: 0
@@ -7289,6 +7392,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 2
   cost: 0
+  purchaseAudioSource: {fileID: 4800742357004488115}
+  purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &4537516214761631831
 GameObject:
   m_ObjectHideFlags: 0
@@ -7914,6 +8019,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 0
   cost: 0
+  purchaseAudioSource: {fileID: 4800742357004488115}
+  purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &4821039348865385012
 GameObject:
   m_ObjectHideFlags: 0
@@ -8154,6 +8261,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 6
   cost: 0
+  purchaseAudioSource: {fileID: 4800742357004488115}
+  purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &4905762916721661083
 GameObject:
   m_ObjectHideFlags: 0
@@ -9244,6 +9353,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 5
   cost: 0
+  purchaseAudioSource: {fileID: 4800742357004488115}
+  purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &5274372683440021143
 GameObject:
   m_ObjectHideFlags: 0
@@ -10858,6 +10969,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 4
   cost: 0
+  purchaseAudioSource: {fileID: 4800742357004488115}
+  purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &6396933994552800934
 GameObject:
   m_ObjectHideFlags: 0

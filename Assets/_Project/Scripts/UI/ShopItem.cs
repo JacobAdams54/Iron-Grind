@@ -8,6 +8,8 @@ namespace IronGrind.Workouts
   {
     [SerializeField] private ShopItemType itemType;
     [SerializeField] private int cost = 10;
+    [SerializeField] private AudioSource purchaseAudioSource;
+    [SerializeField] private AudioClip purchaseClip;
 
     private GameFlow gameFlow;
     private Button button;
@@ -31,7 +33,14 @@ namespace IronGrind.Workouts
 
     private void OnClicked()
     {
-      if (gameFlow.TryBuyItem(itemType, cost)) Refresh();
+      if (gameFlow.TryBuyItem(itemType, cost))
+      {
+        if (purchaseAudioSource != null && purchaseClip != null)
+        {
+          purchaseAudioSource.PlayOneShot(purchaseClip);
+        }
+        Refresh();
+      }
     }
 
     private void Refresh()
