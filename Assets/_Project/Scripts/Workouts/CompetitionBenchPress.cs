@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using System;
 using System.Collections;
+using IronGrind.Saving;
 
 namespace IronGrind.Workouts
 {
@@ -42,6 +43,7 @@ namespace IronGrind.Workouts
     [SerializeField] private int basePressesPerRep = 20;
     [SerializeField] private int firstPlacePrize = 100;
     [SerializeField] private int secondPlacePrize = 70;
+    [SerializeField] private string menuSceneName = "MainMenu";
 
     private IronGrindInput input;
     private GameFlow gameFlow;
@@ -261,7 +263,7 @@ namespace IronGrind.Workouts
       }
       else
       {
-        gameFlow.LoseCompetition();
+        SaveSystem.Delete();
         PlayCompetitionClip(competitionLossClip);
 
         if (standingsText != null)
@@ -276,7 +278,7 @@ namespace IronGrind.Workouts
             "PRIZE: $0";
         }
 
-        returnButtonText.text = "RETRY BLOCK";
+        returnButtonText.text = "RESTART";
       }
 
       returnButton.SetActive(true);
@@ -366,7 +368,8 @@ namespace IronGrind.Workouts
         return;
       }
 
-      StartCoroutine(RetryAfterLossSound());
+      SaveSystem.Delete();
+      StartCoroutine(RestartAfterLossSound());
     }
 
     private void PlayCompetitionClip(AudioClip clip)
@@ -377,7 +380,7 @@ namespace IronGrind.Workouts
       }
     }
 
-    private IEnumerator RetryAfterLossSound()
+    private IEnumerator RestartAfterLossSound()
     {
       float delay = competitionLossClip == null
         ? 0f
@@ -388,7 +391,7 @@ namespace IronGrind.Workouts
         yield return new WaitForSeconds(delay);
       }
 
-      SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+      SceneManager.LoadScene(menuSceneName);
     }
 
     private IEnumerator DestroyAfterWinSound()

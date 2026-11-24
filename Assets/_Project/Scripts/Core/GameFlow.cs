@@ -57,7 +57,6 @@ namespace IronGrind.Workouts
     private const int FinalFirstPlacePrize = 1000000;
     private const int MaximumWorkoutsPerDay = 3;
     private bool finalResultApplied;
-    private CampaignSnapshot blockCheckpoint;
     private readonly int[] finalBenchScores = new int[4];
     private readonly int[] finalBenchPoints = new int[4];
     private readonly int[] finalTreadmillScores = new int[4];
@@ -578,21 +577,11 @@ namespace IronGrind.Workouts
       finalResultApplied = false;
       ClearFinalResults();
 
-      SaveGame();
+      // Quitting mid-competition counts as a loss.
+      // Winning saves the game again.
+      SaveSystem.Delete();
 
       return true;
-    }
-
-    public void LoseCompetition()
-    {
-      if (!competitionRunning)
-      {
-        return;
-      }
-
-      competitionRunning = false;
-      RestoreBlockCheckpoint();
-      SaveGame();
     }
 
     private void ClearFinalResults()
@@ -726,7 +715,8 @@ namespace IronGrind.Workouts
       }
       else
       {
-        LoseCompetition();
+        // Keep activities blocked until Restart returns to the menu.
+        SaveSystem.Delete();
       }
 
       return playerPlace;
@@ -753,12 +743,6 @@ namespace IronGrind.Workouts
 
       if (data == null)
       {
-        if (!SaveSystem.Exists())
-        {
-          blockCheckpoint = CaptureCurrentState();
-          SaveGame();
-        }
-
         return;
       }
 
@@ -785,38 +769,11 @@ namespace IronGrind.Workouts
 
       sickTomorrow = data.sickTomorrow;
       sickDaysRemaining = data.sickDaysRemaining;
-
       competitionsWon = data.competitionsWon;
-
-      bool needsSave =
-        data.version != SaveData.CurrentVersion ||
-        data.blockCheckpoint == null ||
-        data.competitionInProgress;
-
-      blockCheckpoint = data.blockCheckpoint;
-      if (blockCheckpoint == null)
-      {
-        blockCheckpoint = CaptureCurrentState();
-      }
-
-      if (data.competitionInProgress)
-      {
-        RestoreBlockCheckpoint();
-      }
-
-      if (needsSave)
-      {
-        SaveGame();
-      }
     }
 
     public void SaveGame()
     {
-      if (blockCheckpoint == null)
-      {
-        blockCheckpoint = CaptureCurrentState();
-      }
-
       SaveSystem.Save(new SaveData
       {
         strength = strength,
@@ -843,79 +800,8 @@ namespace IronGrind.Workouts
         sickTomorrow = sickTomorrow,
         sickDaysRemaining = sickDaysRemaining,
 
-        competitionsWon = competitionsWon,
-        competitionInProgress = competitionRunning,
-        blockCheckpoint = blockCheckpoint
-      });
-    }
-
-    private CampaignSnapshot CaptureCurrentState()
-    {
-      return new CampaignSnapshot
-      {
-        strength = strength,
-        speed = speed,
-        currentDay = currentDay,
-        currentEnergy = currentEnergy,
-        maximumEnergy = maximumEnergy,
-        cash = cash,
-
-        jumpRopeBonusEarnedThisWeek = jumpRopeBonusEarnedThisWeek,
-        jumpRopeBonusActive = jumpRopeBonusActive,
-
-        proteinBonus = proteinBonus,
-        hasWristWraps = hasWristWraps,
-        hasRunningShoes = hasRunningShoes,
-        caffeineUsed = caffeineUsed,
-        preWorkoutBoughtToday = preWorkoutBoughtToday,
-        spotterCharges = spotterCharges,
-        workoutsStartedToday = workoutsStartedToday,
-
-        steroidDaysRemaining = steroidDaysRemaining,
-        injuryDaysRemaining = injuryDaysRemaining,
-
-        sickTomorrow = sickTomorrow,
-        sickDaysRemaining = sickDaysRemaining,
-
         competitionsWon = competitionsWon
-      };
-    }
-
-    private void RestoreBlockCheckpoint()
-    {
-      if (blockCheckpoint == null)
-      {
-        Debug.LogError("No training block checkpoint is available.");
-        return;
-      }
-
-      strength = blockCheckpoint.strength;
-      speed = blockCheckpoint.speed;
-      currentDay = blockCheckpoint.currentDay;
-      currentEnergy = blockCheckpoint.currentEnergy;
-      maximumEnergy = blockCheckpoint.maximumEnergy;
-      cash = blockCheckpoint.cash;
-
-      jumpRopeBonusEarnedThisWeek =
-        blockCheckpoint.jumpRopeBonusEarnedThisWeek;
-      jumpRopeBonusActive = blockCheckpoint.jumpRopeBonusActive;
-
-      proteinBonus = blockCheckpoint.proteinBonus;
-      hasWristWraps = blockCheckpoint.hasWristWraps;
-      hasRunningShoes = blockCheckpoint.hasRunningShoes;
-      caffeineUsed = blockCheckpoint.caffeineUsed;
-      preWorkoutBoughtToday = blockCheckpoint.preWorkoutBoughtToday;
-      spotterCharges = blockCheckpoint.spotterCharges;
-      workoutsStartedToday = blockCheckpoint.workoutsStartedToday;
-
-      steroidDaysRemaining = blockCheckpoint.steroidDaysRemaining;
-      injuryDaysRemaining = blockCheckpoint.injuryDaysRemaining;
-
-      sickTomorrow = blockCheckpoint.sickTomorrow;
-      sickDaysRemaining = blockCheckpoint.sickDaysRemaining;
-
-      competitionsWon = blockCheckpoint.competitionsWon;
-      finalResultApplied = false;
+      });
     }
 
     public void EndDay()
@@ -1010,11 +896,6 @@ namespace IronGrind.Workouts
       }
 
       currentEnergy = MaximumEnergy;
-
-      if (currentDay == 1 || currentDay == 4 || currentDay == 7)
-      {
-        blockCheckpoint = CaptureCurrentState();
-      }
 
       SaveGame();
 

@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using IronGrind.Saving;
 
 namespace IronGrind.Workouts
 {
@@ -44,6 +45,7 @@ namespace IronGrind.Workouts
     [SerializeField] private float duration = 15f;
     [SerializeField] private int firstPlacePrize = 60;
     [SerializeField] private int secondPlacePrize = 40;
+    [SerializeField] private string menuSceneName = "MainMenu";
 
     private GameFlow gameFlow;
     private Vector3 targetPosition;
@@ -236,7 +238,7 @@ namespace IronGrind.Workouts
       }
       else
       {
-        gameFlow.LoseCompetition();
+        SaveSystem.Delete();
         PlayCompetitionClip(competitionLossClip);
 
         if (standingsText != null)
@@ -251,7 +253,7 @@ namespace IronGrind.Workouts
             "PRIZE: $0";
         }
 
-        returnButtonText.text = "RETRY BLOCK";
+        returnButtonText.text = "RESTART";
       }
 
       returnButton.SetActive(true);
@@ -306,7 +308,7 @@ namespace IronGrind.Workouts
       if (resultsSummaryText != null)
       {
         int resultPrize = won ? prize : 0;
-        string outcome = won ? "FINAL VICTORY!" : "FINAL LOSS - RETRY THE BLOCK";
+        string outcome = won ? "FINAL VICTORY!" : "FINAL LOSS";
         resultsSummaryText.text =
           $"{outcome}\n" +
           $"YOU PLACED {PlaceName(place).ToUpperInvariant()}\n" +
@@ -314,7 +316,7 @@ namespace IronGrind.Workouts
           $"PRIZE: ${resultPrize:N0}";
       }
 
-      returnButtonText.text = won ? "CONTINUE" : "RETRY BLOCK";
+      returnButtonText.text = won ? "CONTINUE" : "RESTART";
       returnButton.SetActive(true);
       if (resultsPanel != null) resultsPanel.SetActive(true);
     }
@@ -396,7 +398,7 @@ namespace IronGrind.Workouts
       }
     }
 
-    private IEnumerator RetryAfterLossSound()
+    private IEnumerator RestartAfterLossSound()
     {
       float delay = competitionLossClip == null
         ? 0f
@@ -407,7 +409,7 @@ namespace IronGrind.Workouts
         yield return new WaitForSeconds(delay);
       }
 
-      SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+      SceneManager.LoadScene(menuSceneName);
     }
 
     private IEnumerator DestroyAfterWinSound()
@@ -438,7 +440,8 @@ namespace IronGrind.Workouts
         return;
       }
 
-      StartCoroutine(RetryAfterLossSound());
+      SaveSystem.Delete();
+      StartCoroutine(RestartAfterLossSound());
     }
   }
 }
