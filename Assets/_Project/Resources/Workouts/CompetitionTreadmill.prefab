@@ -321,6 +321,10 @@ MonoBehaviour:
   competitionWinClip: {fileID: 8300000, guid: 8d2724df4a163cb4aa440d2d9cd70ee4, type: 3}
   competitionLossClip: {fileID: 8300000, guid: 72b0aef02411af0449d266f941dcb3af, type: 3}
   finalVictoryClip: {fileID: 8300000, guid: 8d2724df4a163cb4aa440d2d9cd70ee4, type: 3}
+  playerFormImage: {fileID: 4431686441938112759}
+  baseFormSprite: {fileID: 21300000, guid: 2450e1a251021c94ab8b87a6ca7eb390, type: 3}
+  midFormSprite: {fileID: 21300000, guid: 7958dc8ab4baf274cad627f2c1c35b11, type: 3}
+  finalFormSprite: {fileID: 21300000, guid: 6ac9d9bbe55ec044bbb0b83ff62688da, type: 3}
   pointer: {fileID: 9026857575711228547}
   pointA: {fileID: 6309096792066482648}
   pointB: {fileID: 2669060612091985511}

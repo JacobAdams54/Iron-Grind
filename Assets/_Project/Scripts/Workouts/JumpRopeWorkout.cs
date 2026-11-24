@@ -72,6 +72,14 @@ namespace IronGrind.Workouts
         [SerializeField] private Sprite jumpRopeFrame1;
         [SerializeField] private Sprite jumpRopeFrame2;
 
+        [Header("Mid Form Animation")]
+        [SerializeField] private Sprite midJumpRopeFrame1;
+        [SerializeField] private Sprite midJumpRopeFrame2;
+
+        [Header("Final Form Animation")]
+        [SerializeField] private Sprite finalJumpRopeFrame1;
+        [SerializeField] private Sprite finalJumpRopeFrame2;
+
         [Header("Audio")]
         [SerializeField] private AudioSource workoutAudioSource;
         [SerializeField] private AudioClip workoutSuccessClip;
@@ -94,11 +102,14 @@ namespace IronGrind.Workouts
         private int misses;
         private bool hasPreviousAngle;
         private bool waitingForOrbitStart;
+        private Sprite selectedJumpRopeFrame1;
+        private Sprite selectedJumpRopeFrame2;
 
         public void Begin(GameFlow flow, Guid id)
         {
             gameFlow = flow;
             attemptId = id;
+            SelectWorkoutAnimationFrames();
             selectedDifficulty =
                 (WorkoutDifficulty)UnityEngine.Random.Range(0, 3);
             timeRemaining = workoutDuration;
@@ -515,8 +526,29 @@ namespace IronGrind.Workouts
             if (workoutAnimationImage != null)
             {
                 workoutAnimationImage.sprite = orbitProgress < 0.5f
-                    ? jumpRopeFrame1
-                    : jumpRopeFrame2;
+                    ? selectedJumpRopeFrame1
+                    : selectedJumpRopeFrame2;
+            }
+        }
+
+        private void SelectWorkoutAnimationFrames()
+        {
+            selectedJumpRopeFrame1 = jumpRopeFrame1;
+            selectedJumpRopeFrame2 = jumpRopeFrame2;
+
+            if (gameFlow.CurrentForm == PlayerForm.Mid &&
+                midJumpRopeFrame1 != null &&
+                midJumpRopeFrame2 != null)
+            {
+                selectedJumpRopeFrame1 = midJumpRopeFrame1;
+                selectedJumpRopeFrame2 = midJumpRopeFrame2;
+            }
+            else if (gameFlow.CurrentForm == PlayerForm.Final &&
+                     finalJumpRopeFrame1 != null &&
+                     finalJumpRopeFrame2 != null)
+            {
+                selectedJumpRopeFrame1 = finalJumpRopeFrame1;
+                selectedJumpRopeFrame2 = finalJumpRopeFrame2;
             }
         }
 

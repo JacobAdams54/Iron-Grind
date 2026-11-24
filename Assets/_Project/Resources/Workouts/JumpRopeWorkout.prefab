@@ -1873,6 +1873,10 @@ MonoBehaviour:
   workoutAnimationImage: {fileID: 3090766461059645765}
   jumpRopeFrame1: {fileID: 21300000, guid: 8a8b395cbf61154458979bb95bbe9cd9, type: 3}
   jumpRopeFrame2: {fileID: 21300000, guid: ba07f570f1f0f664e9c2ab964d4a79dc, type: 3}
+  midJumpRopeFrame1: {fileID: 21300000, guid: 5b17ec9b1a4ee9749896a8f095897bd7, type: 3}
+  midJumpRopeFrame2: {fileID: 21300000, guid: 2bd712fcc57f9f748b1fb39acdd64858, type: 3}
+  finalJumpRopeFrame1: {fileID: 21300000, guid: a7a1e284dc229f44e80d3299f26bab45, type: 3}
+  finalJumpRopeFrame2: {fileID: 21300000, guid: 1ea4bcfdc676c3245b50c5d4d7c495ec, type: 3}
   workoutAudioSource: {fileID: 937846716006338773}
   workoutSuccessClip: {fileID: 8300000, guid: 6353f18165d92014780b2362d8fd4cb1, type: 3}
 --- !u!1 &8446590746913182919
