@@ -19,6 +19,8 @@ namespace IronGrind.Workouts
     private const string FinalPrizeDescription =
       "1st Place: $1,000,000 and campaign win\n" +
       "2nd Place or lower: loss, $0; retry Final block";
+    private static readonly Color ReadyColor =
+      new Color32(220, 55, 55, 255);
 
     private int selectedCompetitionIndex;
     private GameObject finalTreadmillPrefab;
@@ -82,6 +84,16 @@ namespace IronGrind.Workouts
       startButton.onClick.AddListener(StartCompetition);
     }
 
+    private void Update()
+    {
+      if (gameFlow == null)
+      {
+        return;
+      }
+
+      UpdateTabColors();
+    }
+
     public void Open()
     {
       competitionOverlay.SetActive(true);
@@ -115,7 +127,7 @@ namespace IronGrind.Workouts
         speedFill,
         speedRecommendedMarker);
 
-      SetSelectedTab(localTabButton);
+      UpdateTabColors();
       RefreshStartButton(0);
     }
 
@@ -139,7 +151,7 @@ namespace IronGrind.Workouts
         strengthFill,
         strengthRecommendedMarker);
 
-      SetSelectedTab(regionalTabButton);
+      UpdateTabColors();
       RefreshStartButton(1);
     }
 
@@ -173,7 +185,7 @@ namespace IronGrind.Workouts
         strengthFill,
         strengthRecommendedMarker);
 
-      SetSelectedTab(finalTabButton);
+      UpdateTabColors();
       RefreshStartButton(2);
     }
 
@@ -331,22 +343,24 @@ namespace IronGrind.Workouts
           recommendedMarker.anchoredPosition.y);
     }
 
-    private void SetSelectedTab(Button selectedButton)
+    private void UpdateTabColors()
     {
-      localTabButton.image.color =
-        localTabButton == selectedButton
-          ? selectedTabColor
-          : unselectedTabColor;
+      localTabButton.image.color = GetTabColor(0);
+      regionalTabButton.image.color = GetTabColor(1);
+      finalTabButton.image.color = GetTabColor(2);
+    }
 
-      regionalTabButton.image.color =
-        regionalTabButton == selectedButton
-          ? selectedTabColor
-          : unselectedTabColor;
+    private Color GetTabColor(int competitionIndex)
+    {
+      if (gameFlow.CompetitionPending &&
+          gameFlow.CompetitionsWon == competitionIndex)
+      {
+        return ReadyColor;
+      }
 
-      finalTabButton.image.color =
-        finalTabButton == selectedButton
-          ? selectedTabColor
-          : unselectedTabColor;
+      return competitionIndex == selectedCompetitionIndex
+        ? selectedTabColor
+        : unselectedTabColor;
     }
   }
 }

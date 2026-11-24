@@ -50,6 +50,21 @@ namespace IronGrind.Workouts
     [SerializeField] private TMP_Text endDayConfirmationText;
     [SerializeField] private Button confirmEndDayButton;
 
+    [Header("Competition Button")]
+    [SerializeField] private Image competitionButtonImage;
+
+    private Color defaultCompetitionButtonColor;
+    private readonly Color competitionReadyColor =
+      new Color32(220, 55, 55, 255);
+
+    private void Awake()
+    {
+      if (competitionButtonImage != null)
+      {
+        defaultCompetitionButtonColor = competitionButtonImage.color;
+      }
+    }
+
     private void Update()
     {
       strengthText.text = $"Strength: {gameFlow.Strength}";
@@ -62,6 +77,13 @@ namespace IronGrind.Workouts
 
       endDayButton.interactable = gameFlow.CanEndDay;
       UpdateStatusIcons();
+
+      if (competitionButtonImage != null)
+      {
+        competitionButtonImage.color = gameFlow.CompetitionPending
+          ? competitionReadyColor
+          : defaultCompetitionButtonColor;
+      }
     }
 
     private void UpdateStatusIcons()
