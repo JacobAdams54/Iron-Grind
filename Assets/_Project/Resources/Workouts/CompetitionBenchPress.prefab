@@ -390,9 +390,8 @@ MonoBehaviour:
   raisedFrame: {fileID: 21300000, guid: 7be75a31d81c78f45af920ab5506f630, type: 3}
   duration: 20
   basePressesPerRep: 20
-  firstPlacePrize: 50
-  secondPlacePrize: 25
-  menuSceneName: MainMenu
+  firstPlacePrize: 100
+  secondPlacePrize: 70
 --- !u!1 &1894215603377695885
 GameObject:
   m_ObjectHideFlags: 0

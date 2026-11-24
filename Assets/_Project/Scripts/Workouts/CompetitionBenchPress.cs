@@ -2,9 +2,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using IronGrind.Saving;
 using System;
 using System.Collections;
+using IronGrind.Saving;
 
 namespace IronGrind.Workouts
 {
@@ -41,8 +41,8 @@ namespace IronGrind.Workouts
     [Header("Competition")]
     [SerializeField] private float duration = 20f;
     [SerializeField] private int basePressesPerRep = 20;
-    [SerializeField] private int firstPlacePrize = 50;
-    [SerializeField] private int secondPlacePrize = 25;
+    [SerializeField] private int firstPlacePrize = 100;
+    [SerializeField] private int secondPlacePrize = 70;
     [SerializeField] private string menuSceneName = "MainMenu";
 
     private IronGrindInput input;

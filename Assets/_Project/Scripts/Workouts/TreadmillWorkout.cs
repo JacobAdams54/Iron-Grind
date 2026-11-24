@@ -30,7 +30,7 @@ namespace IronGrind.Workouts
         [SerializeField] private float heavySpeed = 1000f;
 
         [SerializeField] private float workoutDuration = 20f;
-        [SerializeField] private float targetReps = 15f;
+        private int targetReps;
 
         [Header("Workout Animation")]
         [SerializeField] private Image workoutAnimationImage;
@@ -85,7 +85,8 @@ namespace IronGrind.Workouts
             StartSelectedWorkout(
                 WorkoutDifficulty.Light,
                 lightSpeed,
-                0f);
+                0f,
+                15);
         }
 
         public void SelectNormal()
@@ -93,7 +94,8 @@ namespace IronGrind.Workouts
             StartSelectedWorkout(
                 WorkoutDifficulty.Normal,
                 normalSpeed,
-                normalSafeZoneShrink);
+                normalSafeZoneShrink,
+                18);
         }
 
         public void SelectHeavy()
@@ -101,13 +103,15 @@ namespace IronGrind.Workouts
             StartSelectedWorkout(
                 WorkoutDifficulty.Heavy,
                 heavySpeed,
-                heavySafeZoneShrink);
+                heavySafeZoneShrink,
+                19);
         }
 
         private void StartSelectedWorkout(
             WorkoutDifficulty difficulty,
             float speed,
-            float shrink)
+            float shrink,
+            int selectedTargetReps)
         {
             if (workoutStarted)
             {
@@ -120,6 +124,7 @@ namespace IronGrind.Workouts
             safeZone.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, startingSafeZoneSize);
             selectedDifficulty = difficulty;
             moveSpeed = speed;
+            targetReps = selectedTargetReps;
 
             timeLeft = workoutDuration;
             reps = 0;

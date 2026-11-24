@@ -1750,23 +1750,23 @@ MonoBehaviour:
       m_Calls: []
   m_text: '
 
-    There are 15 days before the million dollar competition with competitions on the 5th, 10th, and 15th day.
+    There are 9 days before the million dollar competition with competitions on the 3rd, 6th, and 9th day.
 
 
-    5th day = local competiition
+    3rd day = local competiition
 
-    10th day = regional competiition
+    6th day = regional competiition
 
-    15th day = final competiition
+    9th day = final competiition
 
 
-    You start each day with 3 energy that you can then use to do 3 exercises which is the benchpress for strength, treadmill for speed, and the jump rope for an energy increase for that 5 day period.
+    You start each day with 1 energy that you can then use to do 1 exercise which is the benchpress for strength, treadmill for speed, and the jump rope for an energy increase for that 3 day period.
 
 
     Each competition has a recommended speed/strength level, if you are past the recommendation then the competition will be easier and the opposite is also true.
 
 
-    There''re also supplements/upgrades you can purchase to further your gains with the cash gained from winning competitionms.
+    There''re also supplements/upgrades you can purchase to further your gains with the cash gained from winning competitions.
 
 
     Don''t lose any of the competition or else you restart, Goodluck!'
@@ -4729,7 +4729,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: You see a poster for a competition giving tons of money so you decide to train in the gym for the million dollar competition and enter in smaller competitions along the way all in 15 days.
+  m_text: You see a poster for a competition giving tons of money so you decide to train in the gym for the million dollar competition and enter in smaller competitions along the way all in 9 days.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

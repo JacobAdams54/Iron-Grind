@@ -38,9 +38,9 @@ namespace IronGrind.Workouts
         [SerializeField] private Color offTrackCursorColor = Color.red;
 
         [Header("Workout Settings")]
-        [SerializeField] private float workoutDuration = 20f;
-        [SerializeField] private float startHoldDuration = 3f;
-        [SerializeField, Min(1)] private int requiredSuccessfulJumps = 1;
+        [SerializeField] private float workoutDuration = 12f;
+        [SerializeField] private float startHoldDuration = 1f;
+        [SerializeField, Min(1)] private int requiredSuccessfulJumps = 6;
 
         [Header("Orbit Settings")]
         [SerializeField] private float orbitRadius = 32f;

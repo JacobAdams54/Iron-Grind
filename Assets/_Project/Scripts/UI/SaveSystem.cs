@@ -7,7 +7,7 @@ namespace IronGrind.Saving
   [Serializable]
   public class SaveData
   {
-    public const int CurrentVersion = 2;
+    public const int CurrentVersion = 3;
     public int version = CurrentVersion;
 
     public int strength;
@@ -26,6 +26,7 @@ namespace IronGrind.Saving
     public bool caffeineUsed;
     public bool preWorkoutBoughtToday;
     public int spotterCharges;
+    public int workoutsStartedToday;
 
     public int steroidDaysRemaining;
     public int injuryDaysRemaining;
@@ -63,7 +64,9 @@ namespace IronGrind.Saving
         SaveData data = JsonUtility.FromJson<SaveData>(
           File.ReadAllText(FilePath));
 
-        if (data == null || data.version != SaveData.CurrentVersion)
+        if (data == null ||
+            (data.version != 2 &&
+             data.version != SaveData.CurrentVersion))
         {
           return null;
         }

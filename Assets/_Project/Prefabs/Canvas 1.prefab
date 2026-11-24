@@ -157,7 +157,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'RUNNING SHOES: INCREASE TREADMILL GAINS'
+  m_text: 'RUNNING SHOES: INCREASE TREADMILL GAINS
+
+    COST: $30'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
   m_sharedMaterial: {fileID: -8556449559822315876, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
@@ -184,8 +186,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10
-  m_fontSizeBase: 10
+  m_fontSize: 8
+  m_fontSizeBase: 8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1063,7 +1065,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 3
-  cost: 0
+  cost: 30
   purchaseAudioSource: {fileID: 4800742357004488115}
   purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &845065034824653316
@@ -4199,7 +4201,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 1
-  cost: 0
+  cost: 25
   purchaseAudioSource: {fileID: 4800742357004488115}
   purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &2992814391556569210
@@ -5281,7 +5283,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'MYSTERY SUPPLEMENT: +2 STENGTH/SPEED, NOTHING, OR GET SICK'
+  m_text: 'MYSTERY SUPPLEMENT: +6 STENGTH/SPEED, NOTHING, OR GET SICK
+
+    COST: $10'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
   m_sharedMaterial: {fileID: -8556449559822315876, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
@@ -5308,8 +5312,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10
-  m_fontSizeBase: 10
+  m_fontSize: 8
+  m_fontSizeBase: 8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -6033,7 +6037,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 8
-  cost: 0
+  cost: 10
   purchaseAudioSource: {fileID: 4800742357004488115}
   purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &3786641027806677336
@@ -7391,7 +7395,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 2
-  cost: 0
+  cost: 20
   purchaseAudioSource: {fileID: 4800742357004488115}
   purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &4537516214761631831
@@ -7627,7 +7631,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'STEROIDS: INCREASE STRENGTH GAIN, CHANCE OF INJURY'
+  m_text: 'STEROIDS: INCREASE STRENGTH GAIN, CHANCE OF INJURY
+
+    COST: $25'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
   m_sharedMaterial: {fileID: -8556449559822315876, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
@@ -7654,8 +7660,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10
-  m_fontSizeBase: 10
+  m_fontSize: 8
+  m_fontSizeBase: 8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -8018,7 +8024,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 0
-  cost: 0
+  cost: 10
   purchaseAudioSource: {fileID: 4800742357004488115}
   purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &4821039348865385012
@@ -8260,7 +8266,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 6
-  cost: 0
+  cost: 15
   purchaseAudioSource: {fileID: 4800742357004488115}
   purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &4905762916721661083
@@ -8540,7 +8546,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'PROTEIN SHAKE: +1 GAINS TO NEXT WORKOUT '
+  m_text: "PROTEIN SHAKE: +4 GAINS TO NEXT WORKOUT \nCOST: $10 "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
   m_sharedMaterial: {fileID: -8556449559822315876, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
@@ -8567,8 +8573,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12
-  m_fontSizeBase: 12
+  m_fontSize: 8
+  m_fontSizeBase: 8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -9352,7 +9358,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 5
-  cost: 0
+  cost: 100
   purchaseAudioSource: {fileID: 4800742357004488115}
   purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &5274372683440021143
@@ -10072,7 +10078,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'WRIST WRAPS: INCREASE BENCH PRESS GAINS'
+  m_text: 'WRIST WRAPS: INCREASE BENCH PRESS GAINS
+
+    COST: $30'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
   m_sharedMaterial: {fileID: -8556449559822315876, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
@@ -10099,8 +10107,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10
-  m_fontSizeBase: 10
+  m_fontSize: 8
+  m_fontSizeBase: 8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -10968,7 +10976,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.ShopItem
   itemType: 4
-  cost: 0
+  cost: 30
   purchaseAudioSource: {fileID: 4800742357004488115}
   purchaseClip: {fileID: 8300000, guid: ec622f50db371994bbca664f5622347a, type: 3}
 --- !u!1 &6396933994552800934
@@ -12326,7 +12334,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'PRE WORKOUT: +1 ENERGY, ONCE PER DAY'
+  m_text: 'PRE WORKOUT: +1 ENERGY, ONCE PER DAY
+
+    COST: $20'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
   m_sharedMaterial: {fileID: -8556449559822315876, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
@@ -12353,8 +12363,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10
-  m_fontSizeBase: 10
+  m_fontSize: 8
+  m_fontSizeBase: 8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -12500,21 +12510,6 @@ MonoBehaviour:
   startButton: {fileID: 7007476903225895988}
   startHintText: {fileID: 452382467140332770}
   minigameParent: {fileID: 2819105245603589485}
-  localPrizeDescription: '1st: beat 20 hits - 50$
-
-    2nd: beat 16 hits - 25$
-
-    3rd or lower: you''re out'
-  regionalPrizeDescription: '1st Place Prize
-
-    2nd Place Prize
-
-    3rd Place Prize'
-  finalPrizeDescription: '1st Place Prize
-
-    2nd Place Prize
-
-    3rd Place Prize'
   speedRow: {fileID: 7011845308953755471}
   speedValueText: {fileID: 7986071018332254742}
   speedStatusText: {fileID: 5078644058829756394}
@@ -13916,7 +13911,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'CAFFEINE PILL: PERMANENT +1 ENERGY'
+  m_text: 'CAFFEINE PILL: PERMANENT +1 ENERGY
+
+    COST: $100'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
   m_sharedMaterial: {fileID: -8556449559822315876, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
@@ -13943,8 +13940,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10
-  m_fontSizeBase: 10
+  m_fontSize: 8
+  m_fontSizeBase: 8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -14405,7 +14402,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'SPOTTER: GIVES LIGHT REWARDS IF YOU FAIL A HARD EXERCISE'
+  m_text: 'SPOTTER: GIVES LIGHT REWARDS IF YOU FAIL A HARD EXERCISE
+
+    COST: $15'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
   m_sharedMaterial: {fileID: -8556449559822315876, guid: 923740129e8ddfb46b070316ec5e6c8e, type: 2}
@@ -14432,8 +14431,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10
-  m_fontSizeBase: 10
+  m_fontSize: 8
+  m_fontSizeBase: 8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

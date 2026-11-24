@@ -44,9 +44,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9729ccc92649e424d9585f977940797c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.GameFlow
+  gymMusicSource: {fileID: 0}
+  gymMusicClip: {fileID: 8300000, guid: 278adc64a4be2a144978c395371be470, type: 3}
   strength: 1
   speed: 1
   currentDay: 1
-  currentEnergy: 3
-  maximumEnergy: 3
-  workoutEnergyCost: 1
+  currentEnergy: 1
+  maximumEnergy: 1
+  cash: 0
+  competitionsWon: 0
+  steroidInjuryChance: 0.1
+  supplementSickChance: 0.2

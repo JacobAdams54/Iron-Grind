@@ -8,9 +8,20 @@ namespace IronGrind.Workouts
   {
     private const int StatBarMaximum = 100;
 
-    private const int LocalSpeedRecommendation = 30;
-    private const int RegionalStrengthRecommendation = 60;
-    private const int FinalRecommendation = 90;
+    private const int LocalSpeedRecommendation = 25;
+    private const int RegionalStrengthRecommendation = 40;
+    private const int FinalSpeedRecommendation = 60;
+    private const int FinalStrengthRecommendation = 60;
+    private const string LocalPrizeDescription =
+      "1st Place: $60\n2nd Place: $40\n3rd Place or lower: eliminated";
+    private const string RegionalPrizeDescription =
+      "1st Place: $100\n2nd Place: $70\n3rd Place or lower: eliminated";
+    private const string FinalPrizeDescription =
+      "1st Place: $1,000,000 and campaign win\n" +
+      "2nd Place or lower: loss, $0; retry Final block";
+    private static readonly Color ReadyColor =
+      new Color32(220, 55, 55, 255);
+
     private int selectedCompetitionIndex;
     private GameObject finalTreadmillPrefab;
 
@@ -33,22 +44,6 @@ namespace IronGrind.Workouts
     [SerializeField] private Button startButton;
     [SerializeField] private TMP_Text startHintText;      // optional
     [SerializeField] private Transform minigameParent;    // drag Canvas 1 here
-
-    [Header("Prize Descriptions")]
-    [TextArea(2, 4)]
-    [SerializeField]
-    private string localPrizeDescription =
-      "1st Place Prize\n2nd Place Prize\n3rd Place Prize";
-
-    [TextArea(2, 4)]
-    [SerializeField]
-    private string regionalPrizeDescription =
-      "1st Place Prize\n2nd Place Prize\n3rd Place Prize";
-
-    [TextArea(2, 4)]
-    [SerializeField]
-    private string finalPrizeDescription =
-      "1st Place Prize\n2nd Place Prize\n3rd Place Prize";
 
     [Header("Speed Preparation")]
     [SerializeField] private GameObject speedRow;
@@ -89,6 +84,16 @@ namespace IronGrind.Workouts
       startButton.onClick.AddListener(StartCompetition);
     }
 
+    private void Update()
+    {
+      if (gameFlow == null)
+      {
+        return;
+      }
+
+      UpdateTabColors();
+    }
+
     public void Open()
     {
       competitionOverlay.SetActive(true);
@@ -107,7 +112,7 @@ namespace IronGrind.Workouts
       selectedCompetitionIndex = 0;
       competitionTitleText.text = "LOCAL COMPETITION";
       focusText.text = "SPEED FOCUSED";
-      descriptionText.text = localPrizeDescription;
+      descriptionText.text = LocalPrizeDescription;
 
       speedRow.SetActive(true);
       strengthRow.SetActive(false);
@@ -122,7 +127,7 @@ namespace IronGrind.Workouts
         speedFill,
         speedRecommendedMarker);
 
-      SetSelectedTab(localTabButton);
+      UpdateTabColors();
       RefreshStartButton(0);
     }
 
@@ -131,7 +136,7 @@ namespace IronGrind.Workouts
       selectedCompetitionIndex = 1;
       competitionTitleText.text = "REGIONAL COMPETITION";
       focusText.text = "STRENGTH FOCUSED";
-      descriptionText.text = regionalPrizeDescription;
+      descriptionText.text = RegionalPrizeDescription;
 
       speedRow.SetActive(false);
       strengthRow.SetActive(true);
@@ -146,7 +151,7 @@ namespace IronGrind.Workouts
         strengthFill,
         strengthRecommendedMarker);
 
-      SetSelectedTab(regionalTabButton);
+      UpdateTabColors();
       RefreshStartButton(1);
     }
 
@@ -155,7 +160,7 @@ namespace IronGrind.Workouts
       selectedCompetitionIndex = 2;
       competitionTitleText.text = "FINAL COMPETITION";
       focusText.text = "STRENGTH AND SPEED";
-      descriptionText.text = finalPrizeDescription;
+      descriptionText.text = FinalPrizeDescription;
 
       speedRow.SetActive(true);
       strengthRow.SetActive(true);
@@ -163,7 +168,7 @@ namespace IronGrind.Workouts
       UpdatePreparationRow(
         "SPEED",
         gameFlow.Speed,
-        FinalRecommendation,
+        FinalSpeedRecommendation,
         speedValueText,
         speedStatusText,
         speedRecommendedText,
@@ -173,14 +178,14 @@ namespace IronGrind.Workouts
       UpdatePreparationRow(
         "STRENGTH",
         gameFlow.Strength,
-        FinalRecommendation,
+        FinalStrengthRecommendation,
         strengthValueText,
         strengthStatusText,
         strengthRecommendedText,
         strengthFill,
         strengthRecommendedMarker);
 
-      SetSelectedTab(finalTabButton);
+      UpdateTabColors();
       RefreshStartButton(2);
     }
 
@@ -208,9 +213,9 @@ namespace IronGrind.Workouts
         startHintText.text =
           $"Opens on day {gameFlow.NextCompetitionDay}.";
       }
-      else if (!gameFlow.CanEndDay)
+      else if (gameFlow.HasActiveWorkout)
       {
-        startHintText.text = "Use up all your Energy first.";
+        startHintText.text = "Finish the active workout first.";
       }
       else
       {
@@ -273,7 +278,7 @@ namespace IronGrind.Workouts
       else
       {
         competition.GetComponent<CompetitionBenchPress>()
-          .Begin(gameFlow, FinalRecommendation, StartFinalTreadmill);
+          .Begin(gameFlow, FinalStrengthRecommendation, StartFinalTreadmill);
       }
     }
 
@@ -282,7 +287,7 @@ namespace IronGrind.Workouts
       GameObject treadmill = Instantiate(finalTreadmillPrefab, minigameParent, false);
       treadmill.transform.SetAsLastSibling();
       treadmill.GetComponent<CompetitionTreadmill>()
-        .Begin(gameFlow, FinalRecommendation, benchPlace);
+        .Begin(gameFlow, FinalSpeedRecommendation, benchPlace);
     }
 
     private void UpdatePreparationRow(
@@ -338,22 +343,24 @@ namespace IronGrind.Workouts
           recommendedMarker.anchoredPosition.y);
     }
 
-    private void SetSelectedTab(Button selectedButton)
+    private void UpdateTabColors()
     {
-      localTabButton.image.color =
-        localTabButton == selectedButton
-          ? selectedTabColor
-          : unselectedTabColor;
+      localTabButton.image.color = GetTabColor(0);
+      regionalTabButton.image.color = GetTabColor(1);
+      finalTabButton.image.color = GetTabColor(2);
+    }
 
-      regionalTabButton.image.color =
-        regionalTabButton == selectedButton
-          ? selectedTabColor
-          : unselectedTabColor;
+    private Color GetTabColor(int competitionIndex)
+    {
+      if (gameFlow.CompetitionPending &&
+          gameFlow.CompetitionsWon == competitionIndex)
+      {
+        return ReadyColor;
+      }
 
-      finalTabButton.image.color =
-        finalTabButton == selectedButton
-          ? selectedTabColor
-          : unselectedTabColor;
+      return competitionIndex == selectedCompetitionIndex
+        ? selectedTabColor
+        : unselectedTabColor;
     }
   }
 }

@@ -2,8 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using IronGrind.Saving;
 using System.Collections;
+using IronGrind.Saving;
 
 namespace IronGrind.Workouts
 {
@@ -43,8 +43,8 @@ namespace IronGrind.Workouts
 
     [Header("Competition")]
     [SerializeField] private float duration = 15f;
-    [SerializeField] private int firstPlacePrize = 50;
-    [SerializeField] private int secondPlacePrize = 25;
+    [SerializeField] private int firstPlacePrize = 60;
+    [SerializeField] private int secondPlacePrize = 40;
     [SerializeField] private string menuSceneName = "MainMenu";
 
     private GameFlow gameFlow;
@@ -238,8 +238,6 @@ namespace IronGrind.Workouts
       }
       else
       {
-        // A loss is final the moment it happens, even if the player
-        // closes the game before pressing Restart.
         SaveSystem.Delete();
         PlayCompetitionClip(competitionLossClip);
 
@@ -294,7 +292,7 @@ namespace IronGrind.Workouts
         return;
       }
 
-      won = place <= 2;
+      won = place == 1;
       AudioClip finalClip = won
         ? (finalVictoryClip != null ? finalVictoryClip : competitionWinClip)
         : competitionLossClip;
@@ -310,7 +308,9 @@ namespace IronGrind.Workouts
       if (resultsSummaryText != null)
       {
         int resultPrize = won ? prize : 0;
+        string outcome = won ? "FINAL VICTORY!" : "FINAL LOSS";
         resultsSummaryText.text =
+          $"{outcome}\n" +
           $"YOU PLACED {PlaceName(place).ToUpperInvariant()}\n" +
           $"YOU: {benchScores[0]} REPS / {finalTreadmillScores[0]} HITS\n" +
           $"PRIZE: ${resultPrize:N0}";

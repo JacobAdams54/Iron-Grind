@@ -32,7 +32,7 @@ namespace IronGrind.Workouts
 
         [Header("Workout Settings")]
         [SerializeField] private float workoutDuration = 20f;
-        [SerializeField] private int targetReps = 2;
+        private int targetReps;
 
         [Header("Workout Animation")]
         [SerializeField] private Image workoutAnimationImage;
@@ -92,22 +92,23 @@ namespace IronGrind.Workouts
 
         public void SelectLight()
         {
-            StartSelectedWorkout(WorkoutDifficulty.Light, 10);
+            StartSelectedWorkout(WorkoutDifficulty.Light, 10, 8);
         }
 
         public void SelectNormal()
         {
-            StartSelectedWorkout(WorkoutDifficulty.Normal, 20);
+            StartSelectedWorkout(WorkoutDifficulty.Normal, 20, 5);
         }
 
         public void SelectHeavy()
         {
-            StartSelectedWorkout(WorkoutDifficulty.Heavy, 40);
+            StartSelectedWorkout(WorkoutDifficulty.Heavy, 40, 4);
         }
 
         private void StartSelectedWorkout(
           WorkoutDifficulty difficulty,
-          int requiredPresses)
+          int requiredPresses,
+          int selectedTargetReps)
         {
             if (workoutStarted)
             {
@@ -119,6 +120,7 @@ namespace IronGrind.Workouts
 
             selectedDifficulty = difficulty;
             requiredPressesPerRep = requiredPresses;
+            targetReps = selectedTargetReps;
 
             timeRemaining = workoutDuration;
             reps = 0;
