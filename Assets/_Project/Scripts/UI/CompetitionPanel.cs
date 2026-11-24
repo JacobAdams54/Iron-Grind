@@ -12,6 +12,14 @@ namespace IronGrind.Workouts
     private const int RegionalStrengthRecommendation = 40;
     private const int FinalSpeedRecommendation = 60;
     private const int FinalStrengthRecommendation = 60;
+    private const string LocalPrizeDescription =
+      "1st Place: $60\n2nd Place: $40\n3rd Place or lower: eliminated";
+    private const string RegionalPrizeDescription =
+      "1st Place: $100\n2nd Place: $70\n3rd Place or lower: eliminated";
+    private const string FinalPrizeDescription =
+      "1st Place: $1,000,000 and campaign win\n" +
+      "2nd Place or lower: loss, $0; retry Final block";
+
     private int selectedCompetitionIndex;
     private GameObject finalTreadmillPrefab;
 
@@ -34,22 +42,6 @@ namespace IronGrind.Workouts
     [SerializeField] private Button startButton;
     [SerializeField] private TMP_Text startHintText;      // optional
     [SerializeField] private Transform minigameParent;    // drag Canvas 1 here
-
-    [Header("Prize Descriptions")]
-    [TextArea(2, 4)]
-    [SerializeField]
-    private string localPrizeDescription =
-      "1st Place: $60\n2nd Place: $40\n3rd Place or lower: no prize";
-
-    [TextArea(2, 4)]
-    [SerializeField]
-    private string regionalPrizeDescription =
-      "1st Place: $100\n2nd Place: $70\n3rd Place or lower: no prize";
-
-    [TextArea(2, 4)]
-    [SerializeField]
-    private string finalPrizeDescription =
-      "1st Place: $1,000,000\n2nd Place or lower: no prize; retry block";
 
     [Header("Speed Preparation")]
     [SerializeField] private GameObject speedRow;
@@ -108,7 +100,7 @@ namespace IronGrind.Workouts
       selectedCompetitionIndex = 0;
       competitionTitleText.text = "LOCAL COMPETITION";
       focusText.text = "SPEED FOCUSED";
-      descriptionText.text = localPrizeDescription;
+      descriptionText.text = LocalPrizeDescription;
 
       speedRow.SetActive(true);
       strengthRow.SetActive(false);
@@ -132,7 +124,7 @@ namespace IronGrind.Workouts
       selectedCompetitionIndex = 1;
       competitionTitleText.text = "REGIONAL COMPETITION";
       focusText.text = "STRENGTH FOCUSED";
-      descriptionText.text = regionalPrizeDescription;
+      descriptionText.text = RegionalPrizeDescription;
 
       speedRow.SetActive(false);
       strengthRow.SetActive(true);
@@ -156,7 +148,7 @@ namespace IronGrind.Workouts
       selectedCompetitionIndex = 2;
       competitionTitleText.text = "FINAL COMPETITION";
       focusText.text = "STRENGTH AND SPEED";
-      descriptionText.text = finalPrizeDescription;
+      descriptionText.text = FinalPrizeDescription;
 
       speedRow.SetActive(true);
       strengthRow.SetActive(true);

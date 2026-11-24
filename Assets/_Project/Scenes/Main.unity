@@ -580,6 +580,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 327084866166486675, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSize
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 327084866166486675, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1527405411086730120, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSize
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1527405411086730120, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1666456265992430710, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSize
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1666456265992430710, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2601093335924754244, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: gameFlow
       value: 
@@ -668,6 +692,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4131948148794836253, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSize
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4131948148794836253, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4191654261584960245, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSize
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4191654261584960245, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4933232417111217586, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: gameFlow
       value: 
@@ -676,6 +716,30 @@ PrefabInstance:
       propertyPath: gameFlow
       value: 
       objectReference: {fileID: 1992403385}
+    - target: {fileID: 5177609015273453873, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSize
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5177609015273453873, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6737196254506977402, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSize
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6737196254506977402, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8563540087313370868, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSize
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8563540087313370868, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -56,9 +56,7 @@ namespace IronGrind.Workouts
       speedText.text = $"Speed: {gameFlow.Speed}";
       dayText.text = $"Day {gameFlow.CurrentDay}";
       energyText.text =
-        $"Energy: {gameFlow.CurrentEnergy}/{gameFlow.MaximumEnergy} | " +
-        $"Workouts: {gameFlow.WorkoutsStartedToday}/" +
-        $"{gameFlow.MaximumWorkoutsPerDayCount}";
+        $"Energy: {gameFlow.CurrentEnergy}/{gameFlow.MaximumEnergy}";
 
       moneyText.text = $"Cash: {gameFlow.Cash}";
 
