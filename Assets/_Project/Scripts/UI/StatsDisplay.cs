@@ -56,11 +56,13 @@ namespace IronGrind.Workouts
       speedText.text = $"Speed: {gameFlow.Speed}";
       dayText.text = $"Day {gameFlow.CurrentDay}";
       energyText.text =
-        $"Energy: {gameFlow.CurrentEnergy}/{gameFlow.MaximumEnergy}";
+        $"Energy: {gameFlow.CurrentEnergy}/{gameFlow.MaximumEnergy} | " +
+        $"Workouts: {gameFlow.WorkoutsStartedToday}/" +
+        $"{gameFlow.MaximumWorkoutsPerDayCount}";
 
       moneyText.text = $"Cash: {gameFlow.Cash}";
 
-      endDayButton.interactable = !gameFlow.HasActiveWorkout;
+      endDayButton.interactable = gameFlow.CanEndDay;
       UpdateStatusIcons();
     }
 
@@ -70,12 +72,12 @@ namespace IronGrind.Workouts
         proteinShakeIcon,
         gameFlow.ProteinBonus > 0,
         $"Protein Shake\n" +
-        $"+{gameFlow.ProteinBonus} gain on next workout.");
+        $"+{gameFlow.ProteinBonus} gain on next rewarded workout.");
 
       SetStatusIcon(
         preWorkoutIcon,
         gameFlow.PreWorkoutActive,
-        "Pre-Workout\n+1 maximum Energy today.");
+        "Pre-Workout\n+1 Energy today.");
 
       SetStatusIcon(
         steroidsIcon,
@@ -91,12 +93,12 @@ namespace IronGrind.Workouts
       SetStatusIcon(
         wristWrapsIcon,
         gameFlow.HasWristWraps,
-        "Wrist Wraps\n+1 Bench Press Strength permanently.");
+        "Wrist Wraps\n+2 Strength per rewarded bench workout.");
 
       SetStatusIcon(
         runningShoesIcon,
         gameFlow.HasRunningShoes,
-        "Running Shoes\n+1 Treadmill Speed permanently.");
+        "Running Shoes\n+2 Speed per rewarded treadmill workout.");
 
       SetStatusIcon(
         caffeineIcon,
@@ -106,7 +108,7 @@ namespace IronGrind.Workouts
       string jumpRopeDescription =
         gameFlow.JumpRopeBonusStatus == "Pending"
           ? "Jump Rope Bonus\n+1 maximum Energy starting tomorrow."
-          : "Jump Rope Bonus\n+1 maximum Energy for the rest of the week.";
+          : "Jump Rope Bonus\n+1 maximum Energy for the rest of this block.";
 
       SetStatusIcon(
         jumpRopeBonusIcon,
@@ -131,17 +133,6 @@ namespace IronGrind.Workouts
     {
       endDayConfirmationPanel.SetActive(true);
 
-      if (!gameFlow.CanEndDay)
-      {
-        endDayConfirmationText.text =
-          $"You still have {gameFlow.CurrentEnergy} " +
-          $"Energy remaining.\n" +
-          "Spend it before ending the day.";
-
-        confirmEndDayButton.interactable = false;
-        return;
-      }
-
       if (gameFlow.CompetitionPending)
       {
         endDayConfirmationText.text =
@@ -153,10 +144,18 @@ namespace IronGrind.Workouts
         return;
       }
 
+      if (!gameFlow.CanEndDay)
+      {
+        endDayConfirmationText.text =
+          "Finish the active workout before ending the day.";
+        confirmEndDayButton.interactable = false;
+        return;
+      }
+
       endDayConfirmationText.text =
         gameFlow.IsInjured || gameFlow.IsSick
           ? "End this rest day?"
-          : "Are you sure you want to end the day?";
+          : $"End the day with {gameFlow.CurrentEnergy} Energy unused?";
 
       confirmEndDayButton.interactable = true;
     }

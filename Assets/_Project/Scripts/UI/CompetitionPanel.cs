@@ -8,9 +8,10 @@ namespace IronGrind.Workouts
   {
     private const int StatBarMaximum = 100;
 
-    private const int LocalSpeedRecommendation = 30;
-    private const int RegionalStrengthRecommendation = 60;
-    private const int FinalRecommendation = 90;
+    private const int LocalSpeedRecommendation = 25;
+    private const int RegionalStrengthRecommendation = 40;
+    private const int FinalSpeedRecommendation = 60;
+    private const int FinalStrengthRecommendation = 60;
     private int selectedCompetitionIndex;
     private GameObject finalTreadmillPrefab;
 
@@ -38,17 +39,17 @@ namespace IronGrind.Workouts
     [TextArea(2, 4)]
     [SerializeField]
     private string localPrizeDescription =
-      "1st Place Prize\n2nd Place Prize\n3rd Place Prize";
+      "1st Place: $60\n2nd Place: $40\n3rd Place or lower: no prize";
 
     [TextArea(2, 4)]
     [SerializeField]
     private string regionalPrizeDescription =
-      "1st Place Prize\n2nd Place Prize\n3rd Place Prize";
+      "1st Place: $100\n2nd Place: $70\n3rd Place or lower: no prize";
 
     [TextArea(2, 4)]
     [SerializeField]
     private string finalPrizeDescription =
-      "1st Place Prize\n2nd Place Prize\n3rd Place Prize";
+      "1st Place: $1,000,000\n2nd Place or lower: no prize; retry block";
 
     [Header("Speed Preparation")]
     [SerializeField] private GameObject speedRow;
@@ -163,7 +164,7 @@ namespace IronGrind.Workouts
       UpdatePreparationRow(
         "SPEED",
         gameFlow.Speed,
-        FinalRecommendation,
+        FinalSpeedRecommendation,
         speedValueText,
         speedStatusText,
         speedRecommendedText,
@@ -173,7 +174,7 @@ namespace IronGrind.Workouts
       UpdatePreparationRow(
         "STRENGTH",
         gameFlow.Strength,
-        FinalRecommendation,
+        FinalStrengthRecommendation,
         strengthValueText,
         strengthStatusText,
         strengthRecommendedText,
@@ -208,9 +209,9 @@ namespace IronGrind.Workouts
         startHintText.text =
           $"Opens on day {gameFlow.NextCompetitionDay}.";
       }
-      else if (!gameFlow.CanEndDay)
+      else if (gameFlow.HasActiveWorkout)
       {
-        startHintText.text = "Use up all your Energy first.";
+        startHintText.text = "Finish the active workout first.";
       }
       else
       {
@@ -273,7 +274,7 @@ namespace IronGrind.Workouts
       else
       {
         competition.GetComponent<CompetitionBenchPress>()
-          .Begin(gameFlow, FinalRecommendation, StartFinalTreadmill);
+          .Begin(gameFlow, FinalStrengthRecommendation, StartFinalTreadmill);
       }
     }
 
@@ -282,7 +283,7 @@ namespace IronGrind.Workouts
       GameObject treadmill = Instantiate(finalTreadmillPrefab, minigameParent, false);
       treadmill.transform.SetAsLastSibling();
       treadmill.GetComponent<CompetitionTreadmill>()
-        .Begin(gameFlow, FinalRecommendation, benchPlace);
+        .Begin(gameFlow, FinalSpeedRecommendation, benchPlace);
     }
 
     private void UpdatePreparationRow(

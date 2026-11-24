@@ -332,9 +332,8 @@ MonoBehaviour:
   easiestDifficulty: 0.7
   hardestDifficulty: 1.6
   duration: 15
-  firstPlacePrize: 50
-  secondPlacePrize: 25
-  menuSceneName: MainMenu
+  firstPlacePrize: 60
+  secondPlacePrize: 40
 --- !u!1 &1895053088258052779
 GameObject:
   m_ObjectHideFlags: 0

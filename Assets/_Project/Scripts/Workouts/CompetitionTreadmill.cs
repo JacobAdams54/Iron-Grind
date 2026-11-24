@@ -2,7 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using IronGrind.Saving;
 using System.Collections;
 
 namespace IronGrind.Workouts
@@ -43,9 +42,8 @@ namespace IronGrind.Workouts
 
     [Header("Competition")]
     [SerializeField] private float duration = 15f;
-    [SerializeField] private int firstPlacePrize = 50;
-    [SerializeField] private int secondPlacePrize = 25;
-    [SerializeField] private string menuSceneName = "MainMenu";
+    [SerializeField] private int firstPlacePrize = 60;
+    [SerializeField] private int secondPlacePrize = 40;
 
     private GameFlow gameFlow;
     private Vector3 targetPosition;
@@ -238,9 +236,7 @@ namespace IronGrind.Workouts
       }
       else
       {
-        // A loss is final the moment it happens, even if the player
-        // closes the game before pressing Restart.
-        SaveSystem.Delete();
+        gameFlow.LoseCompetition();
         PlayCompetitionClip(competitionLossClip);
 
         if (standingsText != null)
@@ -255,7 +251,7 @@ namespace IronGrind.Workouts
             "PRIZE: $0";
         }
 
-        returnButtonText.text = "RESTART";
+        returnButtonText.text = "RETRY BLOCK";
       }
 
       returnButton.SetActive(true);
@@ -294,7 +290,7 @@ namespace IronGrind.Workouts
         return;
       }
 
-      won = place <= 2;
+      won = place == 1;
       AudioClip finalClip = won
         ? (finalVictoryClip != null ? finalVictoryClip : competitionWinClip)
         : competitionLossClip;
@@ -310,13 +306,15 @@ namespace IronGrind.Workouts
       if (resultsSummaryText != null)
       {
         int resultPrize = won ? prize : 0;
+        string outcome = won ? "FINAL VICTORY!" : "FINAL LOSS - RETRY THE BLOCK";
         resultsSummaryText.text =
+          $"{outcome}\n" +
           $"YOU PLACED {PlaceName(place).ToUpperInvariant()}\n" +
           $"YOU: {benchScores[0]} REPS / {finalTreadmillScores[0]} HITS\n" +
           $"PRIZE: ${resultPrize:N0}";
       }
 
-      returnButtonText.text = won ? "CONTINUE" : "RESTART";
+      returnButtonText.text = won ? "CONTINUE" : "RETRY BLOCK";
       returnButton.SetActive(true);
       if (resultsPanel != null) resultsPanel.SetActive(true);
     }
@@ -398,7 +396,7 @@ namespace IronGrind.Workouts
       }
     }
 
-    private IEnumerator RestartAfterLossSound()
+    private IEnumerator RetryAfterLossSound()
     {
       float delay = competitionLossClip == null
         ? 0f
@@ -409,7 +407,7 @@ namespace IronGrind.Workouts
         yield return new WaitForSeconds(delay);
       }
 
-      SceneManager.LoadScene(menuSceneName);
+      SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private IEnumerator DestroyAfterWinSound()
@@ -440,8 +438,7 @@ namespace IronGrind.Workouts
         return;
       }
 
-      SaveSystem.Delete();
-      StartCoroutine(RestartAfterLossSound());
+      StartCoroutine(RetryAfterLossSound());
     }
   }
 }

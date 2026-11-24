@@ -15,8 +15,8 @@ namespace IronGrind.Workouts
 
     [SerializeField] private int currentDay = 1;
 
-    [SerializeField] private int currentEnergy = 3;
-    [SerializeField] private int maximumEnergy = 3;
+    [SerializeField] private int currentEnergy = 1;
+    [SerializeField] private int maximumEnergy = 1;
 
     [SerializeField] private int cash = 0;
 
@@ -24,12 +24,12 @@ namespace IronGrind.Workouts
     [SerializeField] private int competitionsWon = 0;
 
     // Chance (0 to 1) of getting injured each day steroids are active.
-    [SerializeField] private float steroidInjuryChance = 0.15f;
+    [SerializeField] private float steroidInjuryChance = 0.1f;
 
     // Chance (0 to 1) that a Mystery Supplement makes you sick.
-    [SerializeField] private float supplementSickChance = 0.25f;
+    [SerializeField] private float supplementSickChance = 0.2f;
 
-    // Jump Rope weekly bonus
+    // Jump Rope bonus for the current three-day block
     private bool jumpRopeBonusEarnedThisWeek;
     private bool jumpRopeBonusActive;
 
@@ -40,6 +40,7 @@ namespace IronGrind.Workouts
     private bool caffeineUsed;
     private bool preWorkoutBoughtToday;
     private int spotterCharges;
+    private int workoutsStartedToday;
 
     // Steroids and injury state
     private int steroidDaysRemaining;
@@ -51,11 +52,12 @@ namespace IronGrind.Workouts
 
     // Competition state
     private bool competitionRunning;
-    private const int DaysPerCompetition = 5;
+    private const int DaysPerCompetition = 3;
     private const int TotalCompetitions = 3;
     private const int FinalFirstPlacePrize = 1000000;
-    private const int FinalSecondPlacePrize = 500000;
+    private const int MaximumWorkoutsPerDay = 3;
     private bool finalResultApplied;
+    private CampaignSnapshot blockCheckpoint;
     private readonly int[] finalBenchScores = new int[4];
     private readonly int[] finalBenchPoints = new int[4];
     private readonly int[] finalTreadmillScores = new int[4];
@@ -74,6 +76,8 @@ namespace IronGrind.Workouts
       (preWorkoutBoughtToday ? 1 : 0);
 
     public int Cash => cash;
+    public int WorkoutsStartedToday => workoutsStartedToday;
+    public int MaximumWorkoutsPerDayCount => MaximumWorkoutsPerDay;
 
     // Active consumables
     public int ProteinBonus => proteinBonus;
@@ -132,7 +136,9 @@ namespace IronGrind.Workouts
 
     public bool CanEndDay =>
       !HasActiveWorkout &&
-      (currentEnergy == 0 || IsInjured || IsSick);
+      !competitionRunning &&
+      !CompetitionPending &&
+      !GameWon;
 
     public int CompetitionsWon => competitionsWon;
     public bool GameWon => competitionsWon >= TotalCompetitions;
@@ -150,7 +156,7 @@ namespace IronGrind.Workouts
 
     // The player has finished the day's training and can compete.
     public bool CompetitionAvailable =>
-      CompetitionPending && CanEndDay && !competitionRunning;
+      CompetitionPending && !HasActiveWorkout && !competitionRunning;
 
     public int GetWorkoutEnergyCost(ExerciseType exercise)
     {
@@ -161,7 +167,7 @@ namespace IronGrind.Workouts
           return 1;
 
         case ExerciseType.JumpRope:
-          return 2;
+          return 1;
 
         default:
           throw new ArgumentOutOfRangeException(
@@ -171,7 +177,12 @@ namespace IronGrind.Workouts
 
     public bool CanStartWorkout(ExerciseType exercise)
     {
-      if (HasActiveWorkout || competitionRunning)
+      if (GameWon || HasActiveWorkout || competitionRunning)
+      {
+        return false;
+      }
+
+      if (workoutsStartedToday >= MaximumWorkoutsPerDay)
       {
         return false;
       }
@@ -201,12 +212,12 @@ namespace IronGrind.Workouts
       int energyCost = GetWorkoutEnergyCost(exercise);
 
       currentEnergy -= energyCost;
+      activeAttemptId = Guid.NewGuid();
+      activeExercise = exercise;
+      workoutsStartedToday++;
 
       // Save right away so quitting mid-workout can't refund the Energy.
       SaveGame();
-
-      activeAttemptId = Guid.NewGuid();
-      activeExercise = exercise;
 
       LastStrengthGain = 0;
       LastSpeedGain = 0;
@@ -303,7 +314,7 @@ namespace IronGrind.Workouts
         return;
       }
 
-      // First success this week: normal bonus.
+      // First success this block earns the one-time bonus.
       if (!jumpRopeBonusEarnedThisWeek)
       {
         jumpRopeBonusEarnedThisWeek = true;
@@ -349,13 +360,13 @@ namespace IronGrind.Workouts
       switch (difficulty)
       {
         case WorkoutDifficulty.Light:
-          return succeeded ? 3 : 2;
+          return succeeded ? 6 : 2;
 
         case WorkoutDifficulty.Normal:
-          return succeeded ? 4 : 1;
+          return succeeded ? 10 : 2;
 
         case WorkoutDifficulty.Heavy:
-          return succeeded ? 8 : 0;
+          return succeeded ? 14 : 0;
 
         default:
           return 0;
@@ -369,13 +380,13 @@ namespace IronGrind.Workouts
       switch (difficulty)
       {
         case WorkoutDifficulty.Light:
-          return succeeded ? 3 : 2;
+          return succeeded ? 6 : 2;
 
         case WorkoutDifficulty.Normal:
-          return succeeded ? 4 : 1;
+          return succeeded ? 10 : 2;
 
         case WorkoutDifficulty.Heavy:
-          return succeeded ? 8 : 0;
+          return succeeded ? 14 : 0;
 
         default:
           return 0;
@@ -395,12 +406,12 @@ namespace IronGrind.Workouts
 
       if (isStrength && hasWristWraps)
       {
-        gain += 1;
+        gain += 2;
       }
 
       if (!isStrength && hasRunningShoes)
       {
-        gain += 1;
+        gain += 2;
       }
 
       if (isStrength && SteroidsActive)
@@ -408,7 +419,7 @@ namespace IronGrind.Workouts
         gain *= 1.5f;
       }
 
-      // Protein shake: +1 to the next workout only.
+      // Protein shake: +4 to the next rewarded workout only.
       gain += proteinBonus;
       proteinBonus = 0;
 
@@ -431,13 +442,13 @@ namespace IronGrind.Workouts
       switch (UnityEngine.Random.Range(0, 3))
       {
         case 0:
-          strength += 2;
-          LastShopMessage = "Mystery Supplement: +2 Strength!";
+          strength += 6;
+          LastShopMessage = "Mystery Supplement: +6 Strength!";
           break;
 
         case 1:
-          speed += 2;
-          LastShopMessage = "Mystery Supplement: +2 Speed!";
+          speed += 6;
+          LastShopMessage = "Mystery Supplement: +6 Speed!";
           break;
 
         default:
@@ -460,7 +471,8 @@ namespace IronGrind.Workouts
           return !hasRunningShoes;
 
         case ShopItemType.PreWorkout:
-          return !preWorkoutBoughtToday;
+          return !preWorkoutBoughtToday &&
+            workoutsStartedToday < MaximumWorkoutsPerDay;
 
         case ShopItemType.CaffeinePill:
           return !caffeineUsed;
@@ -480,6 +492,7 @@ namespace IronGrind.Workouts
     {
       return !HasActiveWorkout &&
         !competitionRunning &&
+        !GameWon &&
         cost >= 0 &&
         cash >= cost &&
         CanBuy(item);
@@ -498,11 +511,11 @@ namespace IronGrind.Workouts
       switch (item)
       {
         case ShopItemType.ProteinShake:
-          proteinBonus += 1;
+          proteinBonus += 4;
           break;
 
         case ShopItemType.Steroids:
-          steroidDaysRemaining = 3;
+          steroidDaysRemaining = 2;
           break;
 
         case ShopItemType.PreWorkout:
@@ -565,11 +578,21 @@ namespace IronGrind.Workouts
       finalResultApplied = false;
       ClearFinalResults();
 
-      // Quitting mid-competition counts as a loss.
-      // Winning saves the game again.
-      SaveSystem.Delete();
+      SaveGame();
 
       return true;
+    }
+
+    public void LoseCompetition()
+    {
+      if (!competitionRunning)
+      {
+        return;
+      }
+
+      competitionRunning = false;
+      RestoreBlockCheckpoint();
+      SaveGame();
     }
 
     private void ClearFinalResults()
@@ -696,17 +719,14 @@ namespace IronGrind.Workouts
 
       finalResultApplied = true;
 
-      if (playerPlace <= 2)
+      if (playerPlace == 1)
       {
-        prize = playerPlace == 1
-          ? FinalFirstPlacePrize
-          : FinalSecondPlacePrize;
+        prize = FinalFirstPlacePrize;
         WinCompetition(prize);
       }
       else
       {
-        // Keep activities blocked until Restart returns to the menu.
-        SaveSystem.Delete();
+        LoseCompetition();
       }
 
       return playerPlace;
@@ -733,6 +753,12 @@ namespace IronGrind.Workouts
 
       if (data == null)
       {
+        if (!SaveSystem.Exists())
+        {
+          blockCheckpoint = CaptureCurrentState();
+          SaveGame();
+        }
+
         return;
       }
 
@@ -752,6 +778,7 @@ namespace IronGrind.Workouts
       caffeineUsed = data.caffeineUsed;
       preWorkoutBoughtToday = data.preWorkoutBoughtToday;
       spotterCharges = data.spotterCharges;
+      workoutsStartedToday = data.workoutsStartedToday;
 
       steroidDaysRemaining = data.steroidDaysRemaining;
       injuryDaysRemaining = data.injuryDaysRemaining;
@@ -760,10 +787,36 @@ namespace IronGrind.Workouts
       sickDaysRemaining = data.sickDaysRemaining;
 
       competitionsWon = data.competitionsWon;
+
+      bool needsSave =
+        data.version != SaveData.CurrentVersion ||
+        data.blockCheckpoint == null ||
+        data.competitionInProgress;
+
+      blockCheckpoint = data.blockCheckpoint;
+      if (blockCheckpoint == null)
+      {
+        blockCheckpoint = CaptureCurrentState();
+      }
+
+      if (data.competitionInProgress)
+      {
+        RestoreBlockCheckpoint();
+      }
+
+      if (needsSave)
+      {
+        SaveGame();
+      }
     }
 
     public void SaveGame()
     {
+      if (blockCheckpoint == null)
+      {
+        blockCheckpoint = CaptureCurrentState();
+      }
+
       SaveSystem.Save(new SaveData
       {
         strength = strength,
@@ -782,6 +835,41 @@ namespace IronGrind.Workouts
         caffeineUsed = caffeineUsed,
         preWorkoutBoughtToday = preWorkoutBoughtToday,
         spotterCharges = spotterCharges,
+        workoutsStartedToday = workoutsStartedToday,
+
+        steroidDaysRemaining = steroidDaysRemaining,
+        injuryDaysRemaining = injuryDaysRemaining,
+
+        sickTomorrow = sickTomorrow,
+        sickDaysRemaining = sickDaysRemaining,
+
+        competitionsWon = competitionsWon,
+        competitionInProgress = competitionRunning,
+        blockCheckpoint = blockCheckpoint
+      });
+    }
+
+    private CampaignSnapshot CaptureCurrentState()
+    {
+      return new CampaignSnapshot
+      {
+        strength = strength,
+        speed = speed,
+        currentDay = currentDay,
+        currentEnergy = currentEnergy,
+        maximumEnergy = maximumEnergy,
+        cash = cash,
+
+        jumpRopeBonusEarnedThisWeek = jumpRopeBonusEarnedThisWeek,
+        jumpRopeBonusActive = jumpRopeBonusActive,
+
+        proteinBonus = proteinBonus,
+        hasWristWraps = hasWristWraps,
+        hasRunningShoes = hasRunningShoes,
+        caffeineUsed = caffeineUsed,
+        preWorkoutBoughtToday = preWorkoutBoughtToday,
+        spotterCharges = spotterCharges,
+        workoutsStartedToday = workoutsStartedToday,
 
         steroidDaysRemaining = steroidDaysRemaining,
         injuryDaysRemaining = injuryDaysRemaining,
@@ -790,24 +878,58 @@ namespace IronGrind.Workouts
         sickDaysRemaining = sickDaysRemaining,
 
         competitionsWon = competitionsWon
-      });
+      };
+    }
+
+    private void RestoreBlockCheckpoint()
+    {
+      if (blockCheckpoint == null)
+      {
+        Debug.LogError("No training block checkpoint is available.");
+        return;
+      }
+
+      strength = blockCheckpoint.strength;
+      speed = blockCheckpoint.speed;
+      currentDay = blockCheckpoint.currentDay;
+      currentEnergy = blockCheckpoint.currentEnergy;
+      maximumEnergy = blockCheckpoint.maximumEnergy;
+      cash = blockCheckpoint.cash;
+
+      jumpRopeBonusEarnedThisWeek =
+        blockCheckpoint.jumpRopeBonusEarnedThisWeek;
+      jumpRopeBonusActive = blockCheckpoint.jumpRopeBonusActive;
+
+      proteinBonus = blockCheckpoint.proteinBonus;
+      hasWristWraps = blockCheckpoint.hasWristWraps;
+      hasRunningShoes = blockCheckpoint.hasRunningShoes;
+      caffeineUsed = blockCheckpoint.caffeineUsed;
+      preWorkoutBoughtToday = blockCheckpoint.preWorkoutBoughtToday;
+      spotterCharges = blockCheckpoint.spotterCharges;
+      workoutsStartedToday = blockCheckpoint.workoutsStartedToday;
+
+      steroidDaysRemaining = blockCheckpoint.steroidDaysRemaining;
+      injuryDaysRemaining = blockCheckpoint.injuryDaysRemaining;
+
+      sickTomorrow = blockCheckpoint.sickTomorrow;
+      sickDaysRemaining = blockCheckpoint.sickDaysRemaining;
+
+      competitionsWon = blockCheckpoint.competitionsWon;
+      finalResultApplied = false;
     }
 
     public void EndDay()
     {
+      if (GameWon)
+      {
+        Debug.LogWarning("The campaign is complete.");
+        return;
+      }
+
       if (HasActiveWorkout)
       {
         Debug.LogWarning(
           "Cannot end the day during a workout.");
-
-        return;
-      }
-
-      if (!CanEndDay)
-      {
-        Debug.LogWarning(
-          $"Cannot end the day with " +
-          $"{currentEnergy} Energy remaining.");
 
         return;
       }
@@ -823,6 +945,7 @@ namespace IronGrind.Workouts
       currentDay++;
 
       LastDayMessage = "";
+      workoutsStartedToday = 0;
 
       proteinBonus = 0;
       preWorkoutBoughtToday = false;
@@ -876,7 +999,7 @@ namespace IronGrind.Workouts
           : LastDayMessage + " " + sickMessage;
       }
 
-      if (currentDay == 6 || currentDay == 11)
+      if (currentDay == 4 || currentDay == 7)
       {
         jumpRopeBonusEarnedThisWeek = false;
         jumpRopeBonusActive = false;
@@ -887,6 +1010,11 @@ namespace IronGrind.Workouts
       }
 
       currentEnergy = MaximumEnergy;
+
+      if (currentDay == 1 || currentDay == 4 || currentDay == 7)
+      {
+        blockCheckpoint = CaptureCurrentState();
+      }
 
       SaveGame();
 

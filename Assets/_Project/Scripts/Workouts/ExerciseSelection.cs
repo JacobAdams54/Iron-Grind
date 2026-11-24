@@ -1,11 +1,59 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace IronGrind.Workouts
 {
   public class ExerciseSelection : MonoBehaviour
   {
     [SerializeField] private GameFlow gameFlow;
+
+    private Button benchPressButton;
+    private Button treadmillButton;
+    private Button jumpRopeButton;
+
+    private void Awake()
+    {
+      foreach (Button button in GetComponentsInChildren<Button>(true))
+      {
+        switch (button.gameObject.name)
+        {
+          case "BenchPressButton":
+            benchPressButton = button;
+            break;
+
+          case "TreadmillButton":
+            treadmillButton = button;
+            break;
+
+          case "JumpRopeButton":
+            jumpRopeButton = button;
+            break;
+        }
+      }
+    }
+
+    private void Update()
+    {
+      if (gameFlow == null)
+      {
+        return;
+      }
+
+      RefreshWorkoutButton(benchPressButton, ExerciseType.BenchPress);
+      RefreshWorkoutButton(treadmillButton, ExerciseType.Treadmill);
+      RefreshWorkoutButton(jumpRopeButton, ExerciseType.JumpRope);
+    }
+
+    private void RefreshWorkoutButton(
+      Button button,
+      ExerciseType exercise)
+    {
+      if (button != null)
+      {
+        button.interactable = gameFlow.CanStartWorkout(exercise);
+      }
+    }
 
     public void SelectBenchPress()
     {

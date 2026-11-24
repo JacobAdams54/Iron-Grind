@@ -1846,9 +1846,9 @@ MonoBehaviour:
   waitingCursorColor: {r: 1, g: 0.827451, b: 0.3019608, a: 1}
   onTrackCursorColor: {r: 0.25882354, g: 0.9098039, b: 0.8784314, a: 1}
   offTrackCursorColor: {r: 0.9372549, g: 0.33333334, b: 0.33333334, a: 1}
-  workoutDuration: 20
-  startHoldDuration: 3
-  requiredSuccessfulJumps: 1
+  workoutDuration: 12
+  startHoldDuration: 1
+  requiredSuccessfulJumps: 6
   orbitRadius: 32
   trackTolerance: 7
   minimumOrbitDuration: 0.55
