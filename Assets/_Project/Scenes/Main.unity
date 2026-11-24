@@ -676,6 +676,10 @@ PrefabInstance:
       propertyPath: gameFlow
       value: 
       objectReference: {fileID: 1992403385}
+    - target: {fileID: 6359568009842841987, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: gameFlow
+      value: 
+      objectReference: {fileID: 1992403385}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
