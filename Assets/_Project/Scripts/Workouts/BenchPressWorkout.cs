@@ -39,6 +39,14 @@ namespace IronGrind.Workouts
         [SerializeField] private Sprite loweredFrame;
         [SerializeField] private Sprite raisedFrame;
 
+        [Header("Mid Form Animation")]
+        [SerializeField] private Sprite midLoweredFrame;
+        [SerializeField] private Sprite midRaisedFrame;
+
+        [Header("Final Form Animation")]
+        [SerializeField] private Sprite finalLoweredFrame;
+        [SerializeField] private Sprite finalRaisedFrame;
+
         [Header("Audio")]
         [SerializeField] private AudioSource workoutAudioSource;
         [SerializeField] private AudioClip workoutSuccessClip;
@@ -61,6 +69,8 @@ namespace IronGrind.Workouts
         private bool workoutStarted;
         private bool workoutActive;
         private bool showingSecondFrame;
+        private Sprite selectedLoweredFrame;
+        private Sprite selectedRaisedFrame;
 
         private void Awake()
         {
@@ -71,6 +81,7 @@ namespace IronGrind.Workouts
         {
             gameFlow = flow;
             attemptId = id;
+            SelectWorkoutAnimationFrames();
 
             reps = 0;
             progressSteps = 0;
@@ -268,8 +279,29 @@ namespace IronGrind.Workouts
 
             workoutAnimationImage.sprite =
               showingSecondFrame
-                ? raisedFrame
-                : loweredFrame;
+                ? selectedRaisedFrame
+                : selectedLoweredFrame;
+        }
+
+        private void SelectWorkoutAnimationFrames()
+        {
+            selectedLoweredFrame = loweredFrame;
+            selectedRaisedFrame = raisedFrame;
+
+            if (gameFlow.CurrentForm == PlayerForm.Mid &&
+                midLoweredFrame != null &&
+                midRaisedFrame != null)
+            {
+                selectedLoweredFrame = midLoweredFrame;
+                selectedRaisedFrame = midRaisedFrame;
+            }
+            else if (gameFlow.CurrentForm == PlayerForm.Final &&
+                     finalLoweredFrame != null &&
+                     finalRaisedFrame != null)
+            {
+                selectedLoweredFrame = finalLoweredFrame;
+                selectedRaisedFrame = finalRaisedFrame;
+            }
         }
 
         private void EndWorkout()

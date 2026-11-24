@@ -3941,6 +3941,7 @@ MonoBehaviour:
   endDayConfirmationPanel: {fileID: 5203435976362348500}
   endDayConfirmationText: {fileID: 7708568433309914754}
   confirmEndDayButton: {fileID: 3131785975686216189}
+  competitionButtonImage: {fileID: 4285196406233188001}
 --- !u!82 &4800742357004488115
 AudioSource:
   m_ObjectHideFlags: 0
@@ -6658,7 +6659,7 @@ GameObject:
   - component: {fileID: 5550005842630664045}
   - component: {fileID: 8130190157894887349}
   - component: {fileID: 2049382193657923179}
-  - component: {fileID: 3005778663301288500}
+  - component: {fileID: 6359568009842841987}
   m_Layer: 5
   m_Name: PlayerImage
   m_TagString: Untagged
@@ -6723,28 +6724,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!95 &3005778663301288500
-Animator:
-  serializedVersion: 7
+--- !u!114 &6359568009842841987
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4218391554094958479}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 0d7be8ce9c098e34294765fb9fe78388, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac1262c62d8ec60418c89470df591b29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IronGrind.Workouts.PlayerFormIdleDisplay
+  gameFlow: {fileID: 0}
+  playerImage: {fileID: 2049382193657923179}
+  baseIdleSprite: {fileID: 21300000, guid: b339ebc4096cb0f47948e1cc6b027ab9, type: 3}
+  midIdleSprite: {fileID: 21300000, guid: ed998b4217ff62344a9d069ac6e7bdad, type: 3}
+  finalIdleSprite: {fileID: 21300000, guid: ed998b4217ff62344a9d069ac6e7bdad, type: 3}
 --- !u!1 &4227598144470287681
 GameObject:
   m_ObjectHideFlags: 0

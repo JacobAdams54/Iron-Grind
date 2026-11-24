@@ -38,6 +38,14 @@ namespace IronGrind.Workouts
     [SerializeField] private Sprite loweredFrame;
     [SerializeField] private Sprite raisedFrame;
 
+    [Header("Mid Form Animation")]
+    [SerializeField] private Sprite midLoweredFrame;
+    [SerializeField] private Sprite midRaisedFrame;
+
+    [Header("Final Form Animation")]
+    [SerializeField] private Sprite finalLoweredFrame;
+    [SerializeField] private Sprite finalRaisedFrame;
+
     [Header("Competition")]
     [SerializeField] private float duration = 20f;
     [SerializeField] private int basePressesPerRep = 20;
@@ -56,6 +64,8 @@ namespace IronGrind.Workouts
     private bool won;
     private bool resultHandled;
     private bool showingRaisedFrame;
+    private Sprite selectedLoweredFrame;
+    private Sprite selectedRaisedFrame;
     private Action<int> finalNextEvent;
     private int resultPlace;
     private readonly int[] rivalScores = new int[3];
@@ -77,6 +87,7 @@ namespace IronGrind.Workouts
     {
       gameFlow = flow;
       finalNextEvent = onFinalNextEvent;
+      SelectAnimationFrames();
 
       float difficulty = Mathf.Clamp(
         (float)recommendedStrength / Mathf.Max(1, gameFlow.Strength),
@@ -175,7 +186,29 @@ namespace IronGrind.Workouts
     {
       if (workoutAnimationImage != null)
       {
-        workoutAnimationImage.sprite = showingRaisedFrame ? raisedFrame : loweredFrame;
+        workoutAnimationImage.sprite =
+          showingRaisedFrame ? selectedRaisedFrame : selectedLoweredFrame;
+      }
+    }
+
+    private void SelectAnimationFrames()
+    {
+      selectedLoweredFrame = loweredFrame;
+      selectedRaisedFrame = raisedFrame;
+
+      if (gameFlow.CurrentForm == PlayerForm.Mid &&
+          midLoweredFrame != null &&
+          midRaisedFrame != null)
+      {
+        selectedLoweredFrame = midLoweredFrame;
+        selectedRaisedFrame = midRaisedFrame;
+      }
+      else if (gameFlow.CurrentForm == PlayerForm.Final &&
+               finalLoweredFrame != null &&
+               finalRaisedFrame != null)
+      {
+        selectedLoweredFrame = finalLoweredFrame;
+        selectedRaisedFrame = finalRaisedFrame;
       }
     }
 

@@ -38,6 +38,14 @@ namespace IronGrind.Workouts
         [SerializeField] private Sprite treadmillFrame2;
         [SerializeField] private float animationFrameDuration = 0.25f;
 
+        [Header("Mid Form Animation")]
+        [SerializeField] private Sprite midTreadmillFrame1;
+        [SerializeField] private Sprite midTreadmillFrame2;
+
+        [Header("Final Form Animation")]
+        [SerializeField] private Sprite finalTreadmillFrame1;
+        [SerializeField] private Sprite finalTreadmillFrame2;
+
         [Header("Audio")]
         [SerializeField] private AudioSource workoutAudioSource;
         [SerializeField] private AudioClip workoutSuccessClip;
@@ -61,11 +69,14 @@ namespace IronGrind.Workouts
 
         private float animationTimer;
         private bool showingSecondAnimationFrame;
+        private Sprite selectedTreadmillFrame1;
+        private Sprite selectedTreadmillFrame2;
 
         public void Begin(GameFlow flow, Guid id)
         {
             gameFlow = flow;
             attemptId = id;
+            SelectWorkoutAnimationFrames();
 
             reps = 0;
             misses = 0;
@@ -209,8 +220,29 @@ namespace IronGrind.Workouts
 
             workoutAnimationImage.sprite =
               showingSecondAnimationFrame
-                ? treadmillFrame2
-                : treadmillFrame1;
+                ? selectedTreadmillFrame2
+                : selectedTreadmillFrame1;
+        }
+
+        private void SelectWorkoutAnimationFrames()
+        {
+            selectedTreadmillFrame1 = treadmillFrame1;
+            selectedTreadmillFrame2 = treadmillFrame2;
+
+            if (gameFlow.CurrentForm == PlayerForm.Mid &&
+                midTreadmillFrame1 != null &&
+                midTreadmillFrame2 != null)
+            {
+                selectedTreadmillFrame1 = midTreadmillFrame1;
+                selectedTreadmillFrame2 = midTreadmillFrame2;
+            }
+            else if (gameFlow.CurrentForm == PlayerForm.Final &&
+                     finalTreadmillFrame1 != null &&
+                     finalTreadmillFrame2 != null)
+            {
+                selectedTreadmillFrame1 = finalTreadmillFrame1;
+                selectedTreadmillFrame2 = finalTreadmillFrame2;
+            }
         }
 
         private void MovePointer()

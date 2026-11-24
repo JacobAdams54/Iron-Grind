@@ -4,6 +4,13 @@ using IronGrind.Saving;
 
 namespace IronGrind.Workouts
 {
+  public enum PlayerForm
+  {
+    Base,
+    Mid,
+    Final
+  }
+
   public class GameFlow : MonoBehaviour
   {
     [Header("Audio")]
@@ -12,6 +19,10 @@ namespace IronGrind.Workouts
 
     [SerializeField] private int strength = 1;
     [SerializeField] private int speed = 1;
+
+    [Header("Character Forms")]
+    [SerializeField, Min(0)] private int midFormStrengthThreshold = 25;
+    [SerializeField, Min(0)] private int finalFormStrengthThreshold = 60;
 
     [SerializeField] private int currentDay = 1;
 
@@ -122,6 +133,23 @@ namespace IronGrind.Workouts
 
     public int Strength => strength;
     public int Speed => speed;
+    public PlayerForm CurrentForm
+    {
+      get
+      {
+        if (strength >= finalFormStrengthThreshold)
+        {
+          return PlayerForm.Final;
+        }
+
+        if (strength >= midFormStrengthThreshold)
+        {
+          return PlayerForm.Mid;
+        }
+
+        return PlayerForm.Base;
+      }
+    }
 
     public int LastStrengthGain { get; private set; }
     public int LastSpeedGain { get; private set; }

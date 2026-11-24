@@ -327,11 +327,14 @@ MonoBehaviour:
   normalSpeed: 750
   heavySpeed: 1000
   workoutDuration: 20
-  targetReps: 15
   workoutAnimationImage: {fileID: 4431686441938112759}
   treadmillFrame1: {fileID: 21300000, guid: 2450e1a251021c94ab8b87a6ca7eb390, type: 3}
   treadmillFrame2: {fileID: 21300000, guid: 5a65a4a89409c4d4cb8ca649eb99e887, type: 3}
   animationFrameDuration: 0.25
+  midTreadmillFrame1: {fileID: 21300000, guid: 7958dc8ab4baf274cad627f2c1c35b11, type: 3}
+  midTreadmillFrame2: {fileID: 21300000, guid: 6fb0dbfe24130c548861d3aee588d935, type: 3}
+  finalTreadmillFrame1: {fileID: 21300000, guid: 6ac9d9bbe55ec044bbb0b83ff62688da, type: 3}
+  finalTreadmillFrame2: {fileID: 21300000, guid: 805ede709f9118f4a861dbbf15781bdb, type: 3}
   workoutAudioSource: {fileID: 6222725166066897341}
   workoutSuccessClip: {fileID: 8300000, guid: 6353f18165d92014780b2362d8fd4cb1, type: 3}
 --- !u!1 &1677932239061780002

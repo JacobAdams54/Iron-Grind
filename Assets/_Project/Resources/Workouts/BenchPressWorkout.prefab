@@ -595,10 +595,13 @@ MonoBehaviour:
   inputPrompts: {fileID: 8748388996922007086}
   repProgressBar: {fileID: 4442292287767315179}
   workoutDuration: 20
-  targetReps: 2
   workoutAnimationImage: {fileID: 1181146594486022357}
   loweredFrame: {fileID: 21300000, guid: f5a909d39ff36c64faa88e13690bb5e3, type: 3}
   raisedFrame: {fileID: 21300000, guid: 7be75a31d81c78f45af920ab5506f630, type: 3}
+  midLoweredFrame: {fileID: 21300000, guid: d11afc2dfe330944dbe08c0cdebb1337, type: 3}
+  midRaisedFrame: {fileID: 21300000, guid: 236cc004b3c51b740b8c6d3735527c5a, type: 3}
+  finalLoweredFrame: {fileID: 21300000, guid: 301763255da6a16418b99c56a72e145c, type: 3}
+  finalRaisedFrame: {fileID: 21300000, guid: 35251226a75d57a4a96a5f7b4b7a4c65, type: 3}
   workoutAudioSource: {fileID: 416219172732746734}
   workoutSuccessClip: {fileID: 8300000, guid: 6353f18165d92014780b2362d8fd4cb1, type: 3}
 --- !u!1 &1393857580207269108

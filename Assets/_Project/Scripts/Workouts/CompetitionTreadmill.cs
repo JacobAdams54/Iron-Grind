@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using System.Collections;
 using IronGrind.Saving;
 
@@ -47,6 +48,12 @@ namespace IronGrind.Workouts
     [SerializeField] private int secondPlacePrize = 40;
     [SerializeField] private string menuSceneName = "MainMenu";
 
+    [Header("Player Form Visual")]
+    [SerializeField] private Image playerFormImage;
+    [SerializeField] private Sprite baseFormSprite;
+    [SerializeField] private Sprite midFormSprite;
+    [SerializeField] private Sprite finalFormSprite;
+
     private GameFlow gameFlow;
     private Vector3 targetPosition;
     private float moveSpeed;
@@ -69,6 +76,7 @@ namespace IronGrind.Workouts
     {
       gameFlow = flow;
       finalBenchPlace = benchPlace;
+      SelectPlayerFormSprite();
 
       // Below the recommendation = harder (difficulty above 1).
       float difficulty = Mathf.Clamp(
@@ -116,6 +124,33 @@ namespace IronGrind.Workouts
       UpdateHitsText();
 
       active = true;
+    }
+
+    private void SelectPlayerFormSprite()
+    {
+      if (playerFormImage == null)
+      {
+        return;
+      }
+
+      if (gameFlow.CurrentForm == PlayerForm.Final)
+      {
+        playerFormImage.sprite = finalFormSprite != null
+          ? finalFormSprite
+          : midFormSprite != null
+            ? midFormSprite
+            : baseFormSprite;
+      }
+      else if (gameFlow.CurrentForm == PlayerForm.Mid)
+      {
+        playerFormImage.sprite = midFormSprite != null
+          ? midFormSprite
+          : baseFormSprite;
+      }
+      else
+      {
+        playerFormImage.sprite = baseFormSprite;
+      }
     }
 
     private void Update()
