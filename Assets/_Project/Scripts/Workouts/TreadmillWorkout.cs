@@ -115,7 +115,7 @@ namespace IronGrind.Workouts
                 WorkoutDifficulty.Heavy,
                 heavySpeed,
                 heavySafeZoneShrink,
-                19);
+                16);
         }
 
         private void StartSelectedWorkout(

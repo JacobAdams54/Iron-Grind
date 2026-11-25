@@ -8,7 +8,7 @@ namespace IronGrind.Workouts
   {
     private const int StatBarMaximum = 100;
 
-    private const int LocalSpeedRecommendation = 25;
+    private const int LocalSpeedRecommendation = 20;
     private const int RegionalStrengthRecommendation = 40;
     private const int FinalSpeedRecommendation = 60;
     private const int FinalStrengthRecommendation = 60;
