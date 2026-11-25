@@ -7,27 +7,39 @@ namespace IronGrind.UI
     public class GameEndUI : MonoBehaviour
     {
         [SerializeField] private GameObject winScreenPanel;
-        [SerializeField] private string mainMenuSceneName = "MainMenu";
+
+        private const string MainMenuSceneName = "MainMenu";
 
         private void Awake()
         {
-            winScreenPanel.SetActive(false);
+            if (winScreenPanel != null)
+            {
+                winScreenPanel.SetActive(false);
+            }
         }
 
         public void ShowWinScreen()
         {
-            winScreenPanel.SetActive(true);
-            winScreenPanel.transform.SetAsLastSibling();
+            if (winScreenPanel != null)
+            {
+                winScreenPanel.SetActive(true);
+                winScreenPanel.transform.SetAsLastSibling();
+            }
         }
 
         public void RestartGame()
         {
             SaveSystem.Delete();
-            SceneManager.LoadScene(mainMenuSceneName);
+            PlayerPrefs.Save();
+
+            SceneManager.LoadScene(MainMenuSceneName);
         }
 
-        public void QuitGame()
+        public void QuitAfterWin()
         {
+            SaveSystem.Delete();
+            PlayerPrefs.Save();
+
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else

@@ -70,12 +70,12 @@ namespace IronGrind.Workouts
     private int resultPlace;
     private readonly int[] rivalScores = new int[3];
 
-    private const int Rival1Minimum = 1;
-    private const int Rival1Maximum = 3;
-    private const int Rival2Minimum = 2;
-    private const int Rival2Maximum = 4;
-    private const int Rival3Minimum = 3;
-    private const int Rival3Maximum = 5;
+    private const int Rival1Minimum = 2;
+    private const int Rival1Maximum = 4;
+    private const int Rival2Minimum = 3;
+    private const int Rival2Maximum = 6;
+    private const int Rival3Minimum = 5;
+    private const int Rival3Maximum = 8;
 
 
     private void Awake()
