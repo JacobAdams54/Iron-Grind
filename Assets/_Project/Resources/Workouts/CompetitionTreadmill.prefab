@@ -201,7 +201,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.23584908, g: 0.23584908, b: 0.23584908, a: 0.65882355}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.69411767}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -279,15 +279,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.6627451, g: 0.6627451, b: 0.6784314, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: bdedfbdbd1b14524b9628303caf4afab, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -321,10 +321,6 @@ MonoBehaviour:
   competitionWinClip: {fileID: 8300000, guid: 8d2724df4a163cb4aa440d2d9cd70ee4, type: 3}
   competitionLossClip: {fileID: 8300000, guid: 72b0aef02411af0449d266f941dcb3af, type: 3}
   finalVictoryClip: {fileID: 8300000, guid: 8d2724df4a163cb4aa440d2d9cd70ee4, type: 3}
-  playerFormImage: {fileID: 4431686441938112759}
-  baseFormSprite: {fileID: 21300000, guid: 2450e1a251021c94ab8b87a6ca7eb390, type: 3}
-  midFormSprite: {fileID: 21300000, guid: 7958dc8ab4baf274cad627f2c1c35b11, type: 3}
-  finalFormSprite: {fileID: 21300000, guid: 6ac9d9bbe55ec044bbb0b83ff62688da, type: 3}
   pointer: {fileID: 9026857575711228547}
   pointA: {fileID: 6309096792066482648}
   pointB: {fileID: 2669060612091985511}
@@ -338,6 +334,11 @@ MonoBehaviour:
   duration: 15
   firstPlacePrize: 60
   secondPlacePrize: 40
+  menuSceneName: MainMenu
+  playerFormImage: {fileID: 4431686441938112759}
+  baseFormSprite: {fileID: 21300000, guid: 2450e1a251021c94ab8b87a6ca7eb390, type: 3}
+  midFormSprite: {fileID: 21300000, guid: 7958dc8ab4baf274cad627f2c1c35b11, type: 3}
+  finalFormSprite: {fileID: 21300000, guid: 6ac9d9bbe55ec044bbb0b83ff62688da, type: 3}
 --- !u!1 &1895053088258052779
 GameObject:
   m_ObjectHideFlags: 0
@@ -727,7 +728,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -72, y: -15}
+  m_AnchoredPosition: {x: -100, y: 24}
   m_SizeDelta: {x: 128, y: 34}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!223 &7420563966313490330
@@ -859,7 +860,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.6627451, g: 0.6627451, b: 0.6784314, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1232,7 +1233,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 55, y: -6}
+  m_AnchoredPosition: {x: 39, y: -25}
   m_SizeDelta: {x: 75, y: 105}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &1568986900149627817
@@ -1853,7 +1854,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -72, y: 30}
+  m_AnchoredPosition: {x: -77, y: 57}
   m_SizeDelta: {x: 128, y: 28}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &3907558771947126777

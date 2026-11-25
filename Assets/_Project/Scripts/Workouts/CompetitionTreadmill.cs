@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using System.Collections;
 using IronGrind.Saving;
+using IronGrind.UI;
 
 namespace IronGrind.Workouts
 {
@@ -471,9 +472,24 @@ namespace IronGrind.Workouts
 
       if (won)
       {
-        StartCoroutine(DestroyAfterWinSound());
-        return;
+          if (finalBenchPlace != 0 && gameFlow.GameWon)
+          {
+            GameEndUI endUI = FindFirstObjectByType<GameEndUI>();
+
+            if (endUI != null)
+            {
+              endUI.ShowWinScreen();
+            }
+            else
+            {
+              Debug.LogError("GameEndUI was not found in the scene.");
+            }
+          }
+
+          StartCoroutine(DestroyAfterWinSound());
+          return;
       }
+      
 
       SaveSystem.Delete();
       StartCoroutine(RestartAfterLossSound());
