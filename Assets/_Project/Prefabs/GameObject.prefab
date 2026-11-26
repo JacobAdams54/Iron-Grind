@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7329810792653540254}
   - component: {fileID: 8358717844853407503}
+  - component: {fileID: 7796388650484866325}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -48,6 +49,8 @@ MonoBehaviour:
   gymMusicClip: {fileID: 8300000, guid: 278adc64a4be2a144978c395371be470, type: 3}
   strength: 1
   speed: 1
+  midFormStrengthThreshold: 25
+  finalFormStrengthThreshold: 60
   currentDay: 1
   currentEnergy: 1
   maximumEnergy: 1
@@ -55,3 +58,16 @@ MonoBehaviour:
   competitionsWon: 0
   steroidInjuryChance: 0.1
   supplementSickChance: 0.2
+--- !u!114 &7796388650484866325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8504632938220085304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bfbb3cea1908774badbf020b320a6aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IronGrind.UI.GameEndUI
+  winScreenPanel: {fileID: 0}
