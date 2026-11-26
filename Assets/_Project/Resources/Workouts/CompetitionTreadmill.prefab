@@ -336,9 +336,13 @@ MonoBehaviour:
   secondPlacePrize: 40
   menuSceneName: MainMenu
   playerFormImage: {fileID: 4431686441938112759}
-  baseFormSprite: {fileID: 21300000, guid: 2450e1a251021c94ab8b87a6ca7eb390, type: 3}
-  midFormSprite: {fileID: 21300000, guid: 7958dc8ab4baf274cad627f2c1c35b11, type: 3}
-  finalFormSprite: {fileID: 21300000, guid: 6ac9d9bbe55ec044bbb0b83ff62688da, type: 3}
+  baseFormFrame1: {fileID: 21300000, guid: 2450e1a251021c94ab8b87a6ca7eb390, type: 3}
+  baseFormFrame2: {fileID: 21300000, guid: 5a65a4a89409c4d4cb8ca649eb99e887, type: 3}
+  animationFrameDuration: 0.25
+  midFormFrame1: {fileID: 21300000, guid: 7958dc8ab4baf274cad627f2c1c35b11, type: 3}
+  midFormFrame2: {fileID: 21300000, guid: 6fb0dbfe24130c548861d3aee588d935, type: 3}
+  finalFormFrame1: {fileID: 21300000, guid: 6ac9d9bbe55ec044bbb0b83ff62688da, type: 3}
+  finalFormFrame2: {fileID: 21300000, guid: 805ede709f9118f4a861dbbf15781bdb, type: 3}
 --- !u!1 &1895053088258052779
 GameObject:
   m_ObjectHideFlags: 0

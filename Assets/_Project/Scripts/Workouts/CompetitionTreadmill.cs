@@ -49,21 +49,33 @@ namespace IronGrind.Workouts
     [SerializeField] private int secondPlacePrize = 40;
     [SerializeField] private string menuSceneName = "MainMenu";
 
-    [Header("Player Form Visual")]
+    [Header("Player Form Animation")]
     [SerializeField] private Image playerFormImage;
-    [SerializeField] private Sprite baseFormSprite;
-    [SerializeField] private Sprite midFormSprite;
-    [SerializeField] private Sprite finalFormSprite;
+    [SerializeField] private Sprite baseFormFrame1;
+    [SerializeField] private Sprite baseFormFrame2;
+    [SerializeField] private float animationFrameDuration = 0.25f;
+
+    [Header("Mid Form Animation")]
+    [SerializeField] private Sprite midFormFrame1;
+    [SerializeField] private Sprite midFormFrame2;
+
+    [Header("Final Form Animation")]
+    [SerializeField] private Sprite finalFormFrame1;
+    [SerializeField] private Sprite finalFormFrame2;
 
     private GameFlow gameFlow;
     private Vector3 targetPosition;
     private float moveSpeed;
     private float timeLeft;
     private int hits;
+    private float animationTimer;
     private bool active;
+    private bool showingSecondAnimationFrame;
     private bool won;
     private bool resultHandled;
     private int finalBenchPlace;
+    private Sprite selectedFormFrame1;
+    private Sprite selectedFormFrame2;
     private readonly int[] rivalScores = new int[3];
 
     private const int Rival1Minimum = 11;
@@ -77,7 +89,8 @@ namespace IronGrind.Workouts
     {
       gameFlow = flow;
       finalBenchPlace = benchPlace;
-      SelectPlayerFormSprite();
+      SelectPlayerFormFrames();
+      ResetPlayerFormAnimation();
 
       // Below the recommendation = harder (difficulty above 1).
       float difficulty = Mathf.Clamp(
@@ -127,30 +140,60 @@ namespace IronGrind.Workouts
       active = true;
     }
 
-    private void SelectPlayerFormSprite()
+    private void SelectPlayerFormFrames()
     {
-      if (playerFormImage == null)
+      selectedFormFrame1 = baseFormFrame1;
+      selectedFormFrame2 = baseFormFrame2;
+
+      if (gameFlow.CurrentForm == PlayerForm.Final)
+      {
+        if (finalFormFrame1 != null && finalFormFrame2 != null)
+        {
+          selectedFormFrame1 = finalFormFrame1;
+          selectedFormFrame2 = finalFormFrame2;
+        }
+      }
+      else if (gameFlow.CurrentForm == PlayerForm.Mid)
+      {
+        if (midFormFrame1 != null && midFormFrame2 != null)
+        {
+          selectedFormFrame1 = midFormFrame1;
+          selectedFormFrame2 = midFormFrame2;
+        }
+      }
+    }
+
+    private void ResetPlayerFormAnimation()
+    {
+      animationTimer = 0f;
+      showingSecondAnimationFrame = false;
+      RefreshPlayerFormImage();
+    }
+
+    private void UpdatePlayerFormAnimation()
+    {
+      if (playerFormImage == null || animationFrameDuration <= 0f)
       {
         return;
       }
 
-      if (gameFlow.CurrentForm == PlayerForm.Final)
+      animationTimer += Time.deltaTime;
+
+      if (animationTimer >= animationFrameDuration)
       {
-        playerFormImage.sprite = finalFormSprite != null
-          ? finalFormSprite
-          : midFormSprite != null
-            ? midFormSprite
-            : baseFormSprite;
+        animationTimer -= animationFrameDuration;
+        showingSecondAnimationFrame = !showingSecondAnimationFrame;
+        RefreshPlayerFormImage();
       }
-      else if (gameFlow.CurrentForm == PlayerForm.Mid)
+    }
+
+    private void RefreshPlayerFormImage()
+    {
+      if (playerFormImage != null)
       {
-        playerFormImage.sprite = midFormSprite != null
-          ? midFormSprite
-          : baseFormSprite;
-      }
-      else
-      {
-        playerFormImage.sprite = baseFormSprite;
+        playerFormImage.sprite = showingSecondAnimationFrame
+          ? selectedFormFrame2
+          : selectedFormFrame1;
       }
     }
 
@@ -169,6 +212,7 @@ namespace IronGrind.Workouts
         return;
       }
 
+      UpdatePlayerFormAnimation();
       UpdateTimeText();
       MovePointer();
 

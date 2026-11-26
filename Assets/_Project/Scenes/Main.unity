@@ -3290,6 +3290,14 @@ PrefabInstance:
       propertyPath: gameFlow
       value: 
       objectReference: {fileID: 1992403385}
+    - target: {fileID: 6359568009842841987, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: gameFlow
+      value: 
+      objectReference: {fileID: 1992403385}
+    - target: {fileID: 6359568009842841987, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
+      propertyPath: finalIdleSprite
+      value: 
+      objectReference: {fileID: 5454325901376738047, guid: 7c9a43da311921e42aaedcca4539b5b1, type: 3}
     - target: {fileID: 6737196254506977402, guid: c894c5171a54d294c99adef677b19fc7, type: 3}
       propertyPath: m_text
       value: 'SPOTTER: GIVES LIGHT REWARDS IF YOU FAIL A HARD EXERCISE
