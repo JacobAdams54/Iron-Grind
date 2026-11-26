@@ -18,7 +18,7 @@ namespace IronGrind.Workouts
       "1st Place: $100\n2nd Place: $70\n3rd Place or lower: eliminated";
     private const string FinalPrizeDescription =
       "1st Place: $1,000,000 and campaign win\n" +
-      "2nd Place or lower: loss, $0; retry Final block";
+      "2nd Place or lower: loss, $0; eliminated";
     private static readonly Color ReadyColor =
       new Color32(220, 55, 55, 255);
 
