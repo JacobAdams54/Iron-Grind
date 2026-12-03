@@ -1,139 +1,20 @@
 # Iron Grind
 
-Iron Grind is a 2D Unity gym progression game. The player trains, improves stats, competes in meets, earns cash, and manages gym membership across a short campaign.
+Iron Grind is a single-player 2D gym management game where a scrawny beginner starts training for a shot at a $1 million prize. Play bench press, treadmill, and jump rope minigames to build your stats and increase your training capacity while managing daily energy and spending prize money on upgrades. Over nine in-game days, work your way through Local and Regional competitions to reach the Final.
 
-## Current Prototype
+## Team Contributions
 
-The immediate goal is a small playable loop:
+- Jacob Adams - Developed the bench press and jump rope minigames, day and stat systems, and player progression. Designed the UI layout, built the competition panel and hover interactions, and integrated all animations and programmed their behavior. Wrote the project documentation, primarily the Game Design Document (GDD), managed the GitHub repository, and coordinated team roles and contributions.
+- Christian Chaves - Developed the treadmill minigame and competition system, and adapted the bench press and treadmill minigames for competition play. Built the end-game screen and the shop, cash, and item systems. Helped balance the game.
+- Alfonso Gonzalez - Created the player art and animations, gym backgrounds, shop item artwork, competition poster, and game logo.
+- Antonio Mayfield - Created the competition background and the day, shop, and trophy icons.
 
-```text
-Train -> Gain stats -> Compete -> Earn cash -> Pay membership
-```
+## Engine
 
-Use placeholder art until that loop works.
+Unity 6.6 (6000.6.0f1)
 
-## Project Structure
+## Third-Party Assets
 
-Project files belong under:
-
-```text
-Assets/_Project/
-├── Art/
-├── Audio/
-├── Data/
-├── Input/
-├── Prefabs/
-├── Scenes/
-├── Scripts/
-└── Tests/
-```
-
-Main scene:
-
-```text
-Assets/_Project/Scenes/Main.unity
-```
-
-## Local Development Setup
-
-### 1. Install
-
-You need:
-
-- Unity Hub
-- The exact Unity version listed in `ProjectSettings/ProjectVersion.txt`
-- Visual Studio Code
-- Microsoft Unity extension for VS Code
-- Git
-- Git LFS
-
-### 2. Clone
-
-Clone the repository into a normal local folder such as:
-
-```text
-C:\Dev\IronGrind
-```
-
-Avoid OneDrive, Dropbox, and WSL project folders.
-
-```bash
-git clone <repository-url>
-cd IronGrind
-git lfs install
-git lfs pull
-```
-
-### 3. Open in Unity
-
-In Unity Hub:
-
-1. Add project from disk
-2. Select the repository root
-3. Open it with the exact Unity version from `ProjectSettings/ProjectVersion.txt`
-4. Let Unity finish importing
-5. Open:
-
-```text
-Assets/_Project/Scenes/Main.unity
-```
-
-### 4. Verify
-
-Confirm:
-
-- Main scene opens
-- Camera is orthographic
-- Gym placeholders are visible
-- Canvas / EventSystem exist
-- Play Mode starts without red Console errors
-- VS Code recognizes Unity C# types
-
-## Git Workflow
-
-Do not work directly on `main`.
-
-Start each task from the latest `main`:
-
-```bash
-git switch main
-git pull
-git switch -c feature/<name>
-```
-
-After testing:
-
-```bash
-git add .
-git commit -m "Describe the change"
-git push -u origin feature/<name>
-```
-
-Then open a pull request into `main`.
-
-## Unity Git Rules
-
-Always commit:
-
-```text
-Assets/
-Packages/
-ProjectSettings/
-*.meta
-```
-
-Do not commit generated folders such as:
-
-```text
-Library/
-Temp/
-Obj/
-Logs/
-Build/
-Builds/
-UserSettings/
-```
-
-Do not ignore `.meta` files.
-
-For shared scenes and prefabs, coordinate ownership before both developers edit the same file. Unity scene conflicts are much harder to merge than normal C# conflicts.
+- Menu music: [“Optikal Innovation”](https://modarchive.org/index.php?query=128930&request=view_by_moduleid) by Substance, sourced from Apotris.
+- Gym music: [“Thirno”](https://modarchive.org/index.php?query=186648&request=view_by_moduleid) by Nikku4211, based on an original by ZUN, sourced from Apotris.
+- Sound effects: Sourced from [Apotris](https://akouzoukos.com/apotris).
